@@ -1,34 +1,13 @@
-const METRICS = [
-  {
-    value: "6+",
-    label: "Years Experience",
-    detail: "BI, analytics, and reporting delivery",
-  },
-  {
-    value: "5+",
-    label: "Projects Delivered",
-    detail: "Across operational and executive analytics",
-  },
-  {
-    value: "3",
-    label: "Certifications",
-    detail: "Verified analytics and BI credentials",
-  },
-  {
-    value: "3",
-    label: "Industries",
-    detail: "HealthTech, retail, and workforce data",
-  },
-] as const;
+import resume from "@/content/portfolio-content.json";
 
 export function StatCardStack() {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {METRICS.map((metric) => (
+      {resume.headlineMetrics.map((metric, index) => (
         <div
           key={metric.label}
           data-testid="about-metric-card"
-          className="relative min-h-40 overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-950/65 p-5"
+          className="relative min-h-40 overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-950/65 p-5 transition-colors duration-200 hover:border-blue-500/30"
         >
           <div
             className="absolute inset-x-0 top-0 h-px opacity-70"
@@ -41,6 +20,17 @@ export function StatCardStack() {
 
           <div className="relative flex h-full flex-col justify-between">
             <div>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-blue-400">
+                  KPI {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="h-1.5 w-10 rounded-full bg-zinc-800">
+                  <span
+                    className="block h-full rounded-full bg-blue-500/70"
+                    style={{ width: `${Math.max(42, 88 - index * 10)}%` }}
+                  />
+                </span>
+              </div>
               <div className="text-5xl font-extrabold leading-none tracking-[-0.04em] text-zinc-100">
                 {metric.value}
               </div>

@@ -12,7 +12,7 @@ This is a personal web app for Tran Chi Hieu. It has two user-facing modules:
 - Preserve behavior during structural refactors unless the user explicitly asks for product changes.
 - Keep changes surgical: do not redesign UI, alter copy, or remove features while doing architecture cleanup.
 - Update docs in the same change when structure, paths, env vars, or workflows change.
-- Treat `src/content/resume.json` as the source of truth for portfolio content.
+- Treat `src/content/portfolio-content.json` as the source of truth for portfolio content and homepage copy.
 - Treat `content/projects/` as the source workspace for project case-study material.
 
 ## Current Structure

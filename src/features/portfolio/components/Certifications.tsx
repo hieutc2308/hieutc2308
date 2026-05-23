@@ -2,18 +2,18 @@
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
-import resume from "@/content/resume.json";
+import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 
 const rows = [
-  ...resume.certifications.map((c) => ({
+  ...content.certifications.map((c) => ({
     name: c.title,
     meta: c.issuer,
     href: c.credentialUrl,
   })),
   {
-    name: resume.education[0].institution,
-    meta: `${resume.education[0].degree} · ${resume.education[0].area}`,
+    name: content.education[0].institution,
+    meta: `${content.education[0].degree} · ${content.education[0].area}`,
     href: undefined,
   },
 ];
@@ -39,7 +39,7 @@ export function Certifications() {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">Credentials</span>
+            <span className="shine-text">{content.certificationsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
             initial={false}
@@ -47,9 +47,9 @@ export function Certifications() {
             transition={{ duration: 0.6, delay: 0.05 }}
             className="text-4xl md:text-5xl font-bold text-zinc-100 leading-tight"
           >
-            Certs &amp;
+            {content.certificationsSection.headingLine1}
             <br />
-            Education
+            {content.certificationsSection.headingLine2}
           </motion.h2>
         </div>
 

@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { HyperTextParagraph } from "@/shared/ui/hyper-text-paragraph";
 import { StatCardStack } from "@/features/portfolio/components/StatCardStack";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import content from "@/content/portfolio-content.json";
 
 export function About() {
   const ref = useRef<HTMLElement>(null);
@@ -24,20 +25,17 @@ export function About() {
           >
             <span className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden><path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" /></svg>
-              <span className="shine-text">About</span>
+              <span className="shine-text">{content.about.sectionLabel}</span>
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-6">
-              Data professional
+              {content.about.heading}
               <br />
-              <span className="text-zinc-500">based in Hanoi.</span>
+              <span className="text-zinc-500">{content.about.subheading}</span>
             </h2>
             <HyperTextParagraph
               className="text-base md:text-lg leading-relaxed mt-8 text-justify"
-              paragraphs={[
-                "With over 6 years of experience, I translate complex, messy data into clear Power BI solutions that drive real results.",
-                "From optimizing DAX to building robust data models, I'm passionate about bridging the gap between raw numbers and the strategic insights that help businesses move forward.",
-              ]}
-              highlightWords={["6 years of experience", "Power BI solutions", "strategic insights"]}
+              paragraphs={content.about.paragraphs}
+              highlightWords={content.about.highlightWords}
             />
 
           </motion.div>

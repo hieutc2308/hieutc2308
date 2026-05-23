@@ -4,45 +4,7 @@ import { motion } from "framer-motion";
 import { BriefcaseBusiness, CalendarDays, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
-
-const roles = [
-  {
-    company: "Sun* Inc.",
-    title: "Data Analyst",
-    period: "Apr 2025 - Present",
-    location: "Hanoi, Hybrid",
-    bullets: [
-      "Built Power BI reporting for clearer operational visibility.",
-      "Automated reporting workflows with Power Query and DAX.",
-      "Modeled business metrics for faster decision support.",
-    ],
-    chips: ["Power BI", "Power Query", "DAX", "Power Pivot"],
-  },
-  {
-    company: "TeKnowledge",
-    title: "Workforce Management Analyst",
-    period: "Aug 2023 - Mar 2025",
-    location: "Hanoi, Hybrid",
-    bullets: [
-      "Improved staffing plans with demand and capacity analysis.",
-      "Delivered MIS reporting for BPO performance reviews.",
-      "Tracked workforce KPIs to support service-level decisions.",
-    ],
-    chips: ["MIS", "BPO", "workforce management", "Power BI"],
-  },
-  {
-    company: "TeKnowledge",
-    title: "Workforce Management Coordinator",
-    period: "Aug 2022 - Jul 2023",
-    location: "Hanoi",
-    bullets: [
-      "Coordinated schedules to protect coverage and attendance.",
-      "Maintained workforce data for accurate daily operations.",
-      "Supported reporting routines for frontline performance.",
-    ],
-    chips: ["workforce management", "MIS", "BPO"],
-  },
-];
+import content from "@/content/portfolio-content.json";
 
 export function Experience() {
   const ref = useRef<HTMLElement>(null);
@@ -61,7 +23,7 @@ export function Experience() {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">Timeline</span>
+            <span className="shine-text">{content.experience.sectionLabel}</span>
           </motion.span>
           <motion.h2
             initial={false}
@@ -69,7 +31,7 @@ export function Experience() {
             transition={{ duration: 0.6, delay: 0.05, ease: [0.6, 0, 0.25, 1] }}
             className="text-4xl font-bold text-zinc-100 md:text-5xl"
           >
-            Experience
+            {content.experience.heading}
           </motion.h2>
         </div>
 
@@ -77,7 +39,7 @@ export function Experience() {
           <div className="absolute bottom-8 left-4 top-4 w-px bg-gradient-to-b from-blue-500/70 via-zinc-700 to-zinc-900 md:left-1/2" />
 
           <div className="space-y-8">
-            {roles.map((role, index) => (
+            {content.experience.roles.map((role, index) => (
               <motion.article
                 key={`${role.company}-${role.title}`}
                 initial={false}

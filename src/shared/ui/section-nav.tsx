@@ -13,7 +13,7 @@ interface SectionNavProps {
 }
 
 export function SectionNav({ sections }: SectionNavProps) {
-  const [active, setActive] = useState<string>(sections[0]?.id ?? "");
+  const [active, setActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,9 +25,7 @@ export function SectionNav({ sections }: SectionNavProps) {
 
       const observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) {
-            setActive(id);
-          }
+          if (entry.isIntersecting) setActive(id);
         },
         {
           rootMargin: "-40% 0px -55% 0px",

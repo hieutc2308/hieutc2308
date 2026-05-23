@@ -9,21 +9,12 @@ import { Testimonials } from "@/features/portfolio/components/Testimonials";
 import { Certifications } from "@/features/portfolio/components/Certifications";
 import { Contact } from "@/features/portfolio/components/Contact";
 import { Footer } from "@/features/portfolio/components/Footer";
-
-const sections = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Timeline" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "testimonials", label: "Reviews" },
-  { id: "certifications", label: "Certs" },
-  { id: "contact", label: "Contact" },
-];
+import content from "@/content/portfolio-content.json";
 
 export default function HomePage() {
   return (
     <>
-      <SectionNav sections={sections} />
+      <SectionNav sections={content.site.sectionNavigation} />
 
       <main className="relative z-10 overflow-x-clip">
         <Hero />
