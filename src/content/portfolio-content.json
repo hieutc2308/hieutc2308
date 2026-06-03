@@ -1,0 +1,382 @@
+{
+  "basics": {
+    "name": "Tran Chi Hieu",
+    "headline": "BI Developer | Data Analyst",
+    "location": "Hanoi, Vietnam",
+    "github": "https://github.com/hieutc",
+    "linkedin": "https://linkedin.com/in/hieutc"
+  },
+  "summary": "Analytical and results-driven BI Developer / Data Analyst with 6+ years of experience bridging the gap between raw data and business strategy. Experienced in designing data models, optimizing DAX, and automating Power BI solutions. Proven track record in building multi-tenant reporting solutions and delivering insights that improve operational efficiency.",
+  "site": {
+    "metadata": {
+      "title": "Tran Chi Hieu — BI Developer & Data Analyst",
+      "description": "Portfolio of Tran Chi Hieu — BI Developer and Data Analyst with 6+ years of experience in Power BI, data modeling, and analytics engineering.",
+      "openGraphDescription": "Portfolio showcasing BI and data analytics projects, skills, and certifications."
+    },
+    "navigation": [
+      { "name": "Portfolio", "href": "/" },
+      { "name": "Saved Places", "href": "/places" }
+    ],
+    "sectionNavigation": [
+      { "id": "about", "label": "About" },
+      { "id": "experience", "label": "Timeline" },
+      { "id": "skills", "label": "Skills" },
+      { "id": "projects", "label": "Projects" },
+      { "id": "testimonials", "label": "Reviews" },
+      { "id": "certifications", "label": "Certs" },
+      { "id": "contact", "label": "Contact" }
+    ]
+  },
+  "hero": {
+    "titles": ["BI Developer", "Data Analyst", "Analytics Engineer"],
+    "summary": "I design governed Power BI models, executive dashboards, and automated reporting pipelines for teams that need reliable decision intelligence.",
+    "primaryCta": "See My Work",
+    "scrollLabel": "Scroll"
+  },
+  "about": {
+    "sectionLabel": "About",
+    "heading": "Data professional",
+    "subheading": "based in Hanoi.",
+    "paragraphs": [
+      "With over 6 years of experience, I translate complex, messy data into clear Power BI solutions that drive real results.",
+      "From optimizing DAX to building robust data models, I'm passionate about bridging the gap between raw numbers and the strategic insights that help businesses move forward."
+    ],
+    "highlightWords": ["6 years of experience", "Power BI solutions", "strategic insights"]
+  },
+  "headlineMetrics": [
+    {
+      "value": "6+",
+      "label": "Years Experience",
+      "detail": "BI, analytics, and reporting delivery"
+    },
+    {
+      "value": "5+",
+      "label": "Projects Delivered",
+      "detail": "Across operational and executive analytics"
+    },
+    {
+      "value": "3",
+      "label": "Certifications",
+      "detail": "Verified analytics and BI credentials"
+    },
+    {
+      "value": "3",
+      "label": "Industries",
+      "detail": "HealthTech, retail, and workforce data"
+    }
+  ],
+  "projects": [
+    {
+      "name": "HealthTech Platform (Clinic Analytics)",
+      "slug": "healthtech-clinic-analytics",
+      "businessArea": "Embedded health analytics",
+      "outcome": "Multi-tenant clinic reporting with governed Power BI models and near real-time latency.",
+      "tech": ["Power BI", "DAX", "dbt", "SQL", "Azure DevOps", "PowerShell", "PostgreSQL"],
+      "bullets": [
+        "Designed robust data models for Power BI dashboards and contributed to dbt transformation pipelines",
+        "Built web-style dashboards optimized for embedded analytics across multiple client workspaces",
+        "Optimized performance using advanced DAX techniques, DAX Studio, and Tabular Editor",
+        "Reduced data latency to near real-time via Power BI DirectQuery integrated with Apache Spark",
+        "Automated workspace creation and refresh alerting with Azure DevOps Pipelines and PowerShell"
+      ],
+      "description": "End-to-end embedded Power BI analytics platform for a health tech company, supporting multi-tenant clinic-level reporting."
+    },
+    {
+      "name": "Power BI Admin Monitoring",
+      "slug": "powerbi-admin-monitoring",
+      "businessArea": "BI governance",
+      "outcome": "Historical admin telemetry for workspace usage, user activity, and audit review.",
+      "tech": ["Fabric Notebook", "PySpark", "Power Query (M)", "Power BI", "Fabric Lakehouse"],
+      "bullets": [
+        "Engineered end-to-end pipeline to capture historical governance and usage telemetry via Admin APIs",
+        "Orchestrated data with Fabric Data Pipeline and set up Fabric Lakehouse for log storage",
+        "Transformed data using Fabric Dataflow Gen 2 and Notebook",
+        "Built dashboard covering daily user activities, workspace-level metrics, and detailed audit logs"
+      ],
+      "description": "Custom governance and usage monitoring system extending Power BI's default admin workspace with historical analytics."
+    },
+    {
+      "name": "Fashion Retail Analytics Platform",
+      "slug": "fashion-retail-analytics",
+      "businessArea": "Retail cloud analytics",
+      "outcome": "Cloud warehouse migration support with modeled sales KPIs and monitored pipelines.",
+      "tech": ["Power BI", "dbt", "SQL", "Dagster", "Snowflake", "Power Automate"],
+      "bullets": [
+        "Contributed to data cleaning, transformation, and modeling during legacy-to-cloud migration using dbt",
+        "Validated and monitored pipelines with Dagster to ensure accuracy of migrated datasets",
+        "Designed star schema data models to optimize dashboard query performance",
+        "Developed Power BI dashboards tracking sales KPIs for a large fashion retail enterprise",
+        "Implemented Power Automate to bypass capacity refresh limitations"
+      ],
+      "description": "Enterprise BI reporting platform for a large fashion retailer, migrated from legacy systems to Snowflake-based cloud data warehouse."
+    },
+    {
+      "name": "BPO Workforce Analytics System",
+      "slug": "bpo-workforce-analytics",
+      "businessArea": "Workforce operations",
+      "outcome": "97%–103% headcount accuracy and 10–15% staffing efficiency improvement.",
+      "tech": ["Power BI", "SQL Server", "Data Modeling", "Excel"],
+      "bullets": [
+        "Designed scalable data models and developed end-to-end data pipelines",
+        "Built Power BI dashboards monitoring headcount, attendance, compliance, and performance KPIs",
+        "Maintained headcount accuracy between 97%–103%",
+        "Performed capacity planning contributing to a 10–15% improvement in staffing efficiency"
+      ],
+      "description": "Workforce analytics system for an IT BPO company, enabling real-time headcount tracking and performance monitoring."
+    },
+    {
+      "name": "Employee Turnover Analysis",
+      "slug": "employee-turnover-analysis",
+      "businessArea": "People analytics",
+      "outcome": "Turnover driver analysis with 82% model accuracy and Tableau decision support.",
+      "tech": ["Python", "Pandas", "Matplotlib", "Tableau"],
+      "bullets": [
+        "Implemented sentiment analysis on 5,000 turnover records using Python",
+        "Used Pandas and Matplotlib for data cleaning and EDA to identify primary drivers of turnover",
+        "Developed a machine learning regression model to predict turnover with 82% accuracy",
+        "Visualized key findings through Tableau dashboards"
+      ],
+      "description": "Predictive analytics project identifying factors leading to employee resignations using ML and data visualization."
+    }
+  ],
+  "experience": {
+    "sectionLabel": "Timeline",
+    "heading": "Experience",
+    "roles": [
+      {
+        "company": "Sun* Inc.",
+        "title": "Data Analyst",
+        "period": "Apr 2025 - Present",
+        "location": "Hanoi, Hybrid",
+        "bullets": [
+          "Built Power BI reporting for clearer operational visibility.",
+          "Automated reporting workflows with Power Query and DAX.",
+          "Modeled business metrics for faster decision support."
+        ],
+        "chips": ["Power BI", "Power Query", "DAX", "Power Pivot"]
+      },
+      {
+        "company": "TeKnowledge",
+        "title": "Workforce Management Analyst",
+        "period": "Aug 2023 - Mar 2025",
+        "location": "Hanoi, Hybrid",
+        "bullets": [
+          "Improved staffing plans with demand and capacity analysis.",
+          "Delivered MIS reporting for BPO performance reviews.",
+          "Tracked workforce KPIs to support service-level decisions."
+        ],
+        "chips": ["MIS", "BPO", "workforce management", "Power BI"]
+      },
+      {
+        "company": "TeKnowledge",
+        "title": "Workforce Management Coordinator",
+        "period": "Aug 2022 - Jul 2023",
+        "location": "Hanoi",
+        "bullets": [
+          "Coordinated schedules to protect coverage and attendance.",
+          "Maintained workforce data for accurate daily operations.",
+          "Supported reporting routines for frontline performance."
+        ],
+        "chips": ["workforce management", "MIS", "BPO"]
+      }
+    ]
+  },
+  "skillsSection": {
+    "sectionLabel": "Expertise",
+    "heading": "Skills",
+    "mobileTitle": "Capability Matrix",
+    "mobileDescription": "Practical BI delivery skills grouped for quick scanning.",
+    "lanesLabel": "lanes",
+    "items": [
+      {
+        "id": 1,
+        "title": "BI & Visualization",
+        "date": "6+ years",
+        "content": "Power BI, DAX, Data Modeling, Tableau. Building embedded dashboards, multi-tenant analytics, and web-style BI UIs.",
+        "category": "Business Intelligence",
+        "icon": "barChart",
+        "relatedIds": [2, 3],
+        "status": "completed",
+        "energy": 95
+      },
+      {
+        "id": 2,
+        "title": "Languages",
+        "date": "Daily use",
+        "content": "SQL, DAX, Python, M (Power Query), PySpark. From ad-hoc analysis to production pipelines.",
+        "category": "Languages",
+        "icon": "code",
+        "relatedIds": [1, 3, 5],
+        "status": "completed",
+        "energy": 90
+      },
+      {
+        "id": 3,
+        "title": "Databases",
+        "date": "Production",
+        "content": "SQL Server, PostgreSQL, MySQL. Schema design, query optimization, and data validation.",
+        "category": "Databases",
+        "icon": "database",
+        "relatedIds": [2, 4],
+        "status": "completed",
+        "energy": 85
+      },
+      {
+        "id": 4,
+        "title": "Data Warehouse",
+        "date": "Enterprise",
+        "content": "Snowflake, Google BigQuery, Microsoft Fabric. Cloud-scale storage and analytics.",
+        "category": "Data Warehousing",
+        "icon": "cloud",
+        "relatedIds": [3, 5],
+        "status": "in-progress",
+        "energy": 78
+      },
+      {
+        "id": 5,
+        "title": "Data Transform",
+        "date": "Pipelines",
+        "content": "dbt, Fabric Notebook, Fabric Dataflow, Dagster. Orchestrating clean, tested data pipelines.",
+        "category": "Data Transform",
+        "icon": "gitBranch",
+        "relatedIds": [2, 4],
+        "status": "in-progress",
+        "energy": 82
+      }
+    ]
+  },
+  "projectsSection": {
+    "sectionLabel": "Work",
+    "heading": "Projects",
+    "description": "Selected work focused on analytics platforms, governance, and operational reporting.",
+    "outcomeLabel": "Outcome",
+    "stackLabel": "Stack",
+    "caseStudyLabel": "View case study"
+  },
+  "projectDetail": {
+    "backLabel": "All Projects",
+    "kicker": "Executive Case Study",
+    "executiveQuestionLabel": "Executive Question",
+    "solutionArchitectureLabel": "Solution Architecture",
+    "measuredOutcomeLabel": "Measured Outcome",
+    "roleDeliveryLabel": "Role & Delivery",
+    "businessAreaLabel": "Business Area",
+    "documentsLabel": "Documents",
+    "projectFolderLabel": "Project folder",
+    "repositoryLabel": "Repository",
+    "missingRepositoryNote": "Add a repo or sanitized reference link when this project is ready."
+  },
+  "skills": [
+    {
+      "category": "Business Intelligence",
+      "tools": ["Power BI", "Tableau", "DAX", "Data Modeling"]
+    },
+    {
+      "category": "Languages",
+      "tools": ["SQL", "Python", "DAX", "M (Power Query)", "PySpark"]
+    },
+    {
+      "category": "Databases",
+      "tools": ["SQL Server", "PostgreSQL", "MySQL"]
+    },
+    {
+      "category": "Data Warehousing",
+      "tools": ["Snowflake", "Google BigQuery", "Microsoft Fabric"]
+    },
+    {
+      "category": "Data Transform",
+      "tools": ["dbt", "Fabric Notebook", "Fabric Dataflow", "Dagster"]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Microsoft Fabric Analytics Engineer Associate",
+      "issuer": "Microsoft",
+      "credentialUrl": "https://learn.microsoft.com/en-us/users/tchieu/credentials/e3020b61cd4621d5"
+    },
+    {
+      "title": "Google Advanced Data Analytics",
+      "issuer": "Google / Coursera",
+      "credentialUrl": "https://www.coursera.org/account/accomplishments/specialization/45W36LJKKMGL"
+    },
+    {
+      "title": "Google Business Intelligence",
+      "issuer": "Google / Coursera",
+      "credentialUrl": "https://www.coursera.org/account/accomplishments/specialization/SH9SREWZKAGT"
+    }
+  ],
+  "education": [
+    {
+      "institution": "National Economics University",
+      "degree": "Bachelor's Degree",
+      "area": "International Economics",
+      "location": "Hanoi, Vietnam"
+    }
+  ],
+  "certificationsSection": {
+    "sectionLabel": "Credentials",
+    "headingLine1": "Certs &",
+    "headingLine2": "Education"
+  },
+  "testimonialsSection": {
+    "sectionLabel": "Testimonials",
+    "headingLine1": "What others",
+    "headingLine2": "say",
+    "description": "I've worked with some amazing people over the years, here is their kind words about me.",
+    "previousLabel": "Previous testimonial",
+    "nextLabel": "Next testimonial",
+    "items": [
+      {
+        "id": 1,
+        "name": "Sarah Chen",
+        "title": "Analytics Manager @ Microsoft",
+        "avatar": "/testimonials/sarah.png",
+        "quote": "Hieu completely transformed how our team consumes data. He rebuilt our entire Power BI environment from scratch — clean semantic models, lightning-fast DAX, and dashboards our execs actually understand. The time we used to spend wrangling reports is now spent on decisions."
+      },
+      {
+        "id": 2,
+        "name": "James Rodriguez",
+        "title": "Head of BI @ Deloitte Vietnam",
+        "avatar": "/testimonials/james.png",
+        "quote": "Working with Hieu was a turning point for our analytics practice. His ability to translate complex business requirements into elegant data models is rare. He delivered a multi-source reporting suite in half the time we projected — and the quality was exceptional."
+      },
+      {
+        "id": 3,
+        "name": "Nguyen Thi Mai",
+        "title": "CFO @ VinGroup",
+        "avatar": "/testimonials/mai.png",
+        "quote": "Hieu built our financial reporting layer entirely in Power BI with DAX measures I didn't think were possible. Real-time variance analysis, rolling forecasts, drill-through P&L — things that used to take our finance team days now happen instantly. Exceptional work."
+      },
+      {
+        "id": 4,
+        "name": "David Park",
+        "title": "Director of Data Strategy @ McKinsey",
+        "avatar": "/testimonials/david.png",
+        "quote": "Few analysts have Hieu's combination of technical depth and business intuition. He doesn't just build dashboards — he asks the right questions first. His data models are production-ready on day one, and he mentors junior team members with genuine patience and clarity."
+      }
+    ]
+  },
+  "contact": {
+    "sectionLabel": "Let's talk",
+    "heading": "Contact",
+    "description": "Have a question or a project in mind? Feel free to reach out — I'll get back to you as soon as possible.",
+    "email": "hieutc2308@gmail.com",
+    "subjectPrefix": "Portfolio contact from",
+    "placeholders": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "submitLabel": "Submit",
+    "sentLabel": "Opened in mail client ✓"
+  },
+  "footer": {
+    "builtWith": ["Next.js", "Tailwind CSS", "Vercel"],
+    "socials": [
+      { "label": "GitHub", "href": "https://github.com/hieutc" },
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/hieutc2308/" },
+      { "label": "Gmail", "href": "mailto:hieutc2308@gmail.com" }
+    ],
+    "copyright": "All rights reserved."
+  }
+}

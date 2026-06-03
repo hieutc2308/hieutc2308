@@ -1,5 +1,6 @@
 // tests/functional/home.spec.ts
 import { test, expect } from '@playwright/test'
+import resumeData from '../../src/content/portfolio-content.json'
 
 test('no unhandled JS errors on load', async ({ page }) => {
   const errors: Error[] = []
@@ -66,6 +67,11 @@ test.describe('Portfolio Home', () => {
     await expect(page.locator('#projects')).toBeInViewport()
   })
 
+  test('section nav has no active section label while hero is in view', async ({ page }) => {
+    const sectionNav = page.getByRole('navigation').nth(1)
+    await expect(sectionNav.getByText('About', { exact: true })).toBeHidden()
+  })
+
   // ── Hero ───────────────────────────────────────────────────────────────────
 
   test('hero heading "Tran Chi Hieu" is visible', async ({ page }) => {
@@ -92,7 +98,7 @@ test.describe('Portfolio Home', () => {
     // cycling opacity between them. Verify the spans are in the DOM.
     const titles = page.locator('text=BI Developer')
       .or(page.locator('text=Data Analyst'))
-      .or(page.locator('text=Analytic Engineer'))
+      .or(page.locator('text=Analytics Engineer'))
     expect(await titles.count()).toBeGreaterThan(0)
   })
 
@@ -100,7 +106,7 @@ test.describe('Portfolio Home', () => {
     await page.setViewportSize({ width: 714, height: 456 })
     await page.goto('/')
 
-    const role = page.getByText('Analytic Engineer', { exact: true })
+    const role = page.locator('h1').getByText('Data Analyst', { exact: true })
     const box = await role.boundingBox()
     const fontSize = await role.evaluate((element) => {
       return Number.parseFloat(window.getComputedStyle(element).fontSize)
@@ -161,9 +167,9 @@ test.describe('Portfolio Home', () => {
   test('about metrics are all visible at once', async ({ page }) => {
     await page.locator('#about').scrollIntoViewIfNeeded()
     const metrics = page.locator('#about [data-testid="about-metric-card"]')
-    await expect(metrics).toHaveCount(4)
+    await expect(metrics).toHaveCount(resumeData.headlineMetrics.length)
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < resumeData.headlineMetrics.length; i++) {
       await expect(metrics.nth(i)).toBeVisible()
     }
   })
@@ -187,6 +193,17 @@ test.describe('Portfolio Home', () => {
     ).toBeVisible({ timeout: 5000 })
   })
 
+  test('mobile skills section shows readable capability content', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await page.locator('#skills').scrollIntoViewIfNeeded()
+
+    const matrix = page.getByTestId('skills-capability-matrix')
+    await expect(matrix.getByText('Capability Matrix')).toBeVisible()
+    await expect(matrix.getByText('BI & Visualization')).toBeVisible()
+    await expect(matrix.getByText('Data Transform')).toBeVisible()
+  })
+
   // ── Projects ───────────────────────────────────────────────────────────────
 
   test('at least 3 project cards visible', async ({ page }) => {
@@ -194,6 +211,14 @@ test.describe('Portfolio Home', () => {
     const cards = page.locator('#projects a[href^="/projects/"]')
     await expect(cards.first()).toBeVisible()
     expect(await cards.count()).toBeGreaterThanOrEqual(3)
+  })
+
+  test('project cards show business area and outcome evidence', async ({ page }) => {
+    await page.locator('#projects').scrollIntoViewIfNeeded()
+    const firstCard = page.locator('#projects a[href^="/projects/"]').first()
+
+    await expect(firstCard.getByText(resumeData.projects[0].businessArea)).toBeVisible()
+    await expect(firstCard.getByText(resumeData.projects[0].outcome)).toBeVisible()
   })
 
   test('clicking a project card navigates to its detail page', async ({ page }) => {
@@ -208,13 +233,16 @@ test.describe('Portfolio Home', () => {
     await expect(page.locator('h1').first()).toBeVisible()
   })
 
-  test('project detail page shows the case study template', async ({ page }) => {
+  test('project detail page shows executive case study framing', async ({ page }) => {
     await page.goto('/projects/healthtech-clinic-analytics')
     await expect(page.getByRole('heading', { name: 'HealthTech Platform (Clinic Analytics)' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Project Overview' })).toBeVisible()
+    await expect(page.getByText('Executive Case Study')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Executive Question' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Solution Architecture' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Measured Outcome' })).toBeVisible()
     await expect(page.getByText('Documents')).toBeVisible()
     await expect(page.getByText('content/projects/healthtech-clinic-analytics')).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Content' })).toBeVisible()
+    await expect(page.getByText('Case Study Template')).toHaveCount(0)
   })
 
   test('browser back restores visible projects section after project navigation', async ({ page }) => {
@@ -270,8 +298,9 @@ test.describe('Portfolio Home', () => {
     await expect(page).toHaveURL('/')
     await page.locator('#skills').scrollIntoViewIfNeeded()
 
-    await expect(page.locator('#skills').getByText('BI & Visualization')).toBeVisible()
-    await expect(page.locator('#skills').getByText('Languages')).toBeVisible()
+    const orbit = page.getByTestId('skills-orbit')
+    await expect(orbit.getByText('BI & Visualization')).toBeVisible()
+    await expect(orbit.getByText('Languages')).toBeVisible()
     await expect(page.locator('#skills template[data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"]')).toHaveCount(0)
   })
 

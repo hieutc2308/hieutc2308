@@ -1,6 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+let _anthropic: Anthropic | null = null;
+
+function getAnthropicClient() {
+  if (!_anthropic) {
+    _anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  }
+  return _anthropic;
+}
 
 export interface PlaceSuggestion {
   name: string;
@@ -36,7 +43,7 @@ export async function getSuggestions(
     .map((p) => `Name: ${p.name} | List: ${p.list_name} | Note: ${p.note || ""}`)
     .join("\n");
 
-  const response = await client.messages.create({
+  const response = await getAnthropicClient().messages.create({
     model: "claude-haiku-4-5",
     max_tokens: 1024,
     system: `You are Hieu's personal place recommender. Rules:

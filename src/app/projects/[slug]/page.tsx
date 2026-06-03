@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, FolderGit2 } from "lucide-react";
-import resume from "@/content/resume.json";
+import content from "@/content/portfolio-content.json";
 import { portfolioProjects } from "@/content/portfolio-projects";
 
 interface Props {
@@ -9,14 +9,14 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return resume.projects
+  return content.projects
     .filter((p) => p.slug)
     .map((p) => ({ slug: p.slug }));
 }
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = resume.projects.find((p) => p.slug === slug);
+  const project = content.projects.find((p) => p.slug === slug);
   const detail = portfolioProjects[slug];
 
   if (!project || !detail) notFound();
@@ -29,26 +29,40 @@ export default async function ProjectPage({ params }: Props) {
           className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-zinc-500 transition-colors duration-150 hover:text-zinc-300"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          All Projects
+          {content.projectDetail.backLabel}
         </Link>
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
           <article>
             <span className="mb-4 block text-xs font-semibold uppercase tracking-widest text-blue-400">
-              Case Study Template
+              {content.projectDetail.kicker}
             </span>
             <h1 className="max-w-4xl text-4xl font-bold leading-tight text-zinc-100 md:text-6xl">
               {project.name}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
-              {project.description}
+              {detail.thesis}
             </p>
 
             <section className="mt-14">
-              <h2 className="text-2xl font-bold text-zinc-100">Project Overview</h2>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-400">
-                {detail.overview}
-              </p>
+              <div className="grid gap-4 md:grid-cols-3">
+                {detail.evidence.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-5"
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+                      {item.label}
+                    </p>
+                    <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-zinc-100">
+                      {item.value}
+                    </p>
+                    {item.note && (
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-500">{item.note}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
 
               <div className="mt-8 flex flex-wrap gap-2">
                 {project.tech.map((tool) => (
@@ -62,26 +76,49 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             </section>
 
-            <section className="mt-14">
-              <h2 className="text-2xl font-bold text-zinc-100">Content</h2>
-              <div className="mt-6 grid gap-4">
-                {detail.sections.map((section) => (
-                  <div
-                    key={section.title}
-                    className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6"
-                  >
-                    <h3 className="text-lg font-semibold text-zinc-100">{section.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-400">{section.body}</p>
-                  </div>
-                ))}
+            <section className="mt-14 grid gap-4">
+              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+                <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.executiveQuestionLabel}</h2>
+                <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                  {detail.executiveQuestion}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+                <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.solutionArchitectureLabel}</h2>
+                <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                  {detail.architecture}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+                <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.measuredOutcomeLabel}</h2>
+                <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                  {detail.outcome}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+                <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.roleDeliveryLabel}</h2>
+                <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                  {detail.role}
+                </p>
               </div>
             </section>
           </article>
 
           <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
+            <div className="mb-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+                {content.projectDetail.businessAreaLabel}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-zinc-100">{project.businessArea}</p>
+              <p className="mt-3 text-xs leading-relaxed text-zinc-500">{project.outcome}</p>
+            </div>
+
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-blue-400">
               <FileText className="h-4 w-4" aria-hidden />
-              Documents
+              {content.projectDetail.documentsLabel}
             </div>
 
             <div className="mt-6 space-y-4">
@@ -89,7 +126,7 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="flex items-start gap-3">
                   <FolderGit2 className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" aria-hidden />
                   <div>
-                    <p className="text-sm font-semibold text-zinc-100">Project folder</p>
+                    <p className="text-sm font-semibold text-zinc-100">{content.projectDetail.projectFolderLabel}</p>
                     <p className="mt-1 break-all font-mono text-xs text-zinc-500">
                       {detail.folderPath}
                     </p>
@@ -104,14 +141,14 @@ export default async function ProjectPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/50 p-4 text-sm font-semibold text-zinc-100 transition-colors hover:border-blue-500/40"
                 >
-                  Repository
+                  {content.projectDetail.repositoryLabel}
                   <ExternalLink className="h-4 w-4 text-zinc-500" aria-hidden />
                 </a>
               ) : (
                 <div className="rounded-lg border border-dashed border-zinc-800 bg-zinc-900/30 p-4">
-                  <p className="text-sm font-semibold text-zinc-100">Repository</p>
+                  <p className="text-sm font-semibold text-zinc-100">{content.projectDetail.repositoryLabel}</p>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-500">
-                    Add a repo or sanitized reference link when this project is ready.
+                    {content.projectDetail.missingRepositoryNote}
                   </p>
                 </div>
               )}

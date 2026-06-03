@@ -4,12 +4,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
-import resume from "@/content/resume.json";
+import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 
 const MotionLink = motion.create(Link);
 
-type Project = (typeof resume.projects)[number];
+type Project = (typeof content.projects)[number];
 
 function ProjectCard({ project, index, isInView }: { project: Project; index: number; isInView: boolean }) {
   const featured = index === 0;
@@ -42,9 +42,14 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
       <div className="relative z-10 flex min-h-full w-full flex-col justify-between">
         <div>
           <div className="mb-8 flex items-center justify-between gap-4">
-            <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-blue-400">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            <div className="space-y-2">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.24em] text-blue-400">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="inline-flex rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-200">
+                {project.businessArea}
+              </span>
+            </div>
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors duration-200 group-hover:border-blue-500/40 group-hover:text-blue-300">
               <ArrowUpRight className="h-4 w-4" />
             </span>
@@ -56,17 +61,32 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
           <p className={featured ? "mt-5 max-w-2xl text-base leading-relaxed text-zinc-400" : "mt-4 text-sm leading-relaxed text-zinc-400"}>
             {project.description}
           </p>
+
+          <div className="mt-6 rounded-xl border border-white/[0.08] bg-black/20 p-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-500">
+              {content.projectsSection.outcomeLabel}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-200">
+              {project.outcome}
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
-          {project.tech.slice(0, featured ? 6 : 5).map((tool) => (
-            <span
-              key={tool}
-              className="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-300"
-            >
-              {tool}
-            </span>
-          ))}
+        <div className="mt-10">
+          <div className="mb-4 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+            <span>{content.projectsSection.stackLabel}</span>
+            <span>{content.projectsSection.caseStudyLabel}</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {project.tech.slice(0, featured ? 6 : 5).map((tool) => (
+              <span
+                key={tool}
+                className="rounded-full border border-zinc-800 bg-zinc-900/80 px-3 py-1 text-xs font-medium text-zinc-300"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </MotionLink>
@@ -90,7 +110,7 @@ export function Projects() {
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">Work</span>
+            <span className="shine-text">{content.projectsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
             initial={false}
@@ -98,7 +118,7 @@ export function Projects() {
             transition={{ duration: 0.6, delay: 0.05, ease: [0.6, 0, 0.25, 1] }}
             className="text-4xl md:text-5xl font-bold text-zinc-100"
           >
-            Projects
+            {content.projectsSection.heading}
           </motion.h2>
           <motion.p
             initial={false}
@@ -106,12 +126,12 @@ export function Projects() {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.6, 0, 0.25, 1] }}
             className="mt-4 text-base leading-relaxed text-zinc-400"
           >
-            Selected work focused on analytics platforms, governance, and operational reporting.
+            {content.projectsSection.description}
           </motion.p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {resume.projects.slice(0, 5).map((project, index) => (
+          {content.projects.slice(0, 5).map((project, index) => (
             <ProjectCard
               key={project.name}
               project={project}

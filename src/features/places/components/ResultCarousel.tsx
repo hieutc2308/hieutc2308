@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, MapPin, ExternalLink } from "lucide-react";
+import { AlertTriangle, ChevronLeft, ChevronRight, MapPin, ExternalLink, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
@@ -17,12 +17,21 @@ interface PlaceCardProps {
 
 const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, cardSize }) => {
   const isCenter = position === 0;
+  const moveToCard = () => handleMove(position);
 
   return (
     <div
-      onClick={() => handleMove(position)}
+      role="button"
+      tabIndex={0}
+      onClick={moveToCard}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          moveToCard();
+        }
+      }}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 rounded-2xl transition-all duration-500 ease-in-out",
+        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 rounded-2xl transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
         isCenter
           ? "bg-blue-600 text-white border-blue-500"
           : "bg-zinc-900 text-zinc-100 border-zinc-700 hover:border-blue-500/50"
@@ -85,7 +94,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              "w-7 h-7 flex items-center justify-center rounded-lg border transition-all duration-200",
+              "w-11 h-11 flex items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
               isCenter
                 ? "border-white/30 text-white/70 hover:text-white hover:border-white/60"
                 : "border-zinc-700 text-zinc-500 hover:text-zinc-100 hover:border-zinc-500"
@@ -181,14 +190,14 @@ function CarouselCards({ suggestions }: { suggestions: PlaceSuggestion[] }) {
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
           <button
             onClick={() => handleMove(1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all duration-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
             aria-label="Previous"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={() => handleMove(-1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all duration-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
             aria-label="Next"
           >
             <ChevronRight className="w-4 h-4" />
@@ -203,9 +212,9 @@ export function ResultCarousel({ suggestions, loading, error, hasSearched, searc
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-80 gap-4">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>
+        <div className="animate-spin">
           <Loader2 className="w-7 h-7 text-blue-400" />
-        </motion.div>
+        </div>
         <p className="text-zinc-500 text-sm">Finding the best places for you...</p>
       </div>
     );
@@ -214,7 +223,7 @@ export function ResultCarousel({ suggestions, loading, error, hasSearched, searc
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3">
-        <p className="text-2xl">⚠️</p>
+        <AlertTriangle className="h-7 w-7 text-red-400" aria-hidden />
         <p className="text-zinc-400 text-center text-sm">{error}</p>
       </div>
     );
@@ -223,7 +232,7 @@ export function ResultCarousel({ suggestions, loading, error, hasSearched, searc
   if (hasSearched && suggestions.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-3">
-        <p className="text-2xl">🔍</p>
+        <Search className="h-7 w-7 text-zinc-500" aria-hidden />
         <p className="text-zinc-400 text-center text-sm">No matching places found. Try a different query.</p>
       </div>
     );

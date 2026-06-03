@@ -92,7 +92,7 @@ export function PlaceSearch() {
               <button
                 key={entry.id}
                 onClick={() => restoreHistory(entry)}
-                className={`flex-shrink-0 text-xs px-3 py-1.5 rounded-full border transition-all duration-200 whitespace-nowrap ${
+                className={`min-h-11 flex-shrink-0 rounded-full border px-3 text-xs transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 ${
                   activeHistoryId === entry.id
                     ? "border-blue-500/60 bg-blue-500/10 text-blue-300"
                     : "border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-zinc-500 hover:text-zinc-300"

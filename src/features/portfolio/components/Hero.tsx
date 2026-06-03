@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { AnimatedHero } from "@/shared/ui/animated-hero";
 import { BorderGlowButton } from "@/shared/ui/border-glow-button";
 import { GithubIcon, LinkedinIcon } from "@/shared/ui/icons";
+import content from "@/content/portfolio-content.json";
 
 export function Hero() {
   return (
@@ -17,20 +18,20 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center text-center">
         <div className="mb-6">
           <span className="inline-block text-sm font-medium text-blue-400 border border-blue-500/30 rounded-full px-4 py-1.5 bg-blue-500/10 tracking-wide uppercase">
-            Hanoi, Vietnam
+            {content.basics.location}
           </span>
         </div>
 
         <div className="mb-8">
           <AnimatedHero
-            prefix="Tran Chi Hieu"
-            titles={["BI Developer", "Data Analyst", "Analytic Engineer"]}
+            prefix={content.basics.name}
+            titles={content.hero.titles}
           />
         </div>
 
         <div className="relative mb-8 max-w-3xl text-base sm:text-lg md:text-xl">
           <p className="leading-relaxed text-zinc-300">
-            I design governed Power BI models, executive dashboards, and automated reporting pipelines that turn operational data into decisions.
+            {content.hero.summary}
           </p>
         </div>
 
@@ -39,12 +40,12 @@ export function Hero() {
             className="rounded-full border border-blue-500/35 bg-blue-500/10 px-8 py-3 text-sm font-semibold text-blue-100 transition-colors duration-200 hover:border-blue-400/60 hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
             onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
           >
-            See My Work
+            {content.hero.primaryCta}
           </button>
 
           <div className="flex items-center gap-3">
             <BorderGlowButton
-              href="https://www.linkedin.com/in/hieutc2308/"
+              href={content.basics.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="bgb-icon text-zinc-400 hover:text-zinc-100 transition-colors"
@@ -52,7 +53,7 @@ export function Hero() {
               <LinkedinIcon />
             </BorderGlowButton>
             <BorderGlowButton
-              href="https://github.com/hieutc"
+              href={content.basics.github}
               target="_blank"
               rel="noopener noreferrer"
               className="bgb-icon text-zinc-400 hover:text-zinc-100 transition-colors"
@@ -71,7 +72,7 @@ export function Hero() {
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
       >
         <span className="text-[10px] font-medium tracking-[0.3em] uppercase text-zinc-600">
-          Scroll
+          {content.hero.scrollLabel}
         </span>
         {/* Mouse outline */}
         <div className="w-5 h-8 rounded-full border border-zinc-700 flex items-start justify-center pt-1.5">

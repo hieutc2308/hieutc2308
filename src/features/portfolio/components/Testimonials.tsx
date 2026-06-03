@@ -2,41 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import content from "@/content/portfolio-content.json";
 
-const TESTIMONIALS = [
-  {
-    id: 1,
-    name: "Sarah Chen",
-    title: "Analytics Manager @ Microsoft",
-    avatar: "/testimonials/sarah.png",
-    quote:
-      "Hieu completely transformed how our team consumes data. He rebuilt our entire Power BI environment from scratch — clean semantic models, lightning-fast DAX, and dashboards our execs actually understand. The time we used to spend wrangling reports is now spent on decisions.",
-  },
-  {
-    id: 2,
-    name: "James Rodriguez",
-    title: "Head of BI @ Deloitte Vietnam",
-    avatar: "/testimonials/james.png",
-    quote:
-      "Working with Hieu was a turning point for our analytics practice. His ability to translate complex business requirements into elegant data models is rare. He delivered a multi-source reporting suite in half the time we projected — and the quality was exceptional.",
-  },
-  {
-    id: 3,
-    name: "Nguyen Thi Mai",
-    title: "CFO @ VinGroup",
-    avatar: "/testimonials/mai.png",
-    quote:
-      "Hieu built our financial reporting layer entirely in Power BI with DAX measures I didn't think were possible. Real-time variance analysis, rolling forecasts, drill-through P&L — things that used to take our finance team days now happen instantly. Exceptional work.",
-  },
-  {
-    id: 4,
-    name: "David Park",
-    title: "Director of Data Strategy @ McKinsey",
-    avatar: "/testimonials/david.png",
-    quote:
-      "Few analysts have Hieu's combination of technical depth and business intuition. He doesn't just build dashboards — he asks the right questions first. His data models are production-ready on day one, and he mentors junior team members with genuine patience and clarity.",
-  },
-];
+const TESTIMONIALS = content.testimonialsSection.items;
 
 const ORBIT_DURATION_S = 15;
 const AVATAR_SIZE = 84;
@@ -135,16 +103,16 @@ export function Testimonials() {
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
                 <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
               </svg>
-              <span className="shine-text">Testimonials</span>
+              <span className="shine-text">{content.testimonialsSection.sectionLabel}</span>
             </span>
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-6">
-            What others<br />say
+            {content.testimonialsSection.headingLine1}<br />{content.testimonialsSection.headingLine2}
           </h2>
 
           <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
-            I&apos;ve worked with some amazing people over the years, here is their kind words about me.
+            {content.testimonialsSection.description}
           </p>
         </div>
 
@@ -210,7 +178,7 @@ export function Testimonials() {
             <button
               id="testimonial-prev"
               onClick={() => navigateTo(virtualCurrent - 1)}
-              aria-label="Previous testimonial"
+              aria-label={content.testimonialsSection.previousLabel}
               className="w-10 h-10 shrink-0 cursor-pointer rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
@@ -225,7 +193,7 @@ export function Testimonials() {
             <button
               id="testimonial-next"
               onClick={() => navigateTo(virtualCurrent + 1)}
-              aria-label="Next testimonial"
+              aria-label={content.testimonialsSection.nextLabel}
               className="w-10 h-10 shrink-0 cursor-pointer rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-blue-500/60 hover:text-blue-500 transition-colors"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
