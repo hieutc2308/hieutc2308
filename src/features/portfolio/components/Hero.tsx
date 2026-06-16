@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Download } from "lucide-react";
 import { AnimatedHero } from "@/shared/ui/animated-hero";
 import { BorderGlowButton } from "@/shared/ui/border-glow-button";
 import { GithubIcon, LinkedinIcon } from "@/shared/ui/icons";
@@ -36,12 +37,22 @@ export function Hero() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-4">
-          <button
-            className="rounded-full border border-blue-500/35 bg-blue-500/10 px-8 py-3 text-sm font-semibold text-blue-100 transition-colors duration-200 hover:border-blue-400/60 hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-            onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            {content.hero.primaryCta}
-          </button>
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <button
+              className="rounded-full border border-blue-500/35 bg-blue-500/10 px-8 py-3 text-sm font-semibold text-blue-100 transition-colors duration-200 hover:border-blue-400/60 hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              {content.hero.primaryCta}
+            </button>
+            <a
+              href={content.resume.primaryHref}
+              download
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/80 px-8 py-3 text-sm font-semibold text-zinc-100 transition-colors duration-200 hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            >
+              <Download className="h-4 w-4" />
+              {content.resume.primaryLabel}
+            </a>
+          </div>
 
           <div className="flex items-center gap-3">
             <BorderGlowButton

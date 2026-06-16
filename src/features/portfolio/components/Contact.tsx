@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useRef } from "react";
-import { MapPin, Send } from "lucide-react";
+import { Download, MapPin, Send } from "lucide-react";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 import content from "@/content/portfolio-content.json";
 
@@ -48,6 +48,29 @@ export function Contact() {
             <div className="flex items-center gap-2 text-sm text-zinc-500">
               <MapPin className="w-4 h-4 shrink-0" />
               <span>{content.basics.location}</span>
+            </div>
+            <div className="mt-6">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+                {content.resume.contactLabel}
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={content.resume.primaryHref}
+                  download
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-500/35 bg-blue-500/10 px-5 py-2.5 text-sm font-semibold text-blue-100 transition-colors duration-200 hover:border-blue-400/60 hover:bg-blue-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                >
+                  <Download className="h-4 w-4" />
+                  {content.resume.primaryLabel}
+                </a>
+                <a
+                  href={content.resume.detailedHref}
+                  download
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/70 px-5 py-2.5 text-sm font-semibold text-zinc-100 transition-colors duration-200 hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+                >
+                  <Download className="h-4 w-4" />
+                  {content.resume.detailedLabel}
+                </a>
+              </div>
             </div>
           </motion.div>
 

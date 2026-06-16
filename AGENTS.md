@@ -9,6 +9,8 @@ This is a personal web app for Tran Chi Hieu. It has two user-facing modules:
 
 ## Working Rules
 
+- For new update work, create a short-lived branch before editing, using the `hieutc/` prefix unless the user asks for a different branch name.
+- Once the update is complete and verified, merge the branch back into the original base branch.
 - Preserve behavior during structural refactors unless the user explicitly asks for product changes.
 - Keep changes surgical: do not redesign UI, alter copy, or remove features while doing architecture cleanup.
 - Update docs in the same change when structure, paths, env vars, or workflows change.

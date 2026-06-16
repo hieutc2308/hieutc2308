@@ -4,7 +4,7 @@
     "headline": "BI Developer | Data Analyst",
     "location": "Hanoi, Vietnam",
     "github": "https://github.com/hieutc",
-    "linkedin": "https://linkedin.com/in/hieutc"
+    "linkedin": "https://www.linkedin.com/in/hieutc2308/"
   },
   "summary": "Analytical and results-driven BI Developer / Data Analyst with 6+ years of experience bridging the gap between raw data and business strategy. Experienced in designing data models, optimizing DAX, and automating Power BI solutions. Proven track record in building multi-tenant reporting solutions and delivering insights that improve operational efficiency.",
   "site": {
@@ -32,6 +32,13 @@
     "summary": "I design governed Power BI models, executive dashboards, and automated reporting pipelines for teams that need reliable decision intelligence.",
     "primaryCta": "See My Work",
     "scrollLabel": "Scroll"
+  },
+  "resume": {
+    "primaryHref": "/cv/tran-chi-hieu-cv.pdf",
+    "detailedHref": "/cv/tran-chi-hieu-cv-detailed.pdf",
+    "primaryLabel": "Download CV",
+    "detailedLabel": "Detailed CV",
+    "contactLabel": "CV downloads"
   },
   "about": {
     "sectionLabel": "About",
