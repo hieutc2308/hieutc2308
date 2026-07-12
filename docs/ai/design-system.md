@@ -45,6 +45,9 @@ Use semantic CSS aliases in `src/app/globals.css` when a value becomes repeated 
 ## Motion
 
 - Framer Motion section entrances should be purposeful and one-time.
+- Use `src/shared/ui/motion.ts` for section reveal timing: visible SSR content, a 16px upward reveal, 550ms duration, and the shared `MOTION_EASE` curve.
+- Use spring motion only for direct state changes such as expanding the top navigation.
+- Keep ambient motion to one meaningful effect per viewport. Grid, section labels, skills nodes, and testimonial cards should remain still until the user interacts.
 - Avoid hiding SSR content behind client-only animation state.
 - Keep hover transitions short, usually `duration-200`.
 - Shadows are earned by interaction. Use deep shadows for project hover/elevated overlays, not as default decoration.

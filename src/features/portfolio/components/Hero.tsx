@@ -87,11 +87,7 @@ export function Hero() {
         </span>
         {/* Mouse outline */}
         <div className="w-5 h-8 rounded-full border border-zinc-700 flex items-start justify-center pt-1.5">
-          <motion.div
-            className="w-0.5 h-1.5 rounded-full bg-zinc-400"
-            animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <div className="h-1.5 w-0.5 rounded-full bg-zinc-400" />
         </div>
       </motion.div>
     </section>

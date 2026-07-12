@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { BriefcaseBusiness, CalendarDays, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 import content from "@/content/portfolio-content.json";
 
 export function Experience() {
@@ -15,20 +16,16 @@ export function Experience() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-14 max-w-2xl">
           <motion.span
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView)}
             className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-blue-400"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">{content.experience.sectionLabel}</span>
+            <span>{content.experience.sectionLabel}</span>
           </motion.span>
           <motion.h2
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView, 0.05)}
             className="text-4xl font-bold text-zinc-100 md:text-5xl"
           >
             {content.experience.heading}
@@ -42,9 +39,7 @@ export function Experience() {
             {content.experience.roles.map((role, index) => (
               <motion.article
                 key={`${role.company}-${role.title}`}
-                initial={false}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.65, delay: index * 0.08, ease: [0.6, 0, 0.25, 1] }}
+                {...revealFromBelow(isInView, index * 0.07)}
                 className="relative pl-12 md:grid md:grid-cols-2 md:gap-12 md:pl-0"
               >
                 <div className="absolute left-0 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-blue-500/45 bg-zinc-950 text-blue-300 shadow-[0_0_24px_rgba(59,130,246,0.22)] md:left-1/2 md:-translate-x-1/2">

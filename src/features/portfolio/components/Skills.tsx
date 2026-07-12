@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import RadialOrbitalTimeline, { type OrbitalItem } from "@/shared/ui/radial-orbital-timeline";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 import {
   BarChart3,
   Code2,
@@ -44,18 +45,14 @@ export function Skills() {
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="mb-6">
           <motion.span
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
+            {...revealFromBelow(isInView)}
             className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden><path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" /></svg>
-            <span className="shine-text">{content.skillsSection.sectionLabel}</span>
+            <span>{content.skillsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.05 }}
+            {...revealFromBelow(isInView, 0.05)}
             className="text-4xl md:text-5xl font-bold text-zinc-100 mb-2"
           >
             {content.skillsSection.heading}
@@ -63,9 +60,7 @@ export function Skills() {
         </div>
 
         <motion.div
-          initial={false}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          {...revealFromBelow(isInView, 0.12)}
         >
           <div className="md:hidden" data-testid="skills-capability-matrix">
             <div className="mb-4 flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/70 p-4">

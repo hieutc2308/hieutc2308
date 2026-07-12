@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useRef } from "react";
 import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 
 const rows = [
   ...content.certifications.map((c) => ({
@@ -31,20 +32,16 @@ export function Certifications() {
         {/* Left: heading */}
         <div className="md:w-64 shrink-0">
           <motion.span
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView)}
             className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">{content.certificationsSection.sectionLabel}</span>
+            <span>{content.certificationsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.05 }}
+            {...revealFromBelow(isInView, 0.05)}
             className="text-4xl md:text-5xl font-bold text-zinc-100 leading-tight"
           >
             {content.certificationsSection.headingLine1}
@@ -58,9 +55,7 @@ export function Certifications() {
           {rows.map((row, i) => (
             <motion.div
               key={row.name}
-              initial={false}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.6, 0, 0.25, 1] }}
+              {...revealFromBelow(isInView, i * 0.07)}
             >
               {i === 0 && <div className="border-t border-zinc-800" />}
               {row.href ? (

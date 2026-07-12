@@ -5,6 +5,7 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 import { Navigation, Menu } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/shared/lib/utils";
+import { subtleSpring } from "@/shared/ui/motion";
 
 export interface NavItem {
   name: string;
@@ -62,12 +63,12 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
     >
       <motion.nav
         layout
-        transition={{ type: "spring", damping: 26, stiffness: 300 }}
+        transition={subtleSpring}
         onClick={handleNavClick}
-        whileHover={!isExpanded ? { scale: 1.08 } : {}}
-        whileTap={!isExpanded ? { scale: 0.95 } : {}}
+        whileHover={!isExpanded ? { scale: 1.03 } : {}}
+        whileTap={!isExpanded ? { scale: 0.98 } : {}}
         className={cn(
-          "relative flex items-center overflow-hidden rounded-full border border-white/[0.14] bg-zinc-800/90 backdrop-blur-md h-12 shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.10),0_0_24px_rgba(167,139,250,0.10),0_0_48px_rgba(34,211,238,0.06)]",
+          "relative flex items-center overflow-hidden rounded-full border border-white/[0.14] bg-zinc-800/90 backdrop-blur-md h-12 shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.10)]",
           isExpanded ? "px-2" : "w-12 justify-center cursor-pointer"
         )}
       >

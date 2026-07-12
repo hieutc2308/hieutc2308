@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 interface AnimatedHeroProps {
   prefix?: string;
@@ -10,13 +11,16 @@ interface AnimatedHeroProps {
 
 function AnimatedHero({ prefix = "I am a", titles, description }: AnimatedHeroProps) {
   const [titleNumber, setTitleNumber] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const timeoutId = setTimeout(() => {
       setTitleNumber((prev) => (prev === titles.length - 1 ? 0 : prev + 1));
-    }, 2000);
+    }, 3200);
     return () => clearTimeout(timeoutId);
-  }, [titleNumber, titles]);
+  }, [shouldReduceMotion, titleNumber, titles]);
 
   return (
     <div className="w-full">

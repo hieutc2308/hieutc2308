@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 
 const MotionLink = motion.create(Link);
 
@@ -17,13 +18,11 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
   return (
     <MotionLink
       href={project.slug ? `/projects/${project.slug}` : "#"}
-      initial={false}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay: index * 0.08, ease: [0.6, 0, 0.25, 1] }}
+      {...revealFromBelow(isInView, index * 0.07)}
       className={[
         "group relative flex min-h-[320px] overflow-hidden rounded-2xl border border-white/[0.08]",
-        "bg-zinc-950/70 p-6 transition-[border-color,box-shadow,transform] duration-300",
-        "hover:-translate-y-1 hover:border-blue-500/35 hover:shadow-[0_24px_70px_rgba(0,0,0,0.42)]",
+        "bg-zinc-950/70 p-6 transition-[border-color,box-shadow,transform] duration-200",
+        "hover:-translate-y-0.5 hover:border-blue-500/35 hover:shadow-[0_20px_56px_rgba(0,0,0,0.36)]",
         featured ? "md:col-span-2 md:min-h-[390px] md:p-8" : "md:min-h-[390px]",
       ].join(" ")}
     >
@@ -102,28 +101,22 @@ export function Projects() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-12 max-w-2xl">
           <motion.span
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView)}
             className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
               <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
             </svg>
-            <span className="shine-text">{content.projectsSection.sectionLabel}</span>
+            <span>{content.projectsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView, 0.05)}
             className="text-4xl md:text-5xl font-bold text-zinc-100"
           >
             {content.projectsSection.heading}
           </motion.h2>
           <motion.p
-            initial={false}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView, 0.1)}
             className="mt-4 text-base leading-relaxed text-zinc-400"
           >
             {content.projectsSection.description}

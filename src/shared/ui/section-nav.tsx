@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { MOTION_EASE } from "@/shared/ui/motion";
 
 export interface SectionNavItem {
   id: string;
@@ -69,7 +70,7 @@ export function SectionNav({ sections }: SectionNavProps) {
                   initial={{ opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
-                  transition={{ duration: 0.2, ease: [0.6, 0, 0.25, 1] }}
+                  transition={{ duration: 0.2, ease: MOTION_EASE }}
                   className={`text-sm font-semibold tracking-wide uppercase ${
                     isActive ? "text-zinc-100" : "text-zinc-400"
                   }`}
@@ -108,7 +109,7 @@ export function SectionNav({ sections }: SectionNavProps) {
                     ? "#71717a"
                     : "#52525b",
                 }}
-                transition={{ duration: 0.25, ease: [0.6, 0, 0.25, 1] }}
+                transition={{ duration: 0.2, ease: MOTION_EASE }}
                 className="rounded-full"
               />
             </div>

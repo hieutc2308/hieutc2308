@@ -1,50 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import content from "@/content/portfolio-content.json";
 
 const TESTIMONIALS = content.testimonialsSection.items;
 
-const ORBIT_DURATION_S = 15;
 const AVATAR_SIZE = 84;
-const RING_R = 38;
-const CIRCUMFERENCE = 2 * Math.PI * RING_R;
-
-function ProgressRing({ progress }: { progress: number }) {
-  const offset = CIRCUMFERENCE * (1 - Math.min(progress, 1));
-  const center = AVATAR_SIZE / 2;
-
-  return (
-    <svg
-      width={AVATAR_SIZE}
-      height={AVATAR_SIZE}
-      viewBox={`0 0 ${AVATAR_SIZE} ${AVATAR_SIZE}`}
-      className="absolute inset-0"
-      style={{ transform: "rotate(-90deg)", pointerEvents: "none" }}
-    >
-      <circle
-        cx={center}
-        cy={center}
-        r={RING_R}
-        fill="none"
-        stroke="rgba(255,255,255,0.10)"
-        strokeWidth="2"
-      />
-      <circle
-        cx={center}
-        cy={center}
-        r={RING_R}
-        fill="none"
-        stroke="#3B82F6"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeDasharray={CIRCUMFERENCE}
-        strokeDashoffset={offset}
-      />
-    </svg>
-  );
-}
 
 const MULTIPLIER = 5;
 const n = TESTIMONIALS.length;
@@ -55,16 +17,10 @@ const EXTENDED_TESTIMONIALS = Array.from({ length: MULTIPLIER }).flatMap((_, chu
 export function Testimonials() {
   const [virtualCurrent, setVirtualCurrent] = useState(2 * n);
   const [isTransitioning, setIsTransitioning] = useState(true);
-  const [progress, setProgress] = useState(0);
-
-  const rafRef = useRef<number>(0);
-  const startRef = useRef<number>(0);
 
   const navigateTo = useCallback((nextVirtualIdx: number) => {
-    cancelAnimationFrame(rafRef.current);
     if (!isTransitioning) setIsTransitioning(true);
     setVirtualCurrent(nextVirtualIdx);
-    setProgress(0);
   }, [isTransitioning]);
 
   const handleTransitionEnd = () => {
@@ -74,23 +30,6 @@ export function Testimonials() {
       setVirtualCurrent(2 * n + remainder);
     }
   };
-
-  useEffect(() => {
-    startRef.current = performance.now();
-
-    const tick = (now: number) => {
-      const p = (now - startRef.current) / (ORBIT_DURATION_S * 1000);
-      setProgress(p);
-      if (p < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        navigateTo(virtualCurrent + 1);
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [virtualCurrent, navigateTo]);
 
   const actualIndex = ((virtualCurrent % n) + n) % n;
 
@@ -103,7 +42,7 @@ export function Testimonials() {
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
                 <path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" />
               </svg>
-              <span className="shine-text">{content.testimonialsSection.sectionLabel}</span>
+              <span>{content.testimonialsSection.sectionLabel}</span>
             </span>
           </div>
 
@@ -134,6 +73,7 @@ export function Testimonials() {
                 <div
                   key={t.uiId}
                   className="w-[85%] shrink-0 testimonial-card"
+                  aria-hidden={idx !== virtualCurrent}
                 >
                   <div
                     className={`transition-opacity duration-700 ${
@@ -156,7 +96,9 @@ export function Testimonials() {
                             sizes="(max-width: 768px) 80px, 80px"
                           />
                         </div>
-                        {idx === virtualCurrent && <ProgressRing progress={progress} />}
+                        {idx === virtualCurrent && (
+                          <span className="pointer-events-none absolute inset-0 rounded-full border border-blue-500/50" />
+                        )}
                       </div>
 
                       <div className="min-w-0">

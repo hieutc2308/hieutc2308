@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { HyperTextParagraph } from "@/shared/ui/hyper-text-paragraph";
 import { StatCardStack } from "@/features/portfolio/components/StatCardStack";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 import content from "@/content/portfolio-content.json";
 
 export function About() {
@@ -19,13 +20,11 @@ export function About() {
         <div className="grid grid-cols-1 gap-14 md:grid-cols-[0.95fr_1.05fr] md:gap-16 md:items-center">
           {/* Text */}
           <motion.div
-            initial={false}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView)}
           >
             <span className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden><path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" /></svg>
-              <span className="shine-text">{content.about.sectionLabel}</span>
+              <span>{content.about.sectionLabel}</span>
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-6">
               {content.about.heading}
@@ -42,9 +41,7 @@ export function About() {
 
           {/* Stat card stack */}
           <motion.div
-            initial={false}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView, 0.08)}
             className="md:pl-2"
           >
             <StatCardStack />

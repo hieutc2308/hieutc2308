@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useRef } from "react";
 import { Download, MapPin, Send } from "lucide-react";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
+import { revealFromBelow } from "@/shared/ui/motion";
 import content from "@/content/portfolio-content.json";
 
 export function Contact() {
@@ -33,13 +34,11 @@ export function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           {/* Left */}
           <motion.div
-            initial={false}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView)}
           >
             <span className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden><path d="M6 0l1.5 4.5L12 6l-4.5 1.5L6 12 4.5 7.5 0 6l4.5-1.5z" fill="currentColor" /></svg>
-              <span className="shine-text">{content.contact.sectionLabel}</span>
+              <span>{content.contact.sectionLabel}</span>
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">{content.contact.heading}</h2>
             <p className="text-zinc-400 leading-relaxed mb-8">
@@ -77,9 +76,7 @@ export function Contact() {
           {/* Right — form */}
           <motion.form
             onSubmit={handleSubmit}
-            initial={false}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.6, 0, 0.25, 1] }}
+            {...revealFromBelow(isInView, 0.1)}
             className="flex flex-col gap-4"
           >
             <input

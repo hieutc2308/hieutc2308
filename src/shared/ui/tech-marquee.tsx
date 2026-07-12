@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 const stack = [
   // Microsoft
@@ -18,7 +19,7 @@ const stack = [
   { name: "Snowflake",      icon: "/icons/tech/snowflake.svg",      color: "#29B5E8", bg: "#29B5E815" },
 ];
 
-const SPEED = 60; // px/s
+const SPEED = 36; // px/s
 const GAP = 16;   // px between items
 const SMOOTH_TAU = 0.18;
 
@@ -27,6 +28,7 @@ export function TechMarquee() {
   const trackRef     = useRef<HTMLDivElement>(null);
   const seqRef       = useRef<HTMLUListElement>(null);
   const hoveredRef   = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const [seqWidth, setSeqWidth] = useState(0);
   const [copies, setCopies]     = useState(2);
@@ -56,6 +58,10 @@ export function TechMarquee() {
   useEffect(() => {
     const track = trackRef.current;
     if (!track || seqWidth === 0) return;
+    if (shouldReduceMotion) {
+      track.style.transform = "none";
+      return;
+    }
 
     let raf: number;
     let lastTs: number | null = null;
@@ -77,7 +83,7 @@ export function TechMarquee() {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [seqWidth]);
+  }, [seqWidth, shouldReduceMotion]);
 
   return (
     <div
