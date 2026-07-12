@@ -73,7 +73,7 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* Right — form */}
+          {/* Right - form */}
           <motion.form
             onSubmit={handleSubmit}
             {...revealFromBelow(isInView, 0.1)}

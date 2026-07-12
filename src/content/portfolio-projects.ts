@@ -31,20 +31,20 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
   "healthtech-clinic-analytics": {
     slug: "healthtech-clinic-analytics",
     overview:
-      "Embedded analytics case study for a multi-tenant health tech reporting platform. Use this page to collect architecture notes, dashboard screenshots, data model decisions, and delivery evidence.",
+      "Embedded analytics case study for a multi-tenant health tech reporting platform. The delivery covered six reports across 50+ client organizations.",
     thesis:
-      "A governed embedded analytics layer for clinic reporting, designed around reusable Power BI models and automated delivery workflows.",
-    role: "BI model design, dashboard delivery, DAX optimization, and workspace automation support.",
+      "A governed embedded analytics layer for clinic reporting, designed around reusable Power BI models, performance tuning, and automated delivery workflows.",
+    role: "End-to-end Power BI delivery, semantic model design, DAX optimization, and workspace deployment automation.",
     executiveQuestion:
       "How can clinic-level reporting stay consistent across tenants while keeping latency low enough for operational decisions?",
     architecture:
-      "Power BI semantic models sit on curated transformations, with DirectQuery paths for near real-time reporting and Azure DevOps plus PowerShell automation for workspace delivery and refresh monitoring.",
+      "Power BI Import and DirectQuery semantic models sit on client data sources, with Azure DevOps, PowerShell, and the Power BI REST API automating delivery across client workspaces. A Fabric telemetry pipeline monitors report latency, usage, and operational issues.",
     outcome:
-      "The platform supported multi-tenant reporting with governed models, optimized DAX, and near real-time latency for clinic analytics.",
+      "The platform delivered six embedded reports across 50+ client organizations, reducing DirectQuery report load and query time from up to 12 seconds to around 1-3 seconds.",
     evidence: [
-      { label: "Delivery model", value: "Multi-tenant", note: "Built for multiple client workspaces" },
-      { label: "Latency target", value: "Near real-time", note: "DirectQuery integrated with Spark" },
-      { label: "Governance", value: "Automated", note: "Workspace creation and refresh alerting" }
+      { label: "Reports", value: "6", note: "Embedded reports delivered" },
+      { label: "Organizations", value: "50+", note: "Client organizations served" },
+      { label: "Load time", value: "1-3 sec", note: "DirectQuery report load and query time after optimization" }
     ],
     folderPath: "content/projects/healthtech-clinic-analytics",
     documents: [
@@ -68,37 +68,37 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
       {
         title: "Context",
         body:
-          "Summarize the business problem, user groups, source systems, reporting cadence, and constraints around embedded Power BI delivery.",
+          "Client organizations needed embedded analytics that could deliver consistent reporting and responsive performance across multiple workspaces.",
       },
       {
         title: "Approach",
         body:
-          "Document the semantic model, DirectQuery or import decisions, dbt transformations, deployment workflow, and governance controls.",
+          "Designed semantic models and reports, optimized DAX and DirectQuery performance, then automated multi-client deployment with Azure DevOps, PowerShell, and the Power BI REST API.",
       },
       {
         title: "Outcome",
         body:
-          "Capture measurable improvements such as reduced latency, workspace automation, dashboard adoption, performance gains, and stakeholder impact.",
+          "Delivered six reports for 50+ client organizations, reduced load and query time to around 1-3 seconds, and standardized 15+ KPIs across client databases.",
       },
     ],
   },
   "powerbi-admin-monitoring": {
     slug: "powerbi-admin-monitoring",
     overview:
-      "Governance and usage monitoring case study for Power BI administration. Use this page to organize telemetry design, Fabric pipeline notes, and dashboard evidence.",
+      "Monitoring proof of concept for Power BI report latency, usage, and operational issues.",
     thesis:
-      "A historical governance layer for Power BI administration, extending default workspace views with durable telemetry and audit analytics.",
-    role: "Pipeline design, Fabric lakehouse setup, notebook transformation, and Power BI monitoring dashboard delivery.",
+      "A Fabric-based telemetry pipeline that turns operational signals into Power BI monitoring dashboards.",
+    role: "Telemetry pipeline design, notebook and Dataflow implementation, and Power BI monitoring dashboard delivery.",
     executiveQuestion:
-      "How can admins see workspace and user activity trends over time instead of relying on short-lived operational views?",
+      "How can report latency, usage, and operational issues be made visible for ongoing embedded analytics delivery?",
     architecture:
-      "Admin API telemetry is captured into Fabric storage, transformed with Fabric notebooks and Dataflow Gen 2, and modeled for daily user activity, workspace metrics, and audit-log review.",
+      "Fabric notebooks and Dataflow combine Power BI REST API and Azure Analytics logs into telemetry that powers monitoring dashboards.",
     outcome:
-      "The monitoring model created historical visibility into usage and governance patterns for Power BI administration.",
+      "The proof of concept created a reusable view of report latency, usage, and operational issues.",
     evidence: [
-      { label: "Telemetry", value: "Historical", note: "Admin API activity retained for trend analysis" },
-      { label: "Platform", value: "Fabric", note: "Notebook, Dataflow, and Lakehouse pipeline" },
-      { label: "Coverage", value: "Workspace + user", note: "Activity and workspace-level metrics" }
+      { label: "Telemetry", value: "Operational", note: "Latency, usage, and issue signals" },
+      { label: "Platform", value: "Fabric", note: "Notebooks and Dataflow" },
+      { label: "Sources", value: "API + logs", note: "Power BI REST API and Azure Analytics logs" }
     ],
     folderPath: "content/projects/powerbi-admin-monitoring",
     documents: [
@@ -122,37 +122,37 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
       {
         title: "Context",
         body:
-          "Explain the admin visibility gap, historical logging need, and target governance questions for workspace and user activity.",
+          "Embedded analytics delivery needed a clear way to monitor report performance, usage, and operational issues.",
       },
       {
         title: "Approach",
         body:
-          "Describe the Fabric pipeline, lakehouse storage, notebook transformations, and Power BI model used to analyze audit activity.",
+          "Built a Fabric telemetry pipeline with notebooks, Dataflow, the Power BI REST API, and Azure Analytics logs.",
       },
       {
         title: "Outcome",
         body:
-          "Add examples of improved monitoring, historical trend analysis, faster audits, and reduced manual admin checks.",
+          "The proof of concept provided monitoring dashboards for report latency, usage, and operational issue review.",
       },
     ],
   },
   "fashion-retail-analytics": {
     slug: "fashion-retail-analytics",
     overview:
-      "Retail analytics platform case study for a legacy-to-cloud migration. Use this page for migration notes, dashboard screenshots, and modeling decisions.",
+      "Retail analytics platform case study for a legacy-to-cloud migration, including dbt test review, Dagster monitoring, and Snowflake reconciliation.",
     thesis:
-      "A retail analytics migration effort that moved reporting toward a cloud warehouse foundation and modeled executive sales KPIs for Power BI.",
-    role: "Data cleaning, dbt transformation support, Dagster validation, star-schema modeling, and Power BI dashboard delivery.",
+      "A retail analytics migration effort that validated a cloud warehouse foundation and modeled sales KPIs for Power BI.",
+    role: "dbt test review, Dagster pipeline monitoring, Snowflake data reconciliation, and Power BI dashboard delivery.",
     executiveQuestion:
       "How can sales reporting remain trusted while legacy data is cleaned, migrated, validated, and remodeled for cloud analytics?",
     architecture:
-      "dbt transformations and Dagster checks support the Snowflake migration, with star-schema modeling and Power BI dashboards layered on top for sales KPI reporting.",
+      "dbt tests and Dagster runs support the Snowflake migration, with SQL reconciliation across 40+ tables and Power BI dashboards for sales KPI reporting.",
     outcome:
-      "The platform supported cloud reporting reliability through migration validation, modeled sales KPIs, and refresh automation.",
+      "The project validated a cloud warehouse migration by reconciling 40+ Snowflake tables, monitoring pipelines, and supporting enterprise retail reporting.",
     evidence: [
       { label: "Warehouse", value: "Snowflake", note: "Legacy-to-cloud migration target" },
-      { label: "Validation", value: "Dagster", note: "Pipeline monitoring and migrated dataset checks" },
-      { label: "Reporting", value: "Power BI", note: "Sales KPI dashboards" }
+      { label: "Reconciliation", value: "40+ tables", note: "Validated with SQL" },
+      { label: "Validation", value: "dbt + Dagster", note: "Tests and pipeline monitoring" }
     ],
     folderPath: "content/projects/fashion-retail-analytics",
     documents: [
@@ -176,17 +176,17 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
       {
         title: "Context",
         body:
-          "Summarize the retailer's migration goals, legacy data quality issues, and reporting expectations across sales stakeholders.",
+          "The migration needed trusted data validation before sales KPIs could be relied on for enterprise retail reporting.",
       },
       {
         title: "Approach",
         body:
-          "Document dbt transformations, Snowflake modeling, Dagster validation, Power BI semantic models, and refresh automation.",
+          "Reviewed dbt tests, monitored Dagster runs, reconciled Snowflake tables with SQL, and supported Power BI dashboard delivery.",
       },
       {
         title: "Outcome",
         body:
-          "Capture performance improvements, reporting reliability, stakeholder adoption, and migration quality checks.",
+          "Validated 40+ Snowflake tables and improved confidence in migrated datasets and sales KPI reporting.",
       },
     ],
   },
@@ -202,10 +202,10 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
     architecture:
       "SQL Server sources and Excel inputs are modeled into Power BI measures and dashboards covering workforce headcount, attendance, compliance, and performance monitoring.",
     outcome:
-      "The system maintained 97%–103% headcount accuracy and contributed to a 10–15% improvement in staffing efficiency.",
+      "The system maintained 97%-103% headcount accuracy and contributed to a 10%-15% improvement in staffing efficiency.",
     evidence: [
-      { label: "Accuracy", value: "97%–103%", note: "Headcount accuracy range" },
-      { label: "Efficiency", value: "10–15%", note: "Capacity planning improvement" },
+      { label: "Accuracy", value: "97%-103%", note: "Headcount accuracy range" },
+      { label: "Efficiency", value: "10%-15%", note: "Capacity planning improvement" },
       { label: "Domain", value: "BPO workforce", note: "Headcount, attendance, compliance, and performance KPIs" }
     ],
     folderPath: "content/projects/bpo-workforce-analytics",
@@ -241,60 +241,6 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         title: "Outcome",
         body:
           "Add staffing efficiency improvements, headcount accuracy, compliance visibility, and reporting cycle reductions.",
-      },
-    ],
-  },
-  "employee-turnover-analysis": {
-    slug: "employee-turnover-analysis",
-    overview:
-      "Predictive analytics case study for employee turnover drivers, exploratory analysis, model design, and visualization.",
-    thesis:
-      "A people analytics project that used exploratory analysis, sentiment analysis, and modeling to identify turnover drivers.",
-    role: "Data cleaning, exploratory analysis, sentiment analysis, regression modeling, and Tableau visualization.",
-    executiveQuestion:
-      "Which signals best explain employee resignation risk, and how can those drivers be communicated for action?",
-    architecture:
-      "Python, Pandas, and Matplotlib support cleaning and exploratory analysis, with sentiment analysis and a regression model feeding Tableau visual storytelling.",
-    outcome:
-      "The analysis identified primary turnover drivers and produced a predictive model with 82% accuracy.",
-    evidence: [
-      { label: "Records", value: "5,000", note: "Turnover records analyzed" },
-      { label: "Accuracy", value: "82%", note: "Regression model prediction accuracy" },
-      { label: "Output", value: "Tableau", note: "Visualized key findings" }
-    ],
-    folderPath: "content/projects/employee-turnover-analysis",
-    documents: [
-      {
-        label: "Project workspace",
-        type: "Folder",
-        note: "Store notebook exports, chart images, and model notes here.",
-      },
-      {
-        label: "Repository link",
-        type: "Repo",
-        note: "Add a notebook, demo repository, or sanitized analysis link when ready.",
-      },
-      {
-        label: "Model notes",
-        type: "Document",
-        note: "Capture features, assumptions, validation results, and limitations.",
-      },
-    ],
-    sections: [
-      {
-        title: "Context",
-        body:
-          "Summarize the turnover problem, dataset shape, business questions, and expected decision support.",
-      },
-      {
-        title: "Approach",
-        body:
-          "Document cleaning steps, EDA, sentiment analysis, model selection, validation, and Tableau reporting.",
-      },
-      {
-        title: "Outcome",
-        body:
-          "Add driver insights, model performance, recommended actions, and dashboard examples.",
       },
     ],
   },

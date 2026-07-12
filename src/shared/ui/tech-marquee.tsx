@@ -56,7 +56,7 @@ export function TechMarquee() {
     };
   }, [updateDimensions]);
 
-  // Animation loop — hoveredRef is read inside tick so this effect never
+  // Animation loop - hoveredRef is read inside tick so this effect never
   // restarts on hover, which would reset offset and cause a visible jump.
   useEffect(() => {
     const track = trackRef.current;

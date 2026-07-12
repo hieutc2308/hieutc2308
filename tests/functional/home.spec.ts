@@ -200,8 +200,8 @@ test.describe('Portfolio Home', () => {
 
     const matrix = page.getByTestId('skills-capability-matrix')
     await expect(matrix.getByText('Capability Matrix')).toBeVisible()
-    await expect(matrix.getByText('BI & Visualization')).toBeVisible()
-    await expect(matrix.getByText('Data Transform')).toBeVisible()
+    await expect(matrix.getByText(resumeData.skillsSection.items[0].title)).toBeVisible()
+    await expect(matrix.getByText(resumeData.skillsSection.items.at(-1)!.title)).toBeVisible()
   })
 
   // ── Projects ───────────────────────────────────────────────────────────────
@@ -235,7 +235,7 @@ test.describe('Portfolio Home', () => {
 
   test('project detail page shows executive case study framing', async ({ page }) => {
     await page.goto('/projects/healthtech-clinic-analytics')
-    await expect(page.getByRole('heading', { name: 'HealthTech Platform (Clinic Analytics)' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: resumeData.projects[0].name })).toBeVisible()
     await expect(page.getByText('Executive Case Study')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Executive Question' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Solution Architecture' })).toBeVisible()
