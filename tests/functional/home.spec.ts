@@ -18,7 +18,7 @@ test.describe('Portfolio Home', () => {
   // ── Page load ──────────────────────────────────────────────────────────────
 
   test('page title matches', async ({ page }) => {
-    await expect(page).toHaveTitle('Tran Chi Hieu — BI Developer & Data Analyst')
+    await expect(page).toHaveTitle('Tran Chi Hieu - Data Teller')
   })
 
   test('no broken images', async ({ page }) => {
@@ -319,6 +319,15 @@ test.describe('Portfolio Home', () => {
     await page.locator('#testimonials').scrollIntoViewIfNeeded()
     await expect(page.locator('#testimonial-prev')).toBeVisible()
     await expect(page.locator('#testimonial-next')).toBeVisible()
+  })
+
+  test('testimonial carousel advances on next', async ({ page }) => {
+    await page.locator('#testimonials').scrollIntoViewIfNeeded()
+    await expect(page.getByText('01 / 04', { exact: true })).toBeVisible()
+
+    await page.locator('#testimonial-next').click()
+
+    await expect(page.getByText('02 / 04', { exact: true })).toBeVisible()
   })
 
   // ── Footer ─────────────────────────────────────────────────────────────────

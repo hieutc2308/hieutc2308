@@ -1,8 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import content from "@/content/portfolio-content.json";
+import { revealFromBelow } from "@/shared/ui/motion";
+import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 
 const TESTIMONIALS = content.testimonialsSection.items;
 
@@ -15,6 +18,8 @@ const EXTENDED_TESTIMONIALS = Array.from({ length: MULTIPLIER }).flatMap((_, chu
 );
 
 export function Testimonials() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useRevealInView(ref, { once: true, margin: "-100px" });
   const [virtualCurrent, setVirtualCurrent] = useState(2 * n);
   const [isTransitioning, setIsTransitioning] = useState(true);
 
@@ -34,7 +39,12 @@ export function Testimonials() {
   const actualIndex = ((virtualCurrent % n) + n) % n;
 
   return (
-    <section id="testimonials" className="relative w-full py-24 px-6 overflow-hidden">
+    <motion.section
+      ref={ref}
+      id="testimonials"
+      {...revealFromBelow(isInView)}
+      className="relative w-full overflow-hidden px-6 py-24"
+    >
       <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.8fr] gap-16 items-center">
         <div>
           <div className="flex items-center gap-2 mb-5">
@@ -153,6 +163,6 @@ export function Testimonials() {
           padding: 1.5rem 1.75rem;
         }
       `}</style>
-    </section>
+    </motion.section>
   );
 }

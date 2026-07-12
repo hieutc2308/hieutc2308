@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { revealFromBelow } from "@/shared/ui/motion";
+import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 
 const stack = [
   // Microsoft
@@ -29,6 +31,7 @@ export function TechMarquee() {
   const seqRef       = useRef<HTMLUListElement>(null);
   const hoveredRef   = useRef(false);
   const shouldReduceMotion = useReducedMotion();
+  const isInView = useRevealInView(containerRef, { once: true, margin: "-100px" });
 
   const [seqWidth, setSeqWidth] = useState(0);
   const [copies, setCopies]     = useState(2);
@@ -86,8 +89,9 @@ export function TechMarquee() {
   }, [seqWidth, shouldReduceMotion]);
 
   return (
-    <div
-      className="relative py-8 border-y border-zinc-800/60 overflow-hidden"
+    <motion.div
+      {...revealFromBelow(isInView)}
+      className="relative overflow-hidden border-y border-zinc-800/60 py-8"
       ref={containerRef}
       onMouseEnter={() => { hoveredRef.current = true; }}
       onMouseLeave={() => { hoveredRef.current = false; }}
@@ -134,6 +138,6 @@ export function TechMarquee() {
           </ul>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

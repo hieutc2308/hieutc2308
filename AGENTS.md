@@ -39,6 +39,8 @@ npm test
 
 Run `npm run test:visual` when UI, layout, animation, or screenshot baselines may be affected.
 
+For every UI, layout, or animation update, use Playwright to verify the actual rendered page and intended interactions before completion.
+
 ## Key References
 
 - `docs/ai/architecture.md` - routes, data flow, env vars, and module boundaries.
