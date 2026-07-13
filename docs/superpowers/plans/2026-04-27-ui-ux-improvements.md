@@ -23,7 +23,7 @@
 
 ---
 
-## Task 1 — StatCardStack: shell, queue logic, stack layout
+## Task 1 - StatCardStack: shell, queue logic, stack layout
 
 **Files:**
 - Create: `src/features/portfolio/components/StatCardStack.tsx`
@@ -139,7 +139,7 @@ export function StatCardStack() {
 
   return (
     <div>
-      {/* Clip wrapper — hides the peeking cards' overflow on the right */}
+      {/* Clip wrapper - hides the peeking cards' overflow on the right */}
       <div
         className="overflow-hidden rounded-2xl cursor-pointer"
         style={{ paddingRight: 52, marginRight: -52 }}
@@ -237,7 +237,7 @@ git commit -m "feat: add StatCardStack shell with horizontal stack layout"
 
 ---
 
-## Task 2 — StatCardStack: Card 01 (Waveform) + Card 02 (Bars)
+## Task 2 - StatCardStack: Card 01 (Waveform) + Card 02 (Bars)
 
 **Files:**
 - Modify: `src/features/portfolio/components/StatCardStack.tsx`
@@ -358,7 +358,7 @@ Expected: no errors.
 npm run dev
 ```
 
-Open http://localhost:3000. Go to the About section. The right column should still show the old grid (StatCardStack isn't wired up yet — that's Task 4). No console errors.
+Open http://localhost:3000. Go to the About section. The right column should still show the old grid (StatCardStack isn't wired up yet - that's Task 4). No console errors.
 
 - [ ] **Step 4: Commit**
 
@@ -369,7 +369,7 @@ git commit -m "feat: add waveform and bars viz to StatCardStack"
 
 ---
 
-## Task 3 — StatCardStack: Card 03 (Orbiting certs) + Card 04 (Donut arcs)
+## Task 3 - StatCardStack: Card 03 (Orbiting certs) + Card 04 (Donut arcs)
 
 **Files:**
 - Modify: `src/features/portfolio/components/StatCardStack.tsx`
@@ -447,7 +447,7 @@ const DONUT_SEGS = [
   { pct: 0.30, color: "#93C5FD", label: "HR / Workforce" },
 ] as const;
 
-// cx=35, cy=35, r=26, gapDeg=12 — mirrors original About.tsx DonutCard exactly
+// cx=35, cy=35, r=26, gapDeg=12 - mirrors original About.tsx DonutCard exactly
 const CX = 35, CY = 35, R = 26, GAP = 12;
 
 function buildDonutPaths(): { d: string; color: string; label: string }[] {
@@ -540,7 +540,7 @@ git commit -m "feat: add cert orbits and donut arc draw viz to StatCardStack"
 
 ---
 
-## Task 4 — Wire StatCardStack into About.tsx
+## Task 4 - Wire StatCardStack into About.tsx
 
 **Files:**
 - Modify: `src/features/portfolio/components/About.tsx`
@@ -570,7 +570,7 @@ import { StatCardStack } from "@/features/portfolio/components/StatCardStack";
 Inside the `About` function, find the right-column `motion.div` that currently renders the 2×2 stat grid:
 
 ```tsx
-// BEFORE — find this block and replace it:
+// BEFORE - find this block and replace it:
 <motion.div
   initial={{ opacity: 0, x: 50 }}
   animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -584,7 +584,7 @@ Inside the `About` function, find the right-column `motion.div` that currently r
 </motion.div>
 ```
 
-Replace with — note the delay changes from `0.15` to `0.08` per spec:
+Replace with - note the delay changes from `0.15` to `0.08` per spec:
 
 ```tsx
 <motion.div
@@ -626,7 +626,7 @@ git commit -m "feat: replace About stat grid with StatCardStack"
 
 ---
 
-## Task 5 — Global motion fixes: Projects, Certifications, Contact
+## Task 5 - Global motion fixes: Projects, Certifications, Contact
 
 **Files:**
 - Modify: `src/features/portfolio/components/Projects.tsx`
@@ -644,7 +644,7 @@ transition={{ duration: 0.5 }}
 transition={{ duration: 0.6, ease: [0.6, 0, 0.25, 1] }}
 ```
 
-(The card stagger `delay: 0.08 * index` is already correct — leave it.)
+(The card stagger `delay: 0.08 * index` is already correct - leave it.)
 
 - [ ] **Step 2: Fix Certifications.tsx section label and row stagger**
 
@@ -703,7 +703,7 @@ git commit -m "fix: standardise motion tokens across Projects, Certifications, C
 
 ---
 
-## Task 6 — Projects: asymmetric gallery
+## Task 6 - Projects: asymmetric gallery
 
 **Files:**
 - Modify: `src/features/portfolio/components/Projects.tsx`
@@ -722,11 +722,11 @@ import { cn } from "@/shared/src/shared/lib/utils";
 import resume from "@/content/resume.json";
 
 // ─── Gallery card configuration ───────────────────────────────────────────────
-// One entry per project — order matches resume.projects[0..4]
+// One entry per project - order matches resume.projects[0..4]
 
 const GALLERY_CONFIG = [
   {
-    // 0 — HealthTech (wide top-left)
+    // 0 - HealthTech (wide top-left)
     col: "md:[grid-column:1/3]",
     row: "md:[grid-row:1/2]",
     gradient: "linear-gradient(135deg, #0c1e45 0%, #1a3a7a 50%, #0a1530 100%)",
@@ -743,7 +743,7 @@ const GALLERY_CONFIG = [
     ),
   },
   {
-    // 1 — Admin Monitor (tall right)
+    // 1 - Admin Monitor (tall right)
     col: "md:[grid-column:3/4]",
     row: "md:[grid-row:1/3]",
     gradient: "linear-gradient(200deg, #071428 0%, #0f2554 55%, #060e1c 100%)",
@@ -759,7 +759,7 @@ const GALLERY_CONFIG = [
     ),
   },
   {
-    // 2 — HR Analytics (tall left)
+    // 2 - HR Analytics (tall left)
     col: "md:[grid-column:1/2]",
     row: "md:[grid-row:2/4]",
     gradient: "linear-gradient(160deg, #101e48 0%, #0e285e 50%, #080f28 100%)",
@@ -774,7 +774,7 @@ const GALLERY_CONFIG = [
     ),
   },
   {
-    // 3 — Retail BI (small square mid)
+    // 3 - Retail BI (small square mid)
     col: "md:[grid-column:2/3]",
     row: "md:[grid-row:2/3]",
     gradient: "linear-gradient(115deg, #0a1c3e 0%, #152f6a 55%, #070e22 100%)",
@@ -789,7 +789,7 @@ const GALLERY_CONFIG = [
     ),
   },
   {
-    // 4 — Financial (wide bottom)
+    // 4 - Financial (wide bottom)
     col: "md:[grid-column:2/4]",
     row: "md:[grid-row:3/4]",
     gradient: "linear-gradient(150deg, #08111f 0%, #0c1e40 45%, #111e42 100%)",
@@ -991,7 +991,7 @@ Open http://localhost:3000, scroll to Projects. Verify:
 npm run build
 ```
 
-Expected: build succeeds with no errors. (The `export const dynamic = "force-dynamic"` in the API route is already in place — no change needed.)
+Expected: build succeeds with no errors. (The `export const dynamic = "force-dynamic"` in the API route is already in place - no change needed.)
 
 - [ ] **Step 5: Commit**
 
@@ -1011,7 +1011,7 @@ git commit -m "feat: replace Projects bento grid with asymmetric gallery"
   - Certs + donut: Task 3
   - Integration into About: Task 4
 - [x] **Spec section 3** (Projects gallery): Task 6
-- [x] **Removal**: `GlowCard`, `handlePointerMove`, `handlePointerLeave`, `glowVars`, `colSpans` — all deleted in Task 6's full file replacement
+- [x] **Removal**: `GlowCard`, `handlePointerMove`, `handlePointerLeave`, `glowVars`, `colSpans` - all deleted in Task 6's full file replacement
 - [x] **Mobile**: `grid-cols-1` on mobile in Task 6
 - [x] **Slug routing**: `ArrowUpRight` kept, card wrapped in `<motion.a>` in Task 6
 - [x] **Tags limit**: `project.tech.slice(0, 4)` in Task 6

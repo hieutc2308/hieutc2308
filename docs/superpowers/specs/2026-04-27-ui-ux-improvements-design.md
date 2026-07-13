@@ -1,4 +1,4 @@
-# UI/UX Improvements — Design Spec
+# UI/UX Improvements - Design Spec
 
 **Date:** 2026-04-27
 **Scope:** Global motion system audit + About section redesign + Projects section redesign
@@ -11,14 +11,14 @@
 ### Problem
 The site's animations were assembled from different sources. The easing identity (`cubic-bezier(0.6,0,0.25,1)`) is already consistent throughout, but six specific issues make it feel unpolished:
 
-1. Section labels (`Projects`, `Certifications`) have no explicit `ease` — they fall back to the browser's default `ease` curve.
+1. Section labels (`Projects`, `Certifications`) have no explicit `ease` - they fall back to the browser's default `ease` curve.
 2. Five different durations in use: `0.5s`, `0.6s`, `0.7s`, `0.8s`, `1.1s`.
 3. Four different stagger intervals: `0.07`, `0.08×index`, `0.10`, `0.15`.
-4. Cert icon entrance uses `type: "spring"` — inconsistent with every other entrance animation.
+4. Cert icon entrance uses `type: "spring"` - inconsistent with every other entrance animation.
 5. `x` offset mismatch: About uses `±50px`, Contact uses `±40px`.
-6. Line chart path animation uses `"easeInOut"` — diverges from the site-wide curve.
+6. Line chart path animation uses `"easeInOut"` - diverges from the site-wide curve.
 
-### Fix — Standardised Motion Tokens
+### Fix - Standardised Motion Tokens
 
 | Token | Value | Used for |
 |---|---|---|
@@ -32,13 +32,13 @@ The site's animations were assembled from different sources. The easing identity
 ### Changes per file
 
 **`src/features/portfolio/components/About.tsx`**
-- `LineChartCard`, `BarChartCard`, `CertCard` — **skip these fixes**; all three are deleted as part of Section 2 (StatCardStack).
+- `LineChartCard`, `BarChartCard`, `CertCard` - **skip these fixes**; all three are deleted as part of Section 2 (StatCardStack).
 - Section container left col: duration `0.7` ✓ (keep), ease already correct ✓
 - Section container right col: duration `0.7` ✓, delay `0.15` → `0.08` (one stagger unit)
 
 **`src/features/portfolio/components/Projects.tsx`**
 - Section label: add `ease: [0.6,0,0.25,1]`; duration `0.5` → `0.6`
-- Card stagger: `delay: 0.08 * index` ✓ (already correct — keep)
+- Card stagger: `delay: 0.08 * index` ✓ (already correct - keep)
 
 **`src/features/portfolio/components/Certifications.tsx`**
 - Section label: add `ease: [0.6,0,0.25,1]`; duration `0.5` → `0.6`
@@ -50,19 +50,19 @@ The site's animations were assembled from different sources. The easing identity
 
 ---
 
-## 2. About Section — Horizontal Stack Cards
+## 2. About Section - Horizontal Stack Cards
 
 ### Problem
 The right column displays four animated stat cards simultaneously. They feel disconnected from each other and from the rest of the page.
 
-### Solution — Sequential Horizontal Card Stack
+### Solution - Sequential Horizontal Card Stack
 
 Replace the `2×2` grid of stat cards with a single large card that cycles through all four stats. Cards stack horizontally (Android-style), with inactive cards peeking to the right.
 
 ### Layout
 
 ```
-[ Active card — full size, full opacity ]
+[ Active card - full size, full opacity ]
                                          [ Card +1: translateX(22px) scale(0.95) opacity(0.60) ]
                                                   [ Card +2: translateX(40px) scale(0.90) opacity(0.28) ]
                                                            [ Card +3: translateX(56px) scale(0.86) opacity(0) ]
@@ -80,23 +80,23 @@ Left column (bio text) is unchanged.
 
 ### Four Card Designs
 
-**Card 01 — Years of Experience (`6+`)**
+**Card 01 - Years of Experience (`6+`)**
 - Viz: live waveform line chart, animates continuously with `requestAnimationFrame`
 - SVG path + filled area gradient, dot tracking the live end point
 
-**Card 02 — Projects Delivered (`5+`)**
+**Card 02 - Projects Delivered (`5+`)**
 - Viz: 5 bar chart columns
 - Bars animate `height: 0% → target` with `cubic-bezier(0.16,1,0.3,1)`, staggered `0.12s`
 - At 85% of cycle, bars **snap instantly** back to `0%` (no slide-down) then regrow
 - Only animates when card is `data-pos="0"` (active)
 
-**Card 03 — Certifications (`3`)**
+**Card 03 - Certifications (`3`)**
 - Viz: 3 orbiting icon rings
 - Each icon: outer dashed ring + inner solid ring rotating in opposite directions
 - Pulse `scale(1 → 1.1 → 1)` on `3s ease-in-out infinite`, staggered `0.9s`
-- Entrance: `duration: 0.6, ease: [0.6,0,0.25,1]` (replacing spring — per Section 1)
+- Entrance: `duration: 0.6, ease: [0.6,0,0.25,1]` (replacing spring - per Section 1)
 
-**Card 04 — Industry Verticals (`3`)**
+**Card 04 - Industry Verticals (`3`)**
 - Viz: donut chart with 3 arc segments (`r=26, cx=35, cy=35, gapDeg=12`)
 - Segment sizes: Healthcare 40%, Retail 30%, HR 30%
 - Animation: each arc draws itself via `stroke-dashoffset: length → 0`, staggered `0.25s`
@@ -109,7 +109,7 @@ Left column (bio text) is unchanged.
 ### Implementation Notes
 
 - `overflow: hidden` + `padding-right: 52px; margin-right: -52px` on outer wrapper to clip peeking cards cleanly
-- Active card index tracked via React `useState<number>` — drives which card is at `pos 0` and which data viz animations run
+- Active card index tracked via React `useState<number>` - drives which card is at `pos 0` and which data viz animations run
 - `useEffect` with `setInterval` handles auto-advance; `clearInterval` on click/dot interaction
 - Progress dots sync from state: `activeIndex === dotIndex`
 - Queue rotation: `setQueue(q => [...q.slice(1), q[0]])` shifts front to back
@@ -121,12 +121,12 @@ In `src/features/portfolio/components/About.tsx`: delete the four chart card fun
 
 ---
 
-## 3. Projects Section — Asymmetric Gallery
+## 3. Projects Section - Asymmetric Gallery
 
 ### Problem
 The current bento grid with `colSpans=[2,1,1,2,3]` and pointer-tracking glow is visually interesting but doesn't give the projects enough visual weight or identity. It reads as a list, not a portfolio showcase.
 
-### Solution — Asymmetric Photo Gallery Layout
+### Solution - Asymmetric Photo Gallery Layout
 
 Replace the bento grid with a CSS grid gallery where each card has a distinct shape and a unique visual identity through blue-gradient covers and embedded data viz motifs.
 
@@ -134,13 +134,13 @@ Replace the bento grid with a CSS grid gallery where each card has a distinct sh
 
 ```
 ┌─────────────────────────┬──────────────┐
-│  01 — HealthTech        │              │
-│  (col 1–2, row 1)       │  02 — Admin  │
+│  01 - HealthTech        │              │
+│  (col 1–2, row 1)       │  02 - Admin  │
 │  WIDE                   │  (col 3)     │
 ├──────────────┬──────────┤  TALL        │
-│              │  04 —    ├──────────────┤
-│  03 — HR     │  Retail  │              │
-│  (col 1)     │  (col 2) │  05 — Finance│
+│              │  04 -    ├──────────────┤
+│  03 - HR     │  Retail  │              │
+│  (col 1)     │  (col 2) │  05 - Finance│
 │  TALL        │  SQUARE  │  (col 2–3)   │
 │              │          │  WIDE        │
 └──────────────┴──────────┴──────────────┘
@@ -159,15 +159,15 @@ Grid spec: `grid-template-columns: 1fr 1fr 1fr`, `grid-template-rows: 200px 140p
 ### Card Anatomy
 
 Each card contains:
-1. **Background gradient** — unique depth/angle per card, all within blue family
-2. **Grid texture overlay** — `::before` pseudo-element, `background-size: 22px 22px`, `opacity: 0.025`
-3. **Glow blob** — `position: absolute`, `filter: blur(50px)`, `background: #3B82F6`, unique position/size per card
-4. **Data viz motif** — inline SVG, `position: absolute`, `opacity: 0.18`, unique position per card
-5. **Content overlay** — `position: absolute; inset: 0`, gradient `to top` from `rgba(0,0,0,0.72)` to transparent
-6. **Project number** — `text-xs font-bold text-blue-400 tracking-widest`
-7. **Title** — `font-bold text-white`, size varies by card span
-8. **Tags** — translucent blue pills: `bg: rgba(59,130,246,0.18)`, `border: rgba(96,165,250,0.25)`
-9. **Arrow** — `position: absolute; top: 14px; right: 14px`, appears on hover
+1. **Background gradient** - unique depth/angle per card, all within blue family
+2. **Grid texture overlay** - `::before` pseudo-element, `background-size: 22px 22px`, `opacity: 0.025`
+3. **Glow blob** - `position: absolute`, `filter: blur(50px)`, `background: #3B82F6`, unique position/size per card
+4. **Data viz motif** - inline SVG, `position: absolute`, `opacity: 0.18`, unique position per card
+5. **Content overlay** - `position: absolute; inset: 0`, gradient `to top` from `rgba(0,0,0,0.72)` to transparent
+6. **Project number** - `text-xs font-bold text-blue-400 tracking-widest`
+7. **Title** - `font-bold text-white`, size varies by card span
+8. **Tags** - translucent blue pills: `bg: rgba(59,130,246,0.18)`, `border: rgba(96,165,250,0.25)`
+9. **Arrow** - `position: absolute; top: 14px; right: 14px`, appears on hover
 
 ### Interactions
 
@@ -187,11 +187,11 @@ Cards enter with staggered `y: 20 → 0, opacity: 0 → 1` using the Section 1 m
 
 - Delete the `GlowCard` component and all pointer-tracking logic (`handlePointerMove`, `handlePointerLeave`, CSS variables for glow cone)
 - Delete `colSpans` array
-- Keep `resume.json` as data source — no content changes
+- Keep `resume.json` as data source - no content changes
 
 ### Implementation Notes
 
-- Data viz motifs are static inline SVGs per card — not animated (keeps performance clean)
+- Data viz motifs are static inline SVGs per card - not animated (keeps performance clean)
 - Tags: `project.tech.slice(0, 4)` for all cards (no `spanTwo` logic needed)
 - The `ArrowUpRight` link to `/projects/[slug]` is kept; wraps the entire card as a link
 - Mobile: `grid-template-columns: 1fr` on `< md`, all cards full width stacked
@@ -200,7 +200,7 @@ Cards enter with staggered `y: 20 → 0, opacity: 0 → 1` using the Section 1 m
 
 ## Execution Order
 
-1. Build `StatCardStack` component (`src/features/portfolio/components/StatCardStack.tsx`), replace About right column — this also resolves the 3 About-specific motion fixes (LineChart, BarChart, CertCard) since those components are deleted
+1. Build `StatCardStack` component (`src/features/portfolio/components/StatCardStack.tsx`), replace About right column - this also resolves the 3 About-specific motion fixes (LineChart, BarChart, CertCard) since those components are deleted
 2. Apply remaining global motion token fixes (5 changes across 3 files: Projects, Certifications, Contact + About section container delay)
 3. Rewrite `Projects` section with asymmetric gallery
 

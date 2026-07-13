@@ -51,5 +51,5 @@ export function ProjectProfilePopover({ caseStudy }: { caseStudy: CaseStudy }) {
 }
 
 export function CaseStudyScroller({ caseStudy }: { caseStudy: CaseStudy }) {
-  return <SectionNav sections={caseStudy.sections.map((section) => ({ id: section.id, label: section.eyebrow?.replace(/^\d+\s+—\s+/, "") ?? section.title }))} />;
+  return <SectionNav sections={caseStudy.sections.map((section) => ({ id: section.id, label: section.eyebrow?.replace(/^\d+\s+ - \s+/, "") ?? section.title }))} />;
 }

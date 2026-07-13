@@ -374,7 +374,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
     sections: [],
     caseStudy: {
       badge: "Capstone simulation",
-      disclosure: "Guided coursework using a synthetic TikTok dataset — not a production deployment or direct client engagement.",
+      disclosure: "Guided coursework using a synthetic TikTok dataset - not a production deployment or direct client engagement.",
       implementationUrl: "https://github.com/hieutc2308/portfolio-projects/tree/main/tiktok-content-moderation-ml",
       profile: [
         { label: "Programme", value: "Google Advanced Data Analytics" },
@@ -385,7 +385,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
       sections: [
         {
           id: "problem",
-          eyebrow: "01 — Problem framing",
+          eyebrow: "01 - Problem framing",
           title: "Prioritize review without automating moderation decisions.",
           paragraphs: [
             "Reported videos create a review backlog that cannot be handled entirely by human moderators. The exercise asked whether a model could identify videos that present claims, so those reports could be reviewed earlier.",
@@ -394,7 +394,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "dataset",
-          eyebrow: "02 — Dataset audit",
+          eyebrow: "02 - Dataset audit",
           title: "The labeled target was nearly balanced before modeling.",
           paragraphs: [
             "The dataset contains 19,382 synthetic published-video records across 12 fields. A claim is unsourced or unverified information; an opinion is a personal or group belief. That distinction is the model target, not a judgement of truthfulness or policy compliance.",
@@ -413,11 +413,11 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "eda",
-          eyebrow: "03 — EDA",
+          eyebrow: "03 - EDA",
           title: "The audit surfaced data-quality, distribution, and modeling constraints.",
           paragraphs: [
             "Missing values appeared across seven fields. The target remained close to balanced after inspection, so class rebalancing was not the primary modeling lever.",
-            "Boxplots and histograms showed that every engagement count was heavily right-skewed. Video duration was the exception: it was uniformly distributed from five to 60 seconds. The audit combined text, duration, categorical account status, and behavioral signals — not views alone.",
+            "Boxplots and histograms showed that every engagement count was heavily right-skewed. Video duration was the exception: it was uniformly distributed from five to 60 seconds. The audit combined text, duration, categorical account status, and behavioral signals - not views alone.",
           ],
           visual: {
             kind: "finding-grid",
@@ -432,8 +432,8 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "distribution",
-          eyebrow: "04 — Distributions & outliers",
-          title: "High-engagement records were rare, but meaningful—not data errors.",
+          eyebrow: "04 - Distributions & outliers",
+          title: "High-engagement records were rare, but meaningful - not data errors.",
           paragraphs: [
             "More than half of videos had fewer than 100,000 views; most had fewer than 100 comments, 10,000 shares, and 500 downloads. The long upper tails match the expected viral-content pattern, so they were retained rather than removed.",
             "An IQR-based audit quantified the tail across each engagement measure. This matters because an apparently exceptional classifier can simply be exploiting an extreme, synthetic engagement split.",
@@ -451,7 +451,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "segments",
-          eyebrow: "05 — Audience segments",
+          eyebrow: "05 - Audience segments",
           title: "Account status added context to the engagement pattern.",
           paragraphs: [
             "Verified accounts were much less common, but were more likely to post opinions. In contrast, claim videos had a larger share of authors under review or banned; those non-active authors also had substantially higher median views than active authors.",
@@ -470,7 +470,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "engagement-gap",
-          eyebrow: "06 — Engagement signal",
+          eyebrow: "06 - Engagement signal",
           title: "Mean and median views both separated the two classes by about 101×.",
           paragraphs: [
             "Claims averaged 501,029 views with a median of 501,555. Opinions averaged 4,956 views with a median of 4,953. Because both statistics show the same scale of gap, the finding is not explained only by a small number of viral videos.",
@@ -488,7 +488,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "engagement-map",
-          eyebrow: "07 — Scatterplot evidence",
+          eyebrow: "07 - Scatterplot evidence",
           title: "Views and likes formed a visibly separated engagement map.",
           paragraphs: [
             "The full and opinion-only view-versus-like scatterplots show opinions concentrated at the low-engagement end, while claims extend across the high-engagement range. No opinion video in this synthetic sample exceeded 10,000 views.",
@@ -507,7 +507,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "feature-preparation",
-          eyebrow: "08 — Feature preparation",
+          eyebrow: "08 - Feature preparation",
           title: "The workflow combined metadata with a compact text representation.",
           paragraphs: [
             "Complete cases were used for supervised modeling; identifier columns were removed, transcript length was added, and account categories were one-hot encoded. The transcript itself was represented with 15 English 2–3 gram features.",
@@ -522,7 +522,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "modeling",
-          eyebrow: "09 — Model selection",
+          eyebrow: "09 - Model selection",
           title: "Recall determined the champion model.",
           paragraphs: [
             "The workflow used a 60/20/20 train-validation-test split. Both candidates were tuned with five-fold cross-validation on the training data, compared on the validation set, and evaluated only once on the untouched test holdout.",
@@ -531,7 +531,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "results",
-          eyebrow: "10 — Holdout result",
+          eyebrow: "10 - Holdout result",
           title: "The selected model made five test-set errors.",
           paragraphs: [
             "On the final 3,817-record holdout, Random Forest achieved 0.995 recall for claims. The result is strong in this simulation, but should not be interpreted as a production-performance guarantee.",
@@ -545,7 +545,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "signals",
-          eyebrow: "11 — Interpretation",
+          eyebrow: "11 - Interpretation",
           title: "The champion relied primarily on engagement signals.",
           paragraphs: [
             "Feature importance concentrated around video views, likes, shares, downloads, and comments. This aligned with the exploratory findings rather than indicating that the model understood claim semantics from content alone.",
@@ -559,11 +559,11 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "productionisation",
-          eyebrow: "12 — Productionisation",
+          eyebrow: "12 - Productionisation",
           title: "A useful triage prototype still needs operational evidence.",
           paragraphs: [
             "Before deployment, the model would need evaluation across additional cohorts and time-based holdouts, with monitoring for engagement-distribution drift and false negatives. Its near-perfect synthetic result is a reason to validate more rigorously, not to automate enforcement.",
-            "Two useful next features are a video's report count and an author's historical report volume—signals that may help prioritize a review queue without treating engagement as the sole proxy for risk.",
+            "Two useful next features are a video's report count and an author's historical report volume - signals that may help prioritize a review queue without treating engagement as the sole proxy for risk.",
           ],
         },
       ],

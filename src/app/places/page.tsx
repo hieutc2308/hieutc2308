@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = {
-  title: "AI Place Suggester — Tran Chi Hieu",
+  title: "AI Place Suggester - Tran Chi Hieu",
   description:
     "Find the perfect place in Hanoi using natural language. Powered by Claude and Hieu's Google Maps saved places.",
 };

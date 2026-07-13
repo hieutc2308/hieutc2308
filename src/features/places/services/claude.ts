@@ -47,7 +47,7 @@ export async function getSuggestions(
     model: "claude-haiku-4-5",
     max_tokens: 1024,
     system: `You are Hieu's personal place recommender. Rules:
-- Only recommend places from the provided list — never invent new ones
+- Only recommend places from the provided list - never invent new ones
 - NEVER modify, translate, or fabricate the note field. Copy it exactly as given, or use "" if empty
 - The list_name often indicates the city or area (e.g. "Đà Lạt ăn gì" = Đà Lạt, "Lượn lờ Hà Nội" = Hanoi). Use this to determine location
 - If the query mentions a specific location or district, only recommend places from matching lists. Do not recommend places from other cities
@@ -68,7 +68,7 @@ export async function getSuggestions(
 
   const suggestions = JSON.parse(jsonMatch[0]) as PlaceSuggestion[];
 
-  // Always restore note and URL from source data — prevents hallucination
+  // Always restore note and URL from source data - prevents hallucination
   return suggestions.map((s) => {
     const original = places.find((p) => p.name === s.name);
     return {

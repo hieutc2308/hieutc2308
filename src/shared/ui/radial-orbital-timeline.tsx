@@ -199,7 +199,7 @@ export default function RadialOrbitalTimeline({
                 {item.title}
               </div>
 
-              {/* Expanded card — smart positioned */}
+              {/* Expanded card - smart positioned */}
               {isExpanded && (
                 <Card
                   className="absolute w-64 bg-zinc-950/95 backdrop-blur-xl border-zinc-700 shadow-2xl shadow-black/60"
