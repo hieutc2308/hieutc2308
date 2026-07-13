@@ -48,7 +48,7 @@ function ProgressRing({ progress }: { progress: number }) {
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeDasharray={RING_CIRCUMFERENCE}
-        strokeDashoffset={RING_CIRCUMFERENCE * Math.min(progress, 1)}
+        strokeDashoffset={-RING_CIRCUMFERENCE * Math.min(progress, 1)}
       />
     </svg>
   );
