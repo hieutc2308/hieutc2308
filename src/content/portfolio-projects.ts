@@ -365,7 +365,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
     outcome:
       "Random Forest was selected as the champion with 0.995 claim recall; it made five errors across the 3,817-record test holdout.",
     evidence: [
-      { label: "Dataset", value: "19,383", note: "Synthetic published-video records" },
+      { label: "Dataset", value: "19,382", note: "Synthetic published-video records" },
       { label: "Claim recall", value: "0.995", note: "Champion Random Forest model" },
       { label: "Test errors", value: "5 / 3,817", note: "Held-out evaluation set" },
     ],
@@ -380,7 +380,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         { label: "Programme", value: "Google Advanced Data Analytics" },
         { label: "Period", value: "Oct–Dec 2024" },
         { label: "Method", value: "EDA · hypothesis testing · ML evaluation" },
-        { label: "Dataset", value: "Synthetic · 19,383 videos · 12 columns" },
+        { label: "Dataset", value: "Synthetic · 19,382 videos · 12 columns" },
       ],
       sections: [
         {
@@ -397,7 +397,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
           eyebrow: "02 — Dataset audit",
           title: "The labeled target was nearly balanced before modeling.",
           paragraphs: [
-            "The dataset contains 19,383 synthetic published-video records across 12 fields, including claim status, transcription text, account status, duration, and engagement measures.",
+            "The dataset contains 19,382 synthetic published-video records across 12 fields, including claim status, transcription text, account status, duration, and engagement measures.",
             "Only 19,084 rows had a claim-status label. Missingness in the target and engagement fields was treated as a modeling consideration rather than silently discarded.",
           ],
           visual: {
