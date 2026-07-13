@@ -49,5 +49,9 @@ test.describe('Project Detail Page', () => {
     await expect(page.getByText('1,886')).toBeVisible()
     await expect(page.getByText(/Limitations & next steps/)).toBeVisible()
     await expect(page.getByText('content/projects/tiktok-content-moderation-ml')).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'View implementation on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/hieutc2308/portfolio-projects/tree/main/tiktok-content-moderation-ml'
+    )
   })
 })

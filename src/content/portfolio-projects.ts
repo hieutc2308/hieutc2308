@@ -44,6 +44,7 @@ type CaseStudySection = {
 type RichCaseStudy = {
   badge: string;
   disclosure: string;
+  implementationUrl?: string;
   profile: { label: string; value: string }[];
   sections: CaseStudySection[];
   limitations: string[];
@@ -368,6 +369,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
     caseStudy: {
       badge: "Capstone simulation",
       disclosure: "Guided coursework using a synthetic TikTok dataset — not a production deployment or direct client engagement.",
+      implementationUrl: "https://github.com/hieutc2308/portfolio-projects/tree/main/tiktok-content-moderation-ml",
       profile: [
         { label: "Programme", value: "Google Advanced Data Analytics" },
         { label: "Period", value: "Oct–Dec 2024" },
