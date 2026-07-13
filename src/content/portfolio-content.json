@@ -152,7 +152,7 @@
       "outcome": "Random Forest selected at 0.995 claim recall, with 5 errors across a 3,817-record test holdout.",
       "tech": ["Python", "Pandas", "scikit-learn", "XGBoost", "Matplotlib"],
       "bullets": [
-        "Audited a 19,383-record synthetic dataset and identified a near-balanced claim/opinion target",
+        "Audited a 19,382-record synthetic dataset and identified a near-balanced claim/opinion target",
         "Used EDA to surface missingness, right-skewed engagement distributions, and strong claim/opinion separation",
         "Compared Random Forest and XGBoost using recall as the moderation-prioritization metric",
         "Documented deployment limitations around synthetic data, engagement timing, and human-in-the-loop review"

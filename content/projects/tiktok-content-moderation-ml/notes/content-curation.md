@@ -9,7 +9,7 @@
 
 ## Published evidence
 
-- Dataset: 19,383 records, 12 columns, and 19,084 labeled videos
+- Dataset: Notion's data dictionary states 19,383 rows; the published CSV parses to 19,382 records, 12 columns, and 19,084 labeled videos. The portfolio uses the parsed CSV count.
 - Labeled mix: 9,608 claims and 9,476 opinions
 - Median views: 501,555 for claims and 4,953 for opinions
 - Validation errors: 10 for Random Forest and 26 for XGBoost
