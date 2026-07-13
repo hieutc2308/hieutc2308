@@ -10,7 +10,7 @@ import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 const TESTIMONIALS = content.testimonialsSection.items;
 
 const AVATAR_SIZE = 84;
-const ORBIT_DURATION_MS = 15_000;
+const ORBIT_DURATION_MS = 10_000;
 const RING_RADIUS = 38;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
