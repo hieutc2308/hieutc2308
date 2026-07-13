@@ -3,7 +3,7 @@
     "name": "Tran Chi Hieu",
     "headline": "BI Analyst | Data Analyst",
     "location": "Hanoi, Vietnam",
-    "github": "https://github.com/hieutc",
+    "github": "https://github.com/hieutc2308",
     "linkedin": "https://www.linkedin.com/in/hieutc2308/"
   },
   "summary": "Data Analyst experienced in workforce analytics, embedded Power BI, semantic modeling, and reporting automation. Strong background in DAX and DirectQuery optimization, dynamic RLS, client-facing embedded reports, and multi-client deployment automation using Azure DevOps, PowerShell, and the Power BI REST API. Skilled in turning operational data into decision-ready insights, with hands-on exposure to dbt, Snowflake, Dagster, PostgreSQL, and Microsoft Fabric.",
@@ -35,9 +35,7 @@
   },
   "resume": {
     "primaryHref": "/cv/tran-chi-hieu-cv.pdf",
-    "detailedHref": "/cv/tran-chi-hieu-cv-detailed.pdf",
     "primaryLabel": "Download CV",
-    "detailedLabel": "Detailed CV",
     "contactLabel": "CV downloads"
   },
   "about": {
@@ -359,7 +357,7 @@
   "footer": {
     "builtWith": ["Next.js", "Tailwind CSS", "Vercel"],
     "socials": [
-      { "label": "GitHub", "href": "https://github.com/hieutc" },
+      { "label": "GitHub", "href": "https://github.com/hieutc2308" },
       { "label": "LinkedIn", "href": "https://www.linkedin.com/in/hieutc2308/" },
       { "label": "Gmail", "href": "mailto:hieutc2308@gmail.com" }
     ],

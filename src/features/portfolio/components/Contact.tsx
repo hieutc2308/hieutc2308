@@ -52,7 +52,7 @@ export function Contact() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 {content.resume.contactLabel}
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex">
                 <a
                   href={content.resume.primaryHref}
                   download
@@ -60,14 +60,6 @@ export function Contact() {
                 >
                   <Download className="h-4 w-4" />
                   {content.resume.primaryLabel}
-                </a>
-                <a
-                  href={content.resume.detailedHref}
-                  download
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/70 px-5 py-2.5 text-sm font-semibold text-zinc-100 transition-colors duration-200 hover:border-zinc-500 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-                >
-                  <Download className="h-4 w-4" />
-                  {content.resume.detailedLabel}
                 </a>
               </div>
             </div>
