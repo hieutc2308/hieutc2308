@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AnimatedNav } from "@/shared/ui/navigation-menu";
 import { GlobalGrid } from "@/shared/ui/global-grid";
+import { PageTransition } from "@/shared/ui/page-transition";
 import content from "@/content/portfolio-content.json";
 
 const inter = Inter({
@@ -30,7 +31,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground">
         <GlobalGrid />
         <AnimatedNav items={content.site.navigation} />
-        {children}
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );

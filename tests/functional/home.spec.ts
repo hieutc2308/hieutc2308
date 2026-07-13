@@ -124,7 +124,7 @@ test.describe('Portfolio Home', () => {
 
   test('hero GitHub link is present', async ({ page }) => {
     await expect(
-      page.locator('a[href="https://github.com/hieutc"]').first()
+      page.locator('a[href="https://github.com/hieutc2308"]').first()
     ).toBeVisible()
   })
 
