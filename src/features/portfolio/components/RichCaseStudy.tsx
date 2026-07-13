@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowDownRight, CheckCircle2, Database, ListOrdered } from "lucide-react";
+import { AlertTriangle, ArrowDownRight, CheckCircle2, ListOrdered } from "lucide-react";
 import type { PortfolioProject } from "@/content/portfolio-projects";
 
 type CaseStudy = NonNullable<PortfolioProject["caseStudy"]>;
@@ -139,17 +139,5 @@ export function RichCaseStudy({ caseStudy }: { caseStudy: CaseStudy }) {
         </ul>
       </section>
     </div>
-  );
-}
-
-export function CaseStudyProfile({ caseStudy }: { caseStudy: CaseStudy }) {
-  return (
-    <aside className="rounded-2xl border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-300"><Database className="h-4 w-4" aria-hidden />Project profile</div>
-      <dl className="mt-6 space-y-4">
-        {caseStudy.profile.map((item) => <div key={item.label} className="border-b border-white/[0.08] pb-4 last:border-0 last:pb-0"><dt className="text-xs font-medium uppercase tracking-wider text-zinc-500">{item.label}</dt><dd className="mt-1.5 text-sm leading-relaxed text-zinc-200">{item.value}</dd></div>)}
-      </dl>
-      <div className="mt-7 rounded-xl border border-blue-400/15 bg-blue-500/[0.06] p-4"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{caseStudy.badge}</p><p className="mt-2 text-xs leading-relaxed text-zinc-400">{caseStudy.disclosure}</p></div>
-    </aside>
   );
 }
