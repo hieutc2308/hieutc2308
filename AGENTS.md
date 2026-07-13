@@ -16,6 +16,7 @@ This is a personal web app for Tran Chi Hieu. It has two user-facing modules:
 - Update docs in the same change when structure, paths, env vars, or workflows change.
 - Treat `src/content/portfolio-content.json` as the source of truth for portfolio content and homepage copy.
 - Treat `content/projects/` as the source workspace for project case-study material.
+- Do not use em dashes (`—`) in any user-facing content, including portfolio copy, project case studies, metadata, and documentation. Rewrite with commas, colons, parentheses, or separate sentences instead.
 
 ## Current Structure
 
