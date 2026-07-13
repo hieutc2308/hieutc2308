@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Zap } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -27,6 +27,7 @@ export default function RadialOrbitalTimeline({
 }: RadialOrbitalTimelineProps) {
   const [expandedItems, setExpandedItems] = useState<Record<number, boolean>>({});
   const [rotationAngle, setRotationAngle] = useState<number>(0);
+  const [autoRotate, setAutoRotate] = useState(true);
   const [activeNodeId, setActiveNodeId] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const orbitRef = useRef<HTMLDivElement>(null);
@@ -37,7 +38,7 @@ export default function RadialOrbitalTimeline({
     if (e.target === containerRef.current || e.target === orbitRef.current) {
       setExpandedItems({});
       setActiveNodeId(null);
-      setRotationAngle(0);
+      setAutoRotate(true);
     }
   };
 
@@ -51,15 +52,26 @@ export default function RadialOrbitalTimeline({
 
       if (opening) {
         setActiveNodeId(id);
+        setAutoRotate(false);
         centerViewOnNode(id);
       } else {
         setActiveNodeId(null);
-        setRotationAngle(0);
+        setAutoRotate(true);
       }
 
       return newState;
     });
   };
+
+  useEffect(() => {
+    if (!autoRotate) return;
+
+    const timer = window.setInterval(() => {
+      setRotationAngle((angle) => Number(((angle + 0.25) % 360).toFixed(3)));
+    }, 50);
+
+    return () => window.clearInterval(timer);
+  }, [autoRotate]);
 
   const centerViewOnNode = (nodeId: number) => {
     const nodeIndex = timelineData.findIndex((item) => item.id === nodeId);

@@ -174,6 +174,14 @@ test.describe('Portfolio Home', () => {
     }
   })
 
+  test('about metrics omit KPI labels and calculate experience from 2022', async ({ page }) => {
+    await page.locator('#about').scrollIntoViewIfNeeded()
+
+    const metrics = page.locator('#about [data-testid="about-metric-card"]')
+    await expect(metrics.getByText(/KPI \d+/)).toHaveCount(0)
+    await expect(metrics.first()).toContainText(`${new Date().getFullYear() - 2022}+`)
+  })
+
   test('about paragraphs use justified alignment', async ({ page }) => {
     await page.locator('#about').scrollIntoViewIfNeeded()
 

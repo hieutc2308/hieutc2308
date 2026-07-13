@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import content from "@/content/portfolio-content.json";
@@ -10,6 +10,9 @@ import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 const TESTIMONIALS = content.testimonialsSection.items;
 
 const AVATAR_SIZE = 84;
+const ORBIT_DURATION_MS = 15_000;
+const RING_RADIUS = 38;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 const MULTIPLIER = 5;
 const n = TESTIMONIALS.length;
@@ -17,15 +20,54 @@ const EXTENDED_TESTIMONIALS = Array.from({ length: MULTIPLIER }).flatMap((_, chu
   TESTIMONIALS.map((t) => ({ ...t, uiId: `${chunkIdx}-${t.id}` }))
 );
 
+function ProgressRing({ progress }: { progress: number }) {
+  const center = AVATAR_SIZE / 2;
+
+  return (
+    <svg
+      width={AVATAR_SIZE}
+      height={AVATAR_SIZE}
+      viewBox={`0 0 ${AVATAR_SIZE} ${AVATAR_SIZE}`}
+      className="pointer-events-none absolute inset-0 -rotate-90"
+      aria-hidden
+    >
+      <circle
+        cx={center}
+        cy={center}
+        r={RING_RADIUS}
+        fill="none"
+        stroke="rgba(255,255,255,0.10)"
+        strokeWidth="2"
+      />
+      <circle
+        cx={center}
+        cy={center}
+        r={RING_RADIUS}
+        fill="none"
+        stroke="#3B82F6"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeDasharray={RING_CIRCUMFERENCE}
+        strokeDashoffset={RING_CIRCUMFERENCE * Math.min(progress, 1)}
+      />
+    </svg>
+  );
+}
+
 export function Testimonials() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useRevealInView(ref, { once: true, margin: "-100px" });
   const [virtualCurrent, setVirtualCurrent] = useState(2 * n);
   const [isTransitioning, setIsTransitioning] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const animationFrameRef = useRef<number>(0);
+  const animationStartRef = useRef<number>(0);
 
   const navigateTo = useCallback((nextVirtualIdx: number) => {
+    window.cancelAnimationFrame(animationFrameRef.current);
     if (!isTransitioning) setIsTransitioning(true);
     setVirtualCurrent(nextVirtualIdx);
+    setProgress(0);
   }, [isTransitioning]);
 
   const handleTransitionEnd = () => {
@@ -37,6 +79,26 @@ export function Testimonials() {
   };
 
   const actualIndex = ((virtualCurrent % n) + n) % n;
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    animationStartRef.current = performance.now();
+
+    const tick = (now: number) => {
+      const nextProgress = (now - animationStartRef.current) / ORBIT_DURATION_MS;
+      setProgress(nextProgress);
+
+      if (nextProgress < 1) {
+        animationFrameRef.current = window.requestAnimationFrame(tick);
+      } else {
+        navigateTo(virtualCurrent + 1);
+      }
+    };
+
+    animationFrameRef.current = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(animationFrameRef.current);
+  }, [isInView, navigateTo, virtualCurrent]);
 
   return (
     <motion.section
@@ -106,9 +168,7 @@ export function Testimonials() {
                             sizes="(max-width: 768px) 80px, 80px"
                           />
                         </div>
-                        {idx === virtualCurrent && (
-                          <span className="pointer-events-none absolute inset-0 rounded-full border border-blue-500/50" />
-                        )}
+                        {idx === virtualCurrent && <ProgressRing progress={progress} />}
                       </div>
 
                       <div className="min-w-0">
