@@ -213,6 +213,14 @@ test.describe('Portfolio Home', () => {
     expect(await cards.count()).toBeGreaterThanOrEqual(3)
   })
 
+  test('TikTok capstone is visible in the project list with its disclosure', async ({ page }) => {
+    await page.locator('#projects').scrollIntoViewIfNeeded()
+    const card = page.locator('a[href="/projects/tiktok-content-moderation-ml"]')
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toBeVisible()
+    await expect(card.getByText('Capstone simulation').first()).toBeVisible()
+  })
+
   test('project cards show business area and outcome evidence', async ({ page }) => {
     await page.locator('#projects').scrollIntoViewIfNeeded()
     const firstCard = page.locator('#projects a[href^="/projects/"]').first()
@@ -224,6 +232,7 @@ test.describe('Portfolio Home', () => {
   test('clicking a project card navigates to its detail page', async ({ page }) => {
     await page.locator('#projects').scrollIntoViewIfNeeded()
     const card = page.locator('#projects a[href^="/projects/"]').first()
+    await card.scrollIntoViewIfNeeded()
     await expect(card).toBeVisible()
     await expect(card).toBeInViewport()
     await Promise.all([

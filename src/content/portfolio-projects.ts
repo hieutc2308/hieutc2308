@@ -5,6 +5,50 @@ export type ProjectDocument = {
   note?: string;
 };
 
+type CaseStudyVisual =
+  | {
+      kind: "split-bar";
+      label: string;
+      totalLabel: string;
+      values: { label: string; value: number; display: string; tone: "blue" | "zinc" }[];
+      note: string;
+    }
+  | {
+      kind: "comparison";
+      label: string;
+      items: { label: string; value: number; display: string }[];
+      note: string;
+    }
+  | {
+      kind: "confusion-matrix";
+      labels: { negative: string; positive: string };
+      values: [[number, number], [number, number]];
+      note: string;
+    }
+  | {
+      kind: "ranked-list";
+      label: string;
+      items: string[];
+      note: string;
+    };
+
+type CaseStudySection = {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  visual?: CaseStudyVisual;
+};
+
+type RichCaseStudy = {
+  badge: string;
+  disclosure: string;
+  profile: { label: string; value: string }[];
+  sections: CaseStudySection[];
+  limitations: string[];
+};
+
 export type PortfolioProject = {
   slug: string;
   overview: string;
@@ -25,6 +69,7 @@ export type PortfolioProject = {
     title: string;
     body: string;
   }[];
+  caseStudy?: RichCaseStudy;
 };
 
 export const portfolioProjects: Record<string, PortfolioProject> = {
@@ -297,5 +342,129 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
           "Add driver insights, model performance, recommended actions, and dashboard examples.",
       },
     ],
+  },
+  "tiktok-content-moderation-ml": {
+    slug: "tiktok-content-moderation-ml",
+    overview:
+      "A guided Google Advanced Data Analytics capstone that evaluates how exploratory analysis and machine learning could prioritize reported TikTok videos for moderation review.",
+    thesis:
+      "A claim-versus-opinion classification simulation that treats recall as the key moderation-prioritization metric while keeping human review in the decision loop.",
+    role:
+      "Individual capstone delivery: data inspection, exploratory analysis, feature preparation, model comparison, evaluation, and stakeholder-ready communication.",
+    executiveQuestion:
+      "How can a moderation team prioritize reported videos that are more likely to contain a claim without replacing policy review by human moderators?",
+    architecture:
+      "A Python workflow prepared the synthetic dataset, split it into train, validation, and test sets, and compared Random Forest with XGBoost. The champion was selected by claim recall, then evaluated once on the held-out test set.",
+    outcome:
+      "Random Forest was selected as the champion with 0.995 claim recall; it made five errors across the 3,817-record test holdout.",
+    evidence: [
+      { label: "Dataset", value: "19,383", note: "Synthetic published-video records" },
+      { label: "Claim recall", value: "0.995", note: "Champion Random Forest model" },
+      { label: "Test errors", value: "5 / 3,817", note: "Held-out evaluation set" },
+    ],
+    folderPath: "content/projects/tiktok-content-moderation-ml",
+    documents: [],
+    sections: [],
+    caseStudy: {
+      badge: "Capstone simulation",
+      disclosure: "Guided coursework using a synthetic TikTok dataset — not a production deployment or direct client engagement.",
+      profile: [
+        { label: "Programme", value: "Google Advanced Data Analytics" },
+        { label: "Period", value: "Oct–Dec 2024" },
+        { label: "Method", value: "EDA · hypothesis testing · ML evaluation" },
+        { label: "Dataset", value: "Synthetic · 19,383 videos · 12 columns" },
+      ],
+      sections: [
+        {
+          id: "problem",
+          eyebrow: "01 — Problem framing",
+          title: "Prioritize review without automating moderation decisions.",
+          paragraphs: [
+            "Reported videos create a review backlog that cannot be handled entirely by human moderators. The exercise asked whether a model could identify videos that present claims, so those reports could be reviewed earlier.",
+            "The classification target is claim versus opinion. It is not a judgement of truthfulness, policy violation, or user intent; human moderation remains the final decision-maker.",
+          ],
+        },
+        {
+          id: "dataset",
+          eyebrow: "02 — Dataset audit",
+          title: "The labeled target was nearly balanced before modeling.",
+          paragraphs: [
+            "The dataset contains 19,383 synthetic published-video records across 12 fields, including claim status, transcription text, account status, duration, and engagement measures.",
+            "Only 19,084 rows had a claim-status label. Missingness in the target and engagement fields was treated as a modeling consideration rather than silently discarded.",
+          ],
+          visual: {
+            kind: "split-bar",
+            label: "Labeled video mix",
+            totalLabel: "19,084 labeled videos",
+            values: [
+              { label: "Claims", value: 9608, display: "9,608 · 50.3%", tone: "blue" },
+              { label: "Opinions", value: 9476, display: "9,476 · 49.7%", tone: "zinc" },
+            ],
+            note: "299 records had no claim-status label and were excluded from supervised evaluation.",
+          },
+        },
+        {
+          id: "eda",
+          eyebrow: "03 — EDA",
+          title: "Engagement separated claims and opinions unusually strongly.",
+          paragraphs: [
+            "Views, likes, shares, downloads, and comments were right-skewed. Claim videos had a median of 501,555 views, compared with 4,953 for opinion videos.",
+            "This sharp separation informed the tree-based approach, but it also became a central deployment caveat: engagement may be unstable or unavailable when a report first arrives.",
+          ],
+          visual: {
+            kind: "comparison",
+            label: "Median video views",
+            items: [
+              { label: "Claims", value: 501555, display: "501,555" },
+              { label: "Opinions", value: 4953, display: "4,953" },
+            ],
+            note: "Claims received about 101× the median views of opinions in this synthetic sample.",
+          },
+        },
+        {
+          id: "modeling",
+          eyebrow: "04 — Model selection",
+          title: "Recall determined the champion model.",
+          paragraphs: [
+            "The workflow used a 60/20/20 train-validation-test split. Random Forest and XGBoost were tuned on training data and compared on validation performance.",
+            "Because a missed claim could delay moderation prioritization, claim recall was the deciding metric. Random Forest made 10 validation errors versus 26 for XGBoost and was selected as champion.",
+          ],
+        },
+        {
+          id: "results",
+          eyebrow: "05 — Holdout result",
+          title: "The selected model made five test-set errors.",
+          paragraphs: [
+            "On the final 3,817-record holdout, Random Forest achieved 0.995 recall for claims. The result is strong in this simulation, but should not be interpreted as a production-performance guarantee.",
+          ],
+          visual: {
+            kind: "confusion-matrix",
+            labels: { negative: "Opinion", positive: "Claim" },
+            values: [[1926, 2], [3, 1886]],
+            note: "Rows are actual labels and columns are model predictions. The three false negatives are the principal moderation-prioritization risk.",
+          },
+        },
+        {
+          id: "signals",
+          eyebrow: "06 — Interpretation",
+          title: "The champion relied primarily on engagement signals.",
+          paragraphs: [
+            "Feature importance concentrated around video views, likes, shares, downloads, and comments. This aligned with the exploratory findings rather than indicating that the model understood claim semantics from content alone.",
+          ],
+          visual: {
+            kind: "ranked-list",
+            label: "Highest-ranked predictive signals",
+            items: ["Video view count", "Video like count", "Video share count", "Video download count", "Video comment count"],
+            note: "The course source provides a ranked feature-importance chart, not auditable exact weights; the portfolio therefore presents only the verified ranking.",
+          },
+        },
+      ],
+      limitations: [
+        "The dataset is synthetic, and its near-perfect engagement separation is unlikely to transfer directly to a live moderation environment.",
+        "Engagement metrics can change after publication and may not exist early enough to support immediate report triage.",
+        "A claim label is not a policy-violation or misinformation label; policy review and human moderation remain required.",
+        "A production evaluation would add time-based holdouts, drift monitoring, false-negative monitoring, and report-history features.",
+      ],
+    },
   },
 };

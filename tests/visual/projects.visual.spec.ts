@@ -35,4 +35,25 @@ test.describe('Project Detail — Visual Snapshots', () => {
       fullPage: true,
     })
   })
+
+  test('TikTok case study desktop', async ({ page, waitForAnimations }) => {
+    await page.goto('/projects/tiktok-content-moderation-ml')
+    await page.waitForLoadState('networkidle')
+    await stabilizeVisualChrome(page)
+    await waitForAnimations()
+    await expect(page).toHaveScreenshot('tiktok-case-study-desktop.png', {
+      fullPage: true,
+    })
+  })
+
+  test('TikTok case study mobile', async ({ page, waitForAnimations }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto('/projects/tiktok-content-moderation-ml')
+    await page.waitForLoadState('networkidle')
+    await stabilizeVisualChrome(page)
+    await waitForAnimations()
+    await expect(page).toHaveScreenshot('tiktok-case-study-mobile.png', {
+      fullPage: true,
+    })
+  })
 })

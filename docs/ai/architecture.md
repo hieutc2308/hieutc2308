@@ -5,7 +5,7 @@
 The app is organized around Next.js App Router routes under `src/app` and domain code under `src/features`.
 
 - Portfolio home uses `src/features/portfolio/components` and `src/content/portfolio-content.json`.
-- Project detail pages use `src/content/portfolio-content.json` plus `src/content/portfolio-projects.ts`.
+- Project detail pages use `src/content/portfolio-content.json` plus `src/content/portfolio-projects.ts`. Entries may add an optional `caseStudy` payload for rich narrative sections and native data visuals; projects without it retain the legacy detail layout.
 - Places uses `src/features/places/components`, `src/features/places/services`, Supabase, Voyage embeddings, and Anthropic.
 
 ## Routes

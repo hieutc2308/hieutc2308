@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, FolderGit2 } from "lucide-react";
 import content from "@/content/portfolio-content.json";
 import { portfolioProjects } from "@/content/portfolio-projects";
+import { CaseStudyProfile, RichCaseStudy } from "@/features/portfolio/components/RichCaseStudy";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -40,6 +41,12 @@ export default async function ProjectPage({ params }: Props) {
             <h1 className="max-w-4xl text-4xl font-bold leading-tight text-zinc-100 md:text-6xl">
               {project.name}
             </h1>
+            {detail.caseStudy && (
+              <div className="mt-5 max-w-3xl rounded-xl border border-blue-400/15 bg-blue-500/[0.06] px-4 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{detail.caseStudy.badge}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{detail.caseStudy.disclosure}</p>
+              </div>
+            )}
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
               {detail.thesis}
             </p>
@@ -105,9 +112,11 @@ export default async function ProjectPage({ params }: Props) {
                 </p>
               </div>
             </section>
+
+            {detail.caseStudy && <RichCaseStudy caseStudy={detail.caseStudy} />}
           </article>
 
-          <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
+          {detail.caseStudy ? <CaseStudyProfile caseStudy={detail.caseStudy} /> : <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
             <div className="mb-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 {content.projectDetail.businessAreaLabel}
@@ -168,7 +177,7 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               ))}
             </div>
-          </aside>
+          </aside>}
         </div>
       </div>
     </main>
