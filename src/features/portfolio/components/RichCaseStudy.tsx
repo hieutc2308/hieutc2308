@@ -86,6 +86,24 @@ function Visual({ visual }: { visual: CaseStudyVisual }) {
     );
   }
 
+  if (visual.kind === "finding-grid") {
+    return (
+      <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">{visual.label}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {visual.findings.map((finding) => (
+            <div key={finding.label} className="rounded-xl border border-white/[0.06] bg-zinc-950/60 p-3">
+              <p className="text-xs font-medium text-zinc-500">{finding.label}</p>
+              <p className="mt-2 text-lg font-bold leading-tight text-zinc-100">{finding.value}</p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">{finding.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-relaxed text-zinc-500">{visual.note}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-300"><ListOrdered className="h-4 w-4" aria-hidden />{visual.label}</div>
