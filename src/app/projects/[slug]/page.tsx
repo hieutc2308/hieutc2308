@@ -42,9 +42,22 @@ export default async function ProjectPage({ params }: Props) {
               {project.name}
             </h1>
             {detail.caseStudy && (
-              <div className="mt-5 max-w-3xl rounded-xl border border-blue-400/15 bg-blue-500/[0.06] px-4 py-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{detail.caseStudy.badge}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{detail.caseStudy.disclosure}</p>
+              <div className="mt-5 max-w-3xl space-y-3">
+                <div className="rounded-xl border border-blue-400/15 bg-blue-500/[0.06] px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{detail.caseStudy.badge}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{detail.caseStudy.disclosure}</p>
+                </div>
+                {detail.caseStudy.implementationUrl && (
+                  <a
+                    href={detail.caseStudy.implementationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex w-full items-center justify-between rounded-xl border border-blue-400/35 bg-blue-500 px-5 py-4 text-sm font-bold text-zinc-950 transition-colors duration-200 hover:bg-blue-400 sm:w-auto sm:min-w-80"
+                  >
+                    <span>View implementation on GitHub</span>
+                    <ExternalLink className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </a>
+                )}
               </div>
             )}
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
