@@ -299,8 +299,8 @@ test.describe('Portfolio Home', () => {
     await page.locator('#skills').scrollIntoViewIfNeeded()
 
     const orbit = page.getByTestId('skills-orbit')
-    await expect(orbit.getByText('BI & Visualization')).toBeVisible()
-    await expect(orbit.getByText('Languages')).toBeVisible()
+    await expect(orbit.getByText(resumeData.skillsSection.items[0].title)).toBeVisible()
+    await expect(orbit.getByText(resumeData.skillsSection.items[1].title)).toBeVisible()
     await expect(page.locator('#skills template[data-dgst="BAILOUT_TO_CLIENT_SIDE_RENDERING"]')).toHaveCount(0)
   })
 
