@@ -30,6 +30,12 @@ type CaseStudyVisual =
       label: string;
       items: string[];
       note: string;
+    }
+  | {
+      kind: "finding-grid";
+      label: string;
+      findings: { label: string; value: string; detail: string }[];
+      note: string;
     };
 
 type CaseStudySection = {
@@ -408,10 +414,29 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         {
           id: "eda",
           eyebrow: "03 — EDA",
-          title: "Engagement separated claims and opinions unusually strongly.",
+          title: "The audit surfaced both data-quality and modeling constraints.",
           paragraphs: [
-            "Views, likes, shares, downloads, and comments were right-skewed. Claim videos had a median of 501,555 views, compared with 4,953 for opinion videos.",
-            "This sharp separation informed the tree-based approach, but it also became a central deployment caveat: engagement may be unstable or unavailable when a report first arrives.",
+            "Missing values appeared across seven fields. The target remained close to balanced after inspection, so class rebalancing was not the primary modeling lever.",
+            "Views, likes, and comments were heavily right-skewed: opinion engagement clustered below 1,000, while claims occupied a much higher range. The audit combined text, duration, categorical account status, and behavioral signals — not views alone.",
+          ],
+          visual: {
+            kind: "finding-grid",
+            label: "EDA evidence",
+            findings: [
+              { label: "Data quality", value: "7 fields", detail: "contained missing values; 299 rows without a claim label were excluded from supervised evaluation" },
+              { label: "Target balance", value: "50.3% / 49.7%", detail: "claims versus opinions in the labeled dataset" },
+              { label: "Distribution", value: "Right-skewed", detail: "views, likes, and comments concentrated at the low end for opinion videos" },
+            ],
+            note: "The EDA guided feature preparation and model evaluation rather than treating the dataset as complete or normally distributed.",
+          },
+        },
+        {
+          id: "engagement-gap",
+          eyebrow: "04 — Engagement signal",
+          title: "Mean and median views both separated the two classes by about 101×.",
+          paragraphs: [
+            "Claims averaged 501,029 views with a median of 501,555. Opinions averaged 4,956 views with a median of 4,953. Because both statistics show the same scale of gap, the finding is not explained only by a small number of viral videos.",
+            "This separation informed the tree-based approach, but it also became a central deployment caveat: engagement may be unstable or unavailable when a report first arrives.",
           ],
           visual: {
             kind: "comparison",
@@ -425,7 +450,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "modeling",
-          eyebrow: "04 — Model selection",
+          eyebrow: "05 — Model selection",
           title: "Recall determined the champion model.",
           paragraphs: [
             "The workflow used a 60/20/20 train-validation-test split. Random Forest and XGBoost were tuned on training data and compared on validation performance.",
@@ -434,7 +459,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "results",
-          eyebrow: "05 — Holdout result",
+          eyebrow: "06 — Holdout result",
           title: "The selected model made five test-set errors.",
           paragraphs: [
             "On the final 3,817-record holdout, Random Forest achieved 0.995 recall for claims. The result is strong in this simulation, but should not be interpreted as a production-performance guarantee.",
@@ -448,7 +473,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "signals",
-          eyebrow: "06 — Interpretation",
+          eyebrow: "07 — Interpretation",
           title: "The champion relied primarily on engagement signals.",
           paragraphs: [
             "Feature importance concentrated around video views, likes, shares, downloads, and comments. This aligned with the exploratory findings rather than indicating that the model understood claim semantics from content alone.",

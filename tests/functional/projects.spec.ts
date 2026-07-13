@@ -47,6 +47,8 @@ test.describe('Project Detail Page', () => {
     await expect(page.getByText(/synthetic TikTok dataset/).first()).toBeVisible()
     await expect(page.getByText('1,926')).toBeVisible()
     await expect(page.getByText('1,886')).toBeVisible()
+    await expect(page.getByText('EDA evidence')).toBeVisible()
+    await expect(page.getByText('7 fields')).toBeVisible()
     await expect(page.getByText(/Limitations & next steps/)).toBeVisible()
     await expect(page.getByText('content/projects/tiktok-content-moderation-ml')).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'View implementation on GitHub' })).toHaveAttribute(
