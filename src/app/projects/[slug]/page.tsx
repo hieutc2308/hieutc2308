@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, FolderGit2 } from "lucide-react";
 import content from "@/content/portfolio-content.json";
 import { portfolioProjects } from "@/content/portfolio-projects";
-import { CaseStudyProfile, RichCaseStudy } from "@/features/portfolio/components/RichCaseStudy";
+import { RichCaseStudy } from "@/features/portfolio/components/RichCaseStudy";
+import { CaseStudyScroller, ProjectProfilePopover } from "@/features/portfolio/components/ProjectCaseStudyTools";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -33,7 +34,7 @@ export default async function ProjectPage({ params }: Props) {
           {content.projectDetail.backLabel}
         </Link>
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+        <div className="mx-auto max-w-4xl">
           <article>
             <span className="mb-4 block text-xs font-semibold uppercase tracking-widest text-blue-400">
               {content.projectDetail.kicker}
@@ -43,9 +44,12 @@ export default async function ProjectPage({ params }: Props) {
             </h1>
             {detail.caseStudy && (
               <div className="mt-5 max-w-3xl space-y-3">
-                <div className="rounded-xl border border-blue-400/15 bg-blue-500/[0.06] px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-blue-400/15 bg-blue-500/[0.06] px-4 py-3">
+                  <ProjectProfilePopover caseStudy={detail.caseStudy} />
+                  <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300">{detail.caseStudy.badge}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{detail.caseStudy.disclosure}</p>
+                  </div>
                 </div>
                 {detail.caseStudy.implementationUrl && (
                   <a
@@ -129,7 +133,7 @@ export default async function ProjectPage({ params }: Props) {
             {detail.caseStudy && <RichCaseStudy caseStudy={detail.caseStudy} />}
           </article>
 
-          {detail.caseStudy ? <CaseStudyProfile caseStudy={detail.caseStudy} /> : <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
+          {!detail.caseStudy && <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
             <div className="mb-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 {content.projectDetail.businessAreaLabel}
@@ -193,6 +197,7 @@ export default async function ProjectPage({ params }: Props) {
           </aside>}
         </div>
       </div>
+      {detail.caseStudy && <CaseStudyScroller caseStudy={detail.caseStudy} />}
     </main>
   );
 }

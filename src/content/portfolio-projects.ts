@@ -397,8 +397,8 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
           eyebrow: "02 — Dataset audit",
           title: "The labeled target was nearly balanced before modeling.",
           paragraphs: [
-            "The dataset contains 19,382 synthetic published-video records across 12 fields, including claim status, transcription text, account status, duration, and engagement measures.",
-            "Only 19,084 rows had a claim-status label. Missingness in the target and engagement fields was treated as a modeling consideration rather than silently discarded.",
+            "The dataset contains 19,382 synthetic published-video records across 12 fields. A claim is unsourced or unverified information; an opinion is a personal or group belief. That distinction is the model target, not a judgement of truthfulness or policy compliance.",
+            "The inputs cover transcript text, video duration, verification and author status, plus five engagement measures. Only 19,084 rows had a claim-status label, so missingness in the target and engagement fields was treated as a modeling consideration rather than silently discarded.",
           ],
           visual: {
             kind: "split-bar",
@@ -408,22 +408,22 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
               { label: "Claims", value: 9608, display: "9,608 · 50.3%", tone: "blue" },
               { label: "Opinions", value: 9476, display: "9,476 · 49.7%", tone: "zinc" },
             ],
-            note: "299 records had no claim-status label and were excluded from supervised evaluation.",
+            note: "298 records had no claim-status label and were excluded from supervised evaluation.",
           },
         },
         {
           id: "eda",
           eyebrow: "03 — EDA",
-          title: "The audit surfaced both data-quality and modeling constraints.",
+          title: "The audit surfaced data-quality, distribution, and modeling constraints.",
           paragraphs: [
             "Missing values appeared across seven fields. The target remained close to balanced after inspection, so class rebalancing was not the primary modeling lever.",
-            "Views, likes, and comments were heavily right-skewed: opinion engagement clustered below 1,000, while claims occupied a much higher range. The audit combined text, duration, categorical account status, and behavioral signals — not views alone.",
+            "Boxplots and histograms showed that every engagement count was heavily right-skewed. Video duration was the exception: it was uniformly distributed from five to 60 seconds. The audit combined text, duration, categorical account status, and behavioral signals — not views alone.",
           ],
           visual: {
             kind: "finding-grid",
             label: "EDA evidence",
             findings: [
-              { label: "Data quality", value: "7 fields", detail: "contained missing values; 299 rows without a claim label were excluded from supervised evaluation" },
+              { label: "Data quality", value: "7 fields", detail: "contained missing values; 298 rows without a claim label were excluded from supervised evaluation" },
               { label: "Target balance", value: "50.3% / 49.7%", detail: "claims versus opinions in the labeled dataset" },
               { label: "Distribution", value: "Right-skewed", detail: "views, likes, and comments concentrated at the low end for opinion videos" },
             ],
@@ -431,8 +431,46 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
           },
         },
         {
+          id: "distribution",
+          eyebrow: "04 — Distributions & outliers",
+          title: "High-engagement records were rare, but meaningful—not data errors.",
+          paragraphs: [
+            "More than half of videos had fewer than 100,000 views; most had fewer than 100 comments, 10,000 shares, and 500 downloads. The long upper tails match the expected viral-content pattern, so they were retained rather than removed.",
+            "An IQR-based audit quantified the tail across each engagement measure. This matters because an apparently exceptional classifier can simply be exploiting an extreme, synthetic engagement split.",
+          ],
+          visual: {
+            kind: "finding-grid",
+            label: "IQR outlier audit",
+            findings: [
+              { label: "Views", value: "2,343", detail: "records above median + 1.5 × IQR" },
+              { label: "Likes", value: "3,468", detail: "records above median + 1.5 × IQR" },
+              { label: "Other engagement", value: "3,732–3,882", detail: "shares, downloads, and comments respectively" },
+            ],
+            note: "The notebook contains the full boxplot and histogram set for duration, views, likes, comments, shares, and downloads.",
+          },
+        },
+        {
+          id: "segments",
+          eyebrow: "05 — Audience segments",
+          title: "Account status added context to the engagement pattern.",
+          paragraphs: [
+            "Verified accounts were much less common, but were more likely to post opinions. In contrast, claim videos had a larger share of authors under review or banned; those non-active authors also had substantially higher median views than active authors.",
+            "The target classes were nearly balanced, yet total video views were dominated by claims. The segmentation checks therefore supported account-status features while making clear that engagement was the dominant signal.",
+          ],
+          visual: {
+            kind: "finding-grid",
+            label: "Segmentation findings",
+            findings: [
+              { label: "Verification", value: "Opinion-skewed", detail: "verified users were fewer but more likely to post opinions" },
+              { label: "Author status", value: "Claims elevated", detail: "claim authors were more often under review or banned" },
+              { label: "Total views", value: "Claim-dominated", detail: "despite the near-even class mix" },
+            ],
+            note: "The notebook preserves the verification, author-status, median-view, and total-view charts behind these findings.",
+          },
+        },
+        {
           id: "engagement-gap",
-          eyebrow: "04 — Engagement signal",
+          eyebrow: "06 — Engagement signal",
           title: "Mean and median views both separated the two classes by about 101×.",
           paragraphs: [
             "Claims averaged 501,029 views with a median of 501,555. Opinions averaged 4,956 views with a median of 4,953. Because both statistics show the same scale of gap, the finding is not explained only by a small number of viral videos.",
@@ -449,17 +487,51 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
           },
         },
         {
+          id: "engagement-map",
+          eyebrow: "07 — Scatterplot evidence",
+          title: "Views and likes formed a visibly separated engagement map.",
+          paragraphs: [
+            "The full and opinion-only view-versus-like scatterplots show opinions concentrated at the low-engagement end, while claims extend across the high-engagement range. No opinion video in this synthetic sample exceeded 10,000 views.",
+            "That separation explains both the strong classifier and the core risk: a model may learn downstream engagement patterns rather than the semantic content of a claim.",
+          ],
+          visual: {
+            kind: "finding-grid",
+            label: "Scatterplot reading",
+            findings: [
+              { label: "Opinion cluster", value: "Low engagement", detail: "views and likes concentrate near the origin" },
+              { label: "Claim range", value: "Higher engagement", detail: "the class occupies the upper range of both axes" },
+              { label: "Deployment risk", value: "Timing", detail: "engagement may not exist when a report first arrives" },
+            ],
+            note: "The raw scatterplots and their reproducible code are available in the linked notebook.",
+          },
+        },
+        {
+          id: "feature-preparation",
+          eyebrow: "08 — Feature preparation",
+          title: "The workflow combined metadata with a compact text representation.",
+          paragraphs: [
+            "Complete cases were used for supervised modeling; identifier columns were removed, transcript length was added, and account categories were one-hot encoded. The transcript itself was represented with 15 English 2–3 gram features.",
+            "This makes the model input legible without exposing notebook implementation detail: structured video and account context flows alongside a small text signal into two tree-based classifiers.",
+          ],
+          visual: {
+            kind: "ranked-list",
+            label: "Feature pipeline",
+            items: ["Structured metadata and engagement measures", "Transcript length and 2–3 gram features", "One-hot account-status categories", "Random Forest and XGBoost comparison"],
+            note: "Data-cleaning, encoding, vectorization, and parameter-grid code stays in the notebook.",
+          },
+        },
+        {
           id: "modeling",
-          eyebrow: "05 — Model selection",
+          eyebrow: "09 — Model selection",
           title: "Recall determined the champion model.",
           paragraphs: [
-            "The workflow used a 60/20/20 train-validation-test split. Random Forest and XGBoost were tuned on training data and compared on validation performance.",
+            "The workflow used a 60/20/20 train-validation-test split. Both candidates were tuned with five-fold cross-validation on the training data, compared on the validation set, and evaluated only once on the untouched test holdout.",
             "Because a missed claim could delay moderation prioritization, claim recall was the deciding metric. Random Forest made 10 validation errors versus 26 for XGBoost and was selected as champion.",
           ],
         },
         {
           id: "results",
-          eyebrow: "06 — Holdout result",
+          eyebrow: "10 — Holdout result",
           title: "The selected model made five test-set errors.",
           paragraphs: [
             "On the final 3,817-record holdout, Random Forest achieved 0.995 recall for claims. The result is strong in this simulation, but should not be interpreted as a production-performance guarantee.",
@@ -473,7 +545,7 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
         },
         {
           id: "signals",
-          eyebrow: "07 — Interpretation",
+          eyebrow: "11 — Interpretation",
           title: "The champion relied primarily on engagement signals.",
           paragraphs: [
             "Feature importance concentrated around video views, likes, shares, downloads, and comments. This aligned with the exploratory findings rather than indicating that the model understood claim semantics from content alone.",
@@ -484,6 +556,15 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
             items: ["Video view count", "Video like count", "Video share count", "Video download count", "Video comment count"],
             note: "The course source provides a ranked feature-importance chart, not auditable exact weights; the portfolio therefore presents only the verified ranking.",
           },
+        },
+        {
+          id: "productionisation",
+          eyebrow: "12 — Productionisation",
+          title: "A useful triage prototype still needs operational evidence.",
+          paragraphs: [
+            "Before deployment, the model would need evaluation across additional cohorts and time-based holdouts, with monitoring for engagement-distribution drift and false negatives. Its near-perfect synthetic result is a reason to validate more rigorously, not to automate enforcement.",
+            "Two useful next features are a video's report count and an author's historical report volume—signals that may help prioritize a review queue without treating engagement as the sole proxy for risk.",
+          ],
         },
       ],
       limitations: [
