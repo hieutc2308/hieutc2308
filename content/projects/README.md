@@ -9,6 +9,7 @@ Each project folder mirrors a project slug used by the website route:
 - `fashion-retail-analytics`
 - `bpo-workforce-analytics`
 - `employee-turnover-analysis`
+- `tiktok-content-moderation-ml`
 
 Suggested structure inside each project:
 

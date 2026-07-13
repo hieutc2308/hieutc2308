@@ -39,4 +39,15 @@ test.describe('Project Detail Page', () => {
     await page.waitForLoadState('networkidle')
     expect(errors).toHaveLength(0)
   })
+
+  test('TikTok case study discloses its coursework scope and renders verified holdout evidence', async ({ page }) => {
+    await page.goto('/projects/tiktok-content-moderation-ml')
+
+    await expect(page.getByText('Capstone simulation').first()).toBeVisible()
+    await expect(page.getByText(/synthetic TikTok dataset/).first()).toBeVisible()
+    await expect(page.getByText('1,926')).toBeVisible()
+    await expect(page.getByText('1,886')).toBeVisible()
+    await expect(page.getByText(/Limitations & next steps/)).toBeVisible()
+    await expect(page.getByText('content/projects/tiktok-content-moderation-ml')).toHaveCount(0)
+  })
 })
