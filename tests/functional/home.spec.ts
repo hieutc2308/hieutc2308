@@ -30,7 +30,7 @@ test.describe('Portfolio Home', () => {
         complete: el.complete,
         naturalWidth: el.naturalWidth,
       }))
-      // Only check images that have finished loading — lazy images off-screen are skipped
+      // Only check images that have finished loading - lazy images off-screen are skipped
       if (complete) {
         expect(naturalWidth).toBeGreaterThan(0)
       }

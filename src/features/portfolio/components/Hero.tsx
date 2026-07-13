@@ -75,7 +75,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll indicator — mouse wheel style */}
+      {/* Scroll indicator - mouse wheel style */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

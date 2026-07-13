@@ -10,7 +10,7 @@
   "site": {
     "metadata": {
       "title": "Tran Chi Hieu - Data Teller",
-      "description": "Portfolio of Tran Chi Hieu — BI Developer and Data Analyst with 6+ years of experience in Power BI, data modeling, and analytics engineering.",
+      "description": "Portfolio of Tran Chi Hieu - BI Developer and Data Analyst with 6+ years of experience in Power BI, data modeling, and analytics engineering.",
       "openGraphDescription": "Portfolio showcasing BI and data analytics projects, skills, and certifications."
     },
     "navigation": [
@@ -352,35 +352,35 @@
         "name": "Sarah Chen",
         "title": "Analytics Manager @ Microsoft",
         "avatar": "/testimonials/sarah.png",
-        "quote": "Hieu completely transformed how our team consumes data. He rebuilt our entire Power BI environment from scratch — clean semantic models, lightning-fast DAX, and dashboards our execs actually understand. The time we used to spend wrangling reports is now spent on decisions."
+        "quote": "Hieu completely transformed how our team consumes data. He rebuilt our entire Power BI environment from scratch - clean semantic models, lightning-fast DAX, and dashboards our execs actually understand. The time we used to spend wrangling reports is now spent on decisions."
       },
       {
         "id": 2,
         "name": "James Rodriguez",
         "title": "Head of BI @ Deloitte Vietnam",
         "avatar": "/testimonials/james.png",
-        "quote": "Working with Hieu was a turning point for our analytics practice. His ability to translate complex business requirements into elegant data models is rare. He delivered a multi-source reporting suite in half the time we projected — and the quality was exceptional."
+        "quote": "Working with Hieu was a turning point for our analytics practice. His ability to translate complex business requirements into elegant data models is rare. He delivered a multi-source reporting suite in half the time we projected - and the quality was exceptional."
       },
       {
         "id": 3,
         "name": "Nguyen Thi Mai",
         "title": "CFO @ VinGroup",
         "avatar": "/testimonials/mai.png",
-        "quote": "Hieu built our financial reporting layer entirely in Power BI with DAX measures I didn't think were possible. Real-time variance analysis, rolling forecasts, drill-through P&L — things that used to take our finance team days now happen instantly. Exceptional work."
+        "quote": "Hieu built our financial reporting layer entirely in Power BI with DAX measures I didn't think were possible. Real-time variance analysis, rolling forecasts, drill-through P&L - things that used to take our finance team days now happen instantly. Exceptional work."
       },
       {
         "id": 4,
         "name": "David Park",
         "title": "Director of Data Strategy @ McKinsey",
         "avatar": "/testimonials/david.png",
-        "quote": "Few analysts have Hieu's combination of technical depth and business intuition. He doesn't just build dashboards — he asks the right questions first. His data models are production-ready on day one, and he mentors junior team members with genuine patience and clarity."
+        "quote": "Few analysts have Hieu's combination of technical depth and business intuition. He doesn't just build dashboards - he asks the right questions first. His data models are production-ready on day one, and he mentors junior team members with genuine patience and clarity."
       }
     ]
   },
   "contact": {
     "sectionLabel": "Let's talk",
     "heading": "Contact",
-    "description": "Have a question or a project in mind? Feel free to reach out — I'll get back to you as soon as possible.",
+    "description": "Have a question or a project in mind? Feel free to reach out - I'll get back to you as soon as possible.",
     "email": "hieutc2308@gmail.com",
     "subjectPrefix": "Portfolio contact from",
     "placeholders": {

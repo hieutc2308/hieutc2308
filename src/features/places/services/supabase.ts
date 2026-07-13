@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Browser client — lazily created to avoid build-time URL validation errors
+// Browser client - lazily created to avoid build-time URL validation errors
 let _supabase: ReturnType<typeof createClient> | null = null;
 
 export function getSupabaseClient() {

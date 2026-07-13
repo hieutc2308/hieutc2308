@@ -11,7 +11,7 @@ async function stabilizeVisualChrome(page: Page) {
   })
 }
 
-test.describe('Home — Visual Snapshots', () => {
+test.describe('Home - Visual Snapshots', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
@@ -52,7 +52,7 @@ test.describe('Home — Visual Snapshots', () => {
     ).toHaveScreenshot('certifications.png')
   })
 
-  test('full page — mobile viewport', async ({ page, waitForAnimations }) => {
+  test('full page - mobile viewport', async ({ page, waitForAnimations }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/')
     await page.waitForLoadState('networkidle')
@@ -61,7 +61,7 @@ test.describe('Home — Visual Snapshots', () => {
     await expect(page).toHaveScreenshot('full-mobile.png', { fullPage: true })
   })
 
-  test('full page — tablet viewport', async ({ page, waitForAnimations }) => {
+  test('full page - tablet viewport', async ({ page, waitForAnimations }) => {
     await page.setViewportSize({ width: 768, height: 1024 })
     await page.goto('/')
     await page.waitForLoadState('networkidle')

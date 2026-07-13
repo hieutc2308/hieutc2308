@@ -1,4 +1,4 @@
-# Portfolio Audit & Design System — Implementation Design
+# Portfolio Audit & Design System - Implementation Design
 
 **Date:** 2026-04-26  
 **Approach:** Code-first (bugs → dead code → location gaps), then DESIGN.md creation and validation

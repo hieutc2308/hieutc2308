@@ -24,7 +24,7 @@ async function embedWithRetry(texts: string[], retries = 5): Promise<number[][]>
       const status = (e as { statusCode?: number }).statusCode;
       if (status === 429 && attempt < retries - 1) {
         const wait = 22_000 * (attempt + 1);
-        console.log(`  Rate limited — waiting ${wait / 1000}s...`);
+        console.log(`  Rate limited - waiting ${wait / 1000}s...`);
         await sleep(wait);
       } else {
         throw e;
@@ -66,7 +66,7 @@ async function main() {
 
     console.log(`✓ ${Math.min(i + BATCH_SIZE, places.length)}/${places.length}`);
 
-    // Respect 3 RPM free tier — wait 22s between batches
+    // Respect 3 RPM free tier - wait 22s between batches
     if (i + BATCH_SIZE < places.length) await sleep(22_000);
   }
 

@@ -14,7 +14,7 @@ async function stabilizeVisualChrome(page: Page) {
   })
 }
 
-test.describe('Project Detail — Visual Snapshots', () => {
+test.describe('Project Detail - Visual Snapshots', () => {
   test('project detail page desktop', async ({ page, waitForAnimations }) => {
     await page.goto(`/projects/${firstSlug}`)
     await page.waitForLoadState('networkidle')

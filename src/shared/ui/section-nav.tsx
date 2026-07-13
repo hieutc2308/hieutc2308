@@ -63,7 +63,7 @@ export function SectionNav({ sections }: SectionNavProps) {
             className="group -mr-3 flex min-h-12 min-w-28 cursor-pointer items-center justify-end gap-3 rounded-full py-2 pl-8 pr-3"
             aria-label={`Navigate to ${label}`}
           >
-            {/* Label — always visible for active, visible on hover for others */}
+            {/* Label - always visible for active, visible on hover for others */}
             <AnimatePresence>
               {(isActive || isHovered) && (
                 <motion.span

@@ -25,7 +25,7 @@ export function GlobalGrid() {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {/* Base faint grid — always visible */}
+      {/* Base faint grid - always visible */}
       <div className="absolute inset-0 opacity-[0.04]">
         <GridPattern id="base-grid" />
       </div>
