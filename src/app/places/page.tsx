@@ -11,6 +11,7 @@ export const metadata = {
 
 export default function PlacesPage() {
   return (
+    <div data-fixed-dark>
     <PinLock>
     <main className="relative min-h-screen py-24 px-6">
       <div className="relative z-10 max-w-2xl mx-auto">
@@ -47,5 +48,6 @@ export default function PlacesPage() {
       </div>
     </main>
     </PinLock>
+    </div>
   );
 }

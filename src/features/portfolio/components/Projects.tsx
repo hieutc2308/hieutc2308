@@ -20,9 +20,9 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
       href={project.slug ? `/projects/${project.slug}` : "#"}
       {...revealFromBelow(isInView, index * 0.07)}
       className={[
-        "group relative flex min-h-[320px] overflow-hidden rounded-2xl border border-white/[0.08]",
+        "group relative flex min-h-[320px] overflow-hidden rounded-2xl border border-ink/[0.08]",
         "bg-zinc-950/70 p-6 transition-[border-color,box-shadow,transform] duration-200",
-        "hover:-translate-y-0.5 hover:border-blue-500/35 hover:shadow-[0_20px_56px_rgba(0,0,0,0.36)]",
+        "hover:-translate-y-0.5 hover:border-blue-500/35 hover:shadow-[0_20px_56px_rgba(0,0,0,0.36)] light:hover:shadow-[var(--card-shadow)]",
         featured ? "md:col-span-2 md:min-h-[390px] md:p-8" : "md:min-h-[390px]",
       ].join(" ")}
     >
@@ -49,7 +49,7 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
                 {project.businessArea}
               </span>
             </div>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors duration-200 group-hover:border-blue-500/40 group-hover:text-blue-300">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.03] text-zinc-400 transition-colors duration-200 group-hover:border-blue-500/40 group-hover:text-blue-300">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </div>
@@ -61,7 +61,7 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
             {project.description}
           </p>
 
-          <div className="mt-6 rounded-xl border border-white/[0.08] bg-black/20 p-4">
+          <div className="mt-6 rounded-xl border border-ink/[0.08] bg-black/20 p-4 light:bg-blue-500/5">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-zinc-500">
               {content.projectsSection.outcomeLabel}
             </p>
@@ -72,7 +72,7 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
         </div>
 
         <div className="mt-10">
-          <div className="mb-4 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+          <div className="mb-4 flex items-center justify-between border-t border-ink/[0.08] pt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
             <span>{content.projectsSection.stackLabel}</span>
             <span>{content.projectsSection.caseStudyLabel}</span>
           </div>

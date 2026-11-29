@@ -63,7 +63,7 @@ export function Skills() {
           {...revealFromBelow(isInView, 0.12)}
         >
           <div className="md:hidden" data-testid="skills-capability-matrix">
-            <div className="mb-4 flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-zinc-950/70 p-4">
+            <div className="mb-4 flex items-center justify-between gap-4 rounded-2xl border border-ink/[0.08] bg-zinc-950/70 p-4">
               <div>
                 <p className="text-sm font-semibold text-zinc-100">{content.skillsSection.mobileTitle}</p>
                 <p className="mt-1 text-xs leading-relaxed text-zinc-500">
@@ -79,7 +79,7 @@ export function Skills() {
               {skillsData.map((skill) => (
                 <div
                   key={skill.id}
-                  className="rounded-2xl border border-white/[0.08] bg-zinc-950/70 p-4"
+                  className="rounded-2xl border border-ink/[0.08] bg-zinc-950/70 p-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -107,7 +107,7 @@ export function Skills() {
                 {skillsData.map((skill) => (
                   <div
                     key={skill.id}
-                    className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-5"
+                    className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-5"
                   >
                     <p className="text-sm font-semibold text-zinc-100">{skill.title}</p>
                     <p className="mt-2 text-xs leading-relaxed text-zinc-500">{skill.content}</p>

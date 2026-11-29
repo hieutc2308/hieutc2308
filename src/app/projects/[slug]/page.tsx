@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
                 {detail.evidence.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-5"
+                    className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-5"
                   >
                     <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
                       {item.label}
@@ -77,28 +77,28 @@ export default async function ProjectPage({ params }: Props) {
             </section>
 
             <section className="mt-14 grid gap-4">
-              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+              <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
                 <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.executiveQuestionLabel}</h2>
                 <p className="mt-4 text-base leading-relaxed text-zinc-400">
                   {detail.executiveQuestion}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+              <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
                 <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.solutionArchitectureLabel}</h2>
                 <p className="mt-4 text-base leading-relaxed text-zinc-400">
                   {detail.architecture}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+              <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
                 <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.measuredOutcomeLabel}</h2>
                 <p className="mt-4 text-base leading-relaxed text-zinc-400">
                   {detail.outcome}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6">
+              <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
                 <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.roleDeliveryLabel}</h2>
                 <p className="mt-4 text-base leading-relaxed text-zinc-400">
                   {detail.role}
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
             </section>
           </article>
 
-          <aside className="rounded-lg border border-white/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
+          <aside className="rounded-lg border border-ink/[0.08] bg-zinc-950/75 p-6 lg:sticky lg:top-28">
             <div className="mb-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
                 {content.projectDetail.businessAreaLabel}

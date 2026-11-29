@@ -97,8 +97,8 @@ export function TechMarquee() {
       onMouseLeave={() => { hoveredRef.current = false; }}
     >
       {/* Fade edges */}
-      <div className="absolute left-0 inset-y-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-[#09090b] to-transparent" />
-      <div className="absolute right-0 inset-y-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-[#09090b] to-transparent" />
+      <div className="absolute left-0 inset-y-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-background to-transparent" />
+      <div className="absolute right-0 inset-y-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-background to-transparent" />
 
       <div
         ref={trackRef}

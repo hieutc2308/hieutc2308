@@ -104,7 +104,7 @@ export function SectionNav({ sections }: SectionNavProps) {
                   width: isActive ? 12 : isHovered ? 9 : 7,
                   height: isActive ? 12 : isHovered ? 9 : 7,
                   backgroundColor: isActive
-                    ? "#3B82F6"
+                    ? "var(--accent-blue)"
                     : isHovered
                     ? "#71717a"
                     : "#52525b",

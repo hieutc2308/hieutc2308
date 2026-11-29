@@ -48,16 +48,18 @@ const Word = React.memo(
       <motion.span
         ref={ref}
         className={cn(
-          "relative inline-block whitespace-nowrap font-mono font-medium",
+          "relative inline-block whitespace-nowrap font-mono font-medium transition-colors duration-150",
           isHighlightable ? "cursor-pointer" : "cursor-default",
         )}
         onMouseEnter={() => isHighlightable && onHoverStart(wordIndex)}
         onMouseLeave={() => isHighlightable && onHoverEnd()}
+        style={{
+          color: isHovered ? "var(--ink)" : isHighlightable ? "var(--accent-blue-soft)" : defaultColor,
+        }}
         animate={{
           scale: isHovered ? 1.1 : 1,
           opacity: isDimmed ? 0.3 : 1,
           filter: isDimmed ? "blur(2px)" : "blur(0px)",
-          color: isHovered ? "#FFFFFF" : isHighlightable ? "#60A5FA" : defaultColor,
           zIndex: isHovered ? 20 : 1,
         }}
         transition={{ type: "spring", stiffness: 180, damping: 22 }}
@@ -115,7 +117,7 @@ export function HyperTextParagraph({
   paragraphs,
   className,
   highlightWords = [],
-  defaultColor = "#a1a1aa",
+  defaultColor = "var(--text-secondary)",
 }: HyperTextParagraphProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [pillPosition, setPillPosition] = useState<PillPosition>({ left: 0, top: 0, width: 0, height: 0 });
@@ -180,7 +182,7 @@ export function HyperTextParagraph({
       <AnimatePresence>
         {hoveredIndex !== null && (
           <motion.span
-            className="pointer-events-none absolute z-0 rounded-lg bg-zinc-600/60"
+            className="pointer-events-none absolute z-0 rounded-lg bg-zinc-600/60 light:bg-blue-500/10"
             initial={{ opacity: 0, ...pillPosition }}
             animate={{ opacity: 1, ...pillPosition }}
             exit={{ opacity: 0 }}

@@ -4,7 +4,7 @@ import resume from "@/content/portfolio-content.json";
 
 export function StatCardStack() {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 light:auto-rows-fr light:grid-cols-2 light:gap-3 light:md:gap-4">
       {resume.headlineMetrics.map((metric, index) => {
         const value = metric.startYear
           ? `${new Date().getFullYear() - metric.startYear}+`
@@ -14,7 +14,7 @@ export function StatCardStack() {
           <div
             key={metric.label}
             data-testid="about-metric-card"
-            className="relative min-h-40 overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-950/65 p-5 transition-colors duration-200 hover:border-blue-500/30"
+            className="relative min-h-40 overflow-hidden rounded-2xl border border-ink/[0.08] bg-zinc-950/65 p-5 transition-colors duration-200 hover:border-blue-500/30 light:rounded-3xl light:bg-card light:p-3.5 light:shadow-[var(--card-shadow)] light:first:bg-[#eaf2ff] light:sm:p-5"
           >
           <div
             className="absolute inset-x-0 top-0 h-px opacity-70"
@@ -35,7 +35,7 @@ export function StatCardStack() {
                   />
                 </span>
               </div>
-              <div className="text-5xl font-extrabold leading-none tracking-[-0.04em] text-zinc-100">
+              <div className="text-5xl font-extrabold leading-none tracking-[-0.04em] text-zinc-100 light:text-4xl light:sm:text-5xl">
                 <span suppressHydrationWarning>{value}</span>
               </div>
               <div className="mt-3 text-sm font-semibold text-zinc-100">

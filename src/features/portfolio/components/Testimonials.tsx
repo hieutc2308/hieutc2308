@@ -36,7 +36,7 @@ function ProgressRing({ progress }: { progress: number }) {
         cy={center}
         r={RING_RADIUS}
         fill="none"
-        stroke="rgba(255,255,255,0.10)"
+        stroke="color-mix(in srgb, var(--ink) 10%, transparent)"
         strokeWidth="2"
       />
       <circle
@@ -44,7 +44,7 @@ function ProgressRing({ progress }: { progress: number }) {
         cy={center}
         r={RING_RADIUS}
         fill="none"
-        stroke="#3B82F6"
+        stroke="var(--accent-blue)"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeDasharray={RING_CIRCUMFERENCE}
@@ -218,7 +218,7 @@ export function Testimonials() {
 
       <style>{`
         .testimonial-card {
-          border: 1px solid rgba(255, 255, 255, 0.15);
+          border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
           border-radius: 1rem;
           padding: 1.5rem 1.75rem;
         }

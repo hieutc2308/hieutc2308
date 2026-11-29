@@ -2,25 +2,27 @@
 
 ## Theme
 
-The product is always dark mode. The visual language is a restrained executive cockpit portfolio: near-black canvas, zinc surfaces, a single blue accent, high readability, dense evidence modules, and controlled motion.
+Dark is the default. The public portfolio and its case studies share a Light/Dark control in the navigation. The browser saves the choice and applies it before painting. The private Places route uses the dark palette while preserving the public portfolio preference.
+
+Dark uses a near-black canvas, zinc surfaces and a blue accent. Light uses a cool gray canvas, white cards, dark blue-gray text and a deeper blue accent. The light About section uses a bento arrangement with the same biography and headline metrics as dark.
 
 The portfolio should present Hieu as a decision-grade analytics operator, not as a generic developer portfolio. Prioritize proof: business area, executive question, governed architecture, measured outcome, delivery role, and source-backed project evidence.
 
 ## Tokens
 
-| Role | Value |
-| --- | --- |
-| Background | `#09090b` |
-| Card | `#18181b` |
-| Elevated surface | `#27272a` |
-| Border | `rgba(255,255,255,0.08)` |
-| Primary text | `#fafafa` |
-| Secondary text | `#a1a1aa` |
-| Muted text | `#71717a` |
-| Accent | `#3B82F6` |
-| Accent soft | `#60A5FA` |
-| Strong border | `rgba(255,255,255,0.14)` |
-| Font | Inter via `next/font/google` |
+| Role | Dark | Light |
+| --- | --- | --- |
+| Background | `#09090b` | `#f6f7f9` |
+| Card | `#18181b` | `#ffffff` |
+| Elevated surface | `#27272a` | `#e9edf4` |
+| Border | `rgba(255,255,255,0.08)` | `#dde3ed` |
+| Primary text | `#fafafa` | `#172033` |
+| Secondary text | `#a1a1aa` | `#526174` |
+| Muted text | `#71717a` | `#526174` |
+| Accent | `#3B82F6` | `#245acb` |
+| Accent soft | `#60A5FA` | `#1d4ed8` |
+| Strong border | `rgba(255,255,255,0.14)` | `#c3cbd8` |
+| Font | Inter via `next/font/google` | Inter via `next/font/google` |
 
 Use semantic CSS aliases in `src/app/globals.css` when a value becomes repeated across components. Keep aliases aligned with the canonical values above instead of introducing new colors.
 
@@ -28,7 +30,7 @@ Use semantic CSS aliases in `src/app/globals.css` when a value becomes repeated 
 
 - Use `text-zinc-300` for long-form body copy.
 - Use blue only for section labels, primary CTAs, project numbers, selected/active chips, and focused interactive accents.
-- Keep cards on neutral zinc surfaces; avoid multi-hue gradients.
+- Keep cards on neutral surfaces with restrained blue highlights.
 - Keep cards outcome-led: a card should carry evidence, state, or a clear action, not generic decoration.
 - Project cards should show number, business area, title, description, outcome, stack, and case-study affordance.
 - Project detail pages should keep the executive case-study structure: thesis, evidence cards, stack, executive question, architecture, measured outcome, role/delivery, and document/meta sidebar.

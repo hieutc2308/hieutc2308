@@ -34,7 +34,7 @@ export function GlobalGrid() {
         className="absolute inset-0 opacity-60"
         style={{ maskImage, WebkitMaskImage: maskImage }}
       >
-        <GridPattern id="hover-grid" strokeColor="#60A5FA" />
+        <GridPattern id="hover-grid" strokeColor="var(--accent-blue-soft)" />
       </motion.div>
     </div>
   );
@@ -42,7 +42,7 @@ export function GlobalGrid() {
 
 function GridPattern({
   id,
-  strokeColor = "rgba(255, 255, 255, 0.8)",
+  strokeColor = "var(--grid-stroke)",
 }: {
   id: string;
   strokeColor?: string;

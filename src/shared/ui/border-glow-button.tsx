@@ -43,7 +43,7 @@ export function BorderGlowButton({
   children,
   className,
   glowColors = ["#22D3EE"],
-  backgroundColor = "#09090b",
+  backgroundColor = "var(--background)",
   borderRadius = 999,
   glowIntensity = 1.3,
   coneSpread = 25,

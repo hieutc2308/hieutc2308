@@ -47,7 +47,7 @@ export function Experience() {
                 </div>
 
                 <div
-                  className={`rounded-lg border border-white/[0.08] bg-zinc-950/70 p-6 transition-colors duration-300 hover:border-blue-500/35 ${
+                  className={`rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6 transition-colors duration-300 hover:border-blue-500/35 ${
                     index % 2 === 0 ? "" : "md:col-start-2"
                   }`}
                 >

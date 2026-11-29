@@ -65,7 +65,7 @@ export function Certifications() {
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between py-5 hover:pl-2 transition-all duration-200"
                 >
-                  <span className="font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                  <span className="font-semibold text-zinc-100 group-hover:text-ink transition-colors">
                     {row.name}
                   </span>
                   <span className="text-xs font-medium text-zinc-500 group-hover:text-zinc-400 uppercase tracking-wider transition-colors shrink-0 ml-6">

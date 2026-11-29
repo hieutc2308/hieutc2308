@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section className="relative flex min-h-[92svh] w-full items-center justify-center px-6 py-28 sm:py-32">
       {/* Plasma: top-right corner (page start) + bottom-left (Hero/About boundary) */}
-      <div className="absolute inset-0 pointer-events-none overflow-visible">
+      <div className="absolute inset-0 pointer-events-none overflow-visible light:opacity-55">
         <div className="absolute right-[-15%] top-[-5%] w-[45%] h-[55%] rounded-full bg-blue-600/15 blur-[140px]" />
         <div className="absolute left-[-15%] bottom-[-5%] w-[45%] h-[55%] rounded-full bg-blue-600/12 blur-[140px]" />
       </div>
