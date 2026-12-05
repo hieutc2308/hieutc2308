@@ -101,7 +101,7 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
               className="flex items-center gap-1"
             >
               {/* Navigation icon */}
-              <div className="pl-3 pr-1 text-zinc-500">
+              <div className="hidden pl-3 pr-1 text-zinc-500 sm:block">
                 <Navigation className="h-4 w-4" />
               </div>
 
@@ -114,14 +114,14 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.2, delay: 0.12 + i * 0.06, ease: "easeOut" }}
                   onClick={(e) => e.stopPropagation()}
-                  className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors px-3 py-1 rounded-full hover:bg-ink/5 whitespace-nowrap"
+                  className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors px-2 py-1 rounded-full hover:bg-ink/5 whitespace-nowrap sm:px-3"
                 >
                   {item.name}
                 </MotionLink>
               ))}
 
               {/* Trailing padding spacer */}
-              <div className="w-2" />
+              <div className="hidden w-2 sm:block" />
             </motion.div>
           )}
         </AnimatePresence>

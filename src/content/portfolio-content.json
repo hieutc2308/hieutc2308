@@ -15,7 +15,8 @@
     },
     "navigation": [
       { "name": "Portfolio", "href": "/" },
-      { "name": "Saved Places", "href": "/places" }
+      { "name": "Saved Places", "href": "/places" },
+      { "name": "Toolbox", "href": "/toolbox" }
     ],
     "sectionNavigation": [
       { "id": "about", "label": "About" },

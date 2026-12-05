@@ -7,11 +7,14 @@ The app is organized around Next.js App Router routes under `src/app` and domain
 - Portfolio home uses `src/features/portfolio/components` and `src/content/portfolio-content.json`.
 - Project detail pages use `src/content/portfolio-content.json` plus `src/content/portfolio-projects.ts`.
 - Places uses `src/features/places/components`, `src/features/places/services`, Supabase, Voyage embeddings, and Anthropic.
+- Toolbox uses `src/features/toolbox`, a private Notion data source, and a separate Supabase project. [Toolbox setup and publishing](toolbox.md).
 
 ## Routes
 
 - `/` renders the portfolio sections in order: Hero, About, Experience, TechMarquee, Skills, Projects, Testimonials, Certifications, Contact, Footer.
 - `/places` renders a PIN-gated place finder.
+- `/toolbox` browses the public shortlist or PIN-gated catalog. `/toolbox/connect` handles invited access, OAuth consent, and private exports.
+- `/api/toolbox` serves catalog reads and MCP search/fetch through the same catalog logic.
 - `/projects/[slug]` renders an executive case-study view for slugs listed in `src/content/portfolio-content.json`.
 - `/api/suggest` accepts a text query, embeds it, searches Supabase, and asks Anthropic to choose recommendations.
 - `/api/verify-pin` validates the places PIN.
