@@ -30,8 +30,9 @@ export function PlaceSearch() {
     setActiveHistoryId(null);
 
     try {
-      const res = await fetch("/api/suggest", {
+      const res = await fetch("/places/api/suggest", {
         method: "POST",
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query }),
       });

@@ -68,13 +68,10 @@ export async function getSuggestions(
 
   const suggestions = JSON.parse(jsonMatch[0]) as PlaceSuggestion[];
 
-  // Always restore note and URL from source data - prevents hallucination
-  return suggestions.map((s) => {
-    const original = places.find((p) => p.name === s.name);
-    return {
-      ...s,
-      note: original?.note || "",
-      google_maps_url: original?.google_maps_url || s.google_maps_url || "",
-    };
+  // Only return source records, with the original note and URL.
+  return suggestions.flatMap((suggestion) => {
+    const original = places.find((place) => place.name === suggestion.name && place.list_name === suggestion.list_name)
+      ?? places.find((place) => place.name === suggestion.name);
+    return original ? [original] : [];
   });
 }

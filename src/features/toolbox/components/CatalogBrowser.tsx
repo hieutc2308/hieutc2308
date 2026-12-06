@@ -2,7 +2,8 @@
 
 import { ArrowDownToLine, ArrowRight, LibraryBig, ListFilter, LockKeyhole, Search, UnlockKeyhole } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { PinForm } from "@/shared/ui/pin-form"
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { ToolboxEntry } from '@/features/toolbox/catalog'
 import { evidenceLabels, kindLabels, priceLabels, ToolboxDetails } from './ToolboxDetails'
 
@@ -47,29 +48,16 @@ function CatalogAccess({ access, onChange }: {
   onChange: () => void
 }) {
   const [showPin, setShowPin] = useState(false)
-  const [pin, setPin] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function lock(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const unlock = access === 'public'
     setBusy(true)
     setError('')
     try {
-      const response = await fetch(unlock ? '/api/toolbox/unlock' : '/api/toolbox/logout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: unlock ? JSON.stringify({ pin }) : undefined,
-      })
-      if (!response.ok) {
-        if (response.status === 429) setError('Too many attempts. Try again later.')
-        else if (response.status === 401 || response.status === 403) setError('That PIN is not valid.')
-        else setError('Unable to change catalog access. Try again.')
-        return
-      }
-      setPin('')
-      setShowPin(false)
+      const response = await fetch('/api/toolbox/logout', { method: 'POST', cache: 'no-store' })
+      if (!response.ok) throw new Error('Lock failed')
       onChange()
     } catch {
       setError('Unable to change catalog access. Try again.')
@@ -81,32 +69,19 @@ function CatalogAccess({ access, onChange }: {
   return (
     <div className="grid shrink-0 gap-2 self-start sm:justify-items-end">
       {access === 'shareable' ? (
-        <form onSubmit={submit}>
+        <form onSubmit={lock}>
           <button type="submit" className={smallButton} disabled={busy}>
             <UnlockKeyhole className="size-4" aria-hidden /> Lock catalog
           </button>
         </form>
       ) : showPin ? (
-        <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
-          <label className="grid gap-1 text-xs text-[var(--text-secondary)]">
-            4-digit PIN
-            <input
-              className={`${selectClass} w-28`}
-              type="password"
-              inputMode="numeric"
-              autoComplete="off"
-              maxLength={4}
-              pattern="[0-9]{4}"
-              required
-              value={pin}
-              onChange={event => setPin(event.target.value.replace(/[^0-9]/g, ''))}
-            />
-          </label>
-          <button type="submit" disabled={busy} className={smallButton}>{busy ? 'Unlocking…' : 'Unlock'}</button>
-          <button type="button" className={smallButton} onClick={() => { setShowPin(false); setPin(''); setError('') }}>Cancel</button>
-        </form>
+        <PinForm
+          endpoint="/api/toolbox/unlock"
+          onUnlocked={() => { setShowPin(false); onChange() }}
+          onCancel={() => setShowPin(false)}
+        />
       ) : (
-        <button type="button" className={smallButton} onClick={() => setShowPin(true)}>
+        <button type="button" className={smallButton} onClick={() => { setError(''); setShowPin(true) }}>
           <LockKeyhole className="size-4" aria-hidden /> Unlock catalog
         </button>
       )}

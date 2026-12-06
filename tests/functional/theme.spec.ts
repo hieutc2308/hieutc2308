@@ -72,7 +72,7 @@ for (const { name, viewport } of sizes) {
       await page.getByRole('link', { name: 'Saved Places', exact: true }).click()
 
       await expect(page.getByRole('heading', { name: 'Private Access' })).toBeVisible()
-      await expect(page.locator('input[type="password"]')).toHaveCount(4)
+      await expect(page.locator('input[type="password"]')).toHaveCount(1)
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 9, 11)')
       await expect(page.getByRole('button', { name: 'Light mode' })).toHaveCount(0)
 

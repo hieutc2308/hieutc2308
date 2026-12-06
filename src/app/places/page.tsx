@@ -1,5 +1,7 @@
 import { PlaceSearch } from "@/features/places/components/PlaceSearch";
-import { PinLock } from "@/features/places/components/PinLock";
+import { LockPlacesButton, PlacesPinGate } from "@/features/places/components/PinLock";
+import { PLACES_COOKIE, placesUnlocked } from "@/features/places/server";
+import { cookies } from "next/headers";
 import { MapPin } from "lucide-react";
 import Link from "next/link";
 
@@ -9,10 +11,14 @@ export const metadata = {
     "Find the perfect place in Hanoi using natural language. Powered by Claude and Hieu's Google Maps saved places.",
 };
 
-export default function PlacesPage() {
+export default async function PlacesPage() {
+  const jar = await cookies();
+  if (!placesUnlocked(jar.get(PLACES_COOKIE)?.value ?? "")) {
+    return <div data-fixed-dark><PlacesPinGate /></div>;
+  }
+
   return (
     <div data-fixed-dark>
-    <PinLock>
     <main className="relative min-h-screen py-24 px-6">
       <div className="relative z-10 max-w-2xl mx-auto">
         {/* Header */}
@@ -40,6 +46,7 @@ export default function PlacesPage() {
 
         {/* Search */}
         <PlaceSearch />
+        <LockPlacesButton />
 
         {/* Footer note */}
         <p className="text-center text-xs text-zinc-700 mt-12">
@@ -47,7 +54,6 @@ export default function PlacesPage() {
         </p>
       </div>
     </main>
-    </PinLock>
     </div>
   );
 }

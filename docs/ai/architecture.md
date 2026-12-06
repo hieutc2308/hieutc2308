@@ -16,8 +16,8 @@ The app is organized around Next.js App Router routes under `src/app` and domain
 - `/toolbox` browses the public shortlist or PIN-gated catalog. `/toolbox/connect` handles invited access, OAuth consent, and private exports.
 - `/api/toolbox` serves catalog reads and MCP search/fetch through the same catalog logic.
 - `/projects/[slug]` renders an executive case-study view for slugs listed in `src/content/portfolio-content.json`.
-- `/api/suggest` accepts a text query, embeds it, searches Supabase, and asks Anthropic to choose recommendations.
-- `/api/verify-pin` validates the places PIN.
+- `/places/api/access` unlocks or locks Saved Places using a signed HTTP-only cookie scoped to `/places`.
+- `/places/api/suggest` requires that cookie before embedding a query or contacting Supabase and Anthropic. Guest and authenticated responses use `private, no-store`. The old `/api/suggest` rejects requests.
 
 ## Content
 
@@ -27,19 +27,19 @@ The app is organized around Next.js App Router routes under `src/app` and domain
 - `.tmp/saved-places/` is the default ignored local Google Takeout input folder used by `npm run import-places`.
 - Set `LOCAL_SAVED_PLACES_DIR` to read place CSVs from another local folder.
 
-## Environment Variables
+## Saved Places environment
 
-```bash
-ANTHROPIC_API_KEY=
-VOYAGE_API_KEY=
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-PLACES_PIN=
-```
+Set these server-only variables for each deployment environment.
 
-`/places` and import scripts need real values. CI may use placeholder Supabase URL variables for portfolio-only checks.
+| Variable | Purpose |
+| --- | --- |
+| `PLACES_ACCESS_PIN` | User-selected four-digit PIN. Configure directly as a Vercel Secret. |
+| `PLACES_SESSION_SECRET` | Independently generated signing key of at least 32 bytes. |
+| `PLACES_SUPABASE_URL` | Saved Places Supabase project URL. |
+| `PLACES_SUPABASE_PUBLISHABLE_KEY` | Saved Places project's publishable key. |
+| `PLACES_RUNTIME_KEY` | Server-only scoped credential for the Places search RPC. |
+| `ANTHROPIC_API_KEY` and `VOYAGE_API_KEY` | Server-only recommendation and embedding credentials. |
 
-## Follow-up Security Recommendation
+Apply `supabase/places/001_runtime_access.sql` to the existing Places database after confirming the `match_places` function and inspecting access through the Data API, including any views. Provision a per-environment 32-byte random credential encoded as 64 lowercase hex characters. Store its SHA-256 digest in `places_private.runtime_keys.key_hash` and the raw credential in the Vercel Secret `PLACES_RUNTIME_KEY`. Rotate by registering the new digest before switching and removing the old digest after deploy.
 
-`/places` is currently PIN-gated in the UI. A future hardening pass should make `/api/verify-pin` set a signed httpOnly session cookie and require that cookie in `/api/suggest`, so direct calls to the recommendation API are server-gated as well as UI-gated.
+The Places rate limiter uses the dedicated Toolbox database through `PIN_RATE_LIMIT_KEY` and an independent Places bucket. Toolbox and Places use separate cookie names and signing keys. Configure import and embedding maintenance with `PLACES_IMPORT_SERVICE_ROLE_KEY` only where the scripts run.

@@ -15,7 +15,7 @@ async function main() {
     throw new Error("Usage: node --import tsx scripts/toolbox-publish.ts [--apply]");
   }
   const store = args[0] === "--apply" ? {
-    url: required("TOOLBOX_SUPABASE_URL"), key: required("TOOLBOX_SUPABASE_SERVICE_ROLE_KEY"),
+    url: required("TOOLBOX_SUPABASE_URL"), key: required("TOOLBOX_PUBLISH_SERVICE_ROLE_KEY"),
   } : undefined;
   const expectedId = store ? await readPublishId(store.url, store.key) : null;
   const pages = await readNotionEntries(required("TOOLBOX_NOTION_TOKEN"), required("TOOLBOX_NOTION_DATA_SOURCE_ID"));

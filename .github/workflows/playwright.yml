@@ -30,11 +30,6 @@ jobs:
 
       - name: Build Next.js app
         run: npm run build
-        env:
-          # Build requires these vars to exist; portfolio home never calls Supabase
-          # /places is excluded from tests so placeholders are safe here
-          NEXT_PUBLIC_SUPABASE_URL: placeholder
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
 
       - name: Start app and run functional tests
         run: |
@@ -72,11 +67,6 @@ jobs:
 
       - name: Build Next.js app
         run: npm run build
-        env:
-          # Build requires these vars to exist; portfolio home never calls Supabase
-          # /places is excluded from tests so placeholders are safe here
-          NEXT_PUBLIC_SUPABASE_URL: placeholder
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
 
       - name: Start app and run visual tests
         run: |

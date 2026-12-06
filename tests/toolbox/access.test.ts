@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isToolboxClaim, mintPinSession, verifyPinSession } from "../../src/features/toolbox/session";
+import { isToolboxClaim } from "../../src/features/toolbox/session";
+import { mintPinSession, verifyPinSession } from "../../src/shared/lib/pin-session";
 
 const pin = "0123";
 const key = "server-only-session-secret-at-least-32-chars";
@@ -9,11 +10,12 @@ const audience = "https://portfolio.example/api/toolbox/mcp";
 const now = 1_800_000_000;
 
 test("a PIN session fails for a rotated PIN, bad signature, or expired timestamp", () => {
-  const token = mintPinSession(pin, key, now);
-  assert.equal(verifyPinSession(token, pin, key, now + 10), true);
-  assert.equal(verifyPinSession(token, "3210", key, now + 10), false);
-  assert.equal(verifyPinSession(`${token}a`, pin, key, now + 10), false);
-  assert.equal(verifyPinSession(token, pin, key, now + 4 * 60 * 60), false);
+  const token = mintPinSession("toolbox", pin, key, now);
+  assert.equal(verifyPinSession("toolbox", token, pin, key, now + 10), true);
+  assert.equal(verifyPinSession("places", token, pin, key, now + 10), false);
+  assert.equal(verifyPinSession("toolbox", token, "3210", key, now + 10), false);
+  assert.equal(verifyPinSession("toolbox", `${token}a`, pin, key, now + 10), false);
+  assert.equal(verifyPinSession("toolbox", token, pin, key, now + 4 * 60 * 60), false);
 });
 
 test("an OAuth resource token must have the exact audience and only the read grant", () => {

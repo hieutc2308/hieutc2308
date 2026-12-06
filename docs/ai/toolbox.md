@@ -10,19 +10,23 @@ The private inventory contains 85 canonical records and 6 alias receipts. To rec
 
 ## Setup and publishing
 
-Use a Supabase project dedicated to Toolbox. Apply `supabase/toolbox/001_toolbox.sql` there. Keep its credentials separate from the Places project. Set the following environment variables for the Next.js server. Set the Notion variables only where you run the publishing command.
+Use a Supabase project dedicated to Toolbox. Apply `supabase/toolbox/001_toolbox.sql` and then `002_runtime_access.sql` there. Keep its credentials separate from the Places project. Set the following environment variables for the Next.js server. Set the publish credential and Notion variables only where you run the publishing command.
 
 | Variable | Purpose |
 | --- | --- |
-| `TOOLBOX_ORIGIN` | Exact origin of the site, without a path. Use HTTPS for preview and production. |
+| `TOOLBOX_ORIGIN` | Exact HTTPS origin without a path. If unset on Vercel Preview, the branch URL is used. |
 | `TOOLBOX_SUPABASE_URL` | Dedicated Toolbox project's URL. |
 | `TOOLBOX_SUPABASE_PUBLISHABLE_KEY` | Dedicated project's publishable or legacy anon key. |
-| `TOOLBOX_SUPABASE_SERVICE_ROLE_KEY` | Dedicated project's server-only service role key. |
+| `TOOLBOX_RUNTIME_KEY` | Server-only scoped credential for the shareable projection and invitation/session checks. |
+| `PIN_RATE_LIMIT_KEY` | Server-only scoped credential that updates the PIN counters for Toolbox and Places. |
+| `TOOLBOX_PUBLISH_SERVICE_ROLE_KEY` | Dedicated project's publication credential. Set only in the environment running the publish script. |
 | `TOOLBOX_PIN` | The four digits shared with web readers. |
 | `TOOLBOX_SESSION_SECRET` | At least 32 random bytes of server-only signing material. Rotate it with the PIN and update all instances before reopening shareable access. |
-| `TOOLBOX_TRUSTED_IP_HEADER` | Optional header that the deployment overwrites with the real client address. The default is one shared rate-limit bucket and a project-wide limit. |
+| `TOOLBOX_TRUSTED_IP_HEADER` | Optional header that the deployment overwrites with the real client address. The default uses one client bucket per feature, plus a separate global limit per feature. |
 | `TOOLBOX_NOTION_TOKEN` | Internal Notion connection scoped to reading the private Toolbox data source. |
 | `TOOLBOX_NOTION_DATA_SOURCE_ID` | The data source UUID, available from the database's API settings. |
+
+Provision an independent random 32-byte credential (64 lowercase hex characters) for each purpose and environment. Register the SHA-256 digests in `toolbox_private.runtime_keys` with purpose `catalog` or `pin_rate`, and set the raw credentials as Vercel Secrets. A publishable key alone can read the public projection. Register the new digest before rotating a credential and remove the old digest after deploy.
 
 Run `npm run toolbox:publish` to validate and preview both counts. Run `npm run toolbox:publish -- --apply` to replace the active projections in one database write. A validation failure leaves the previous snapshot active. If another publish finishes while this run reads Notion, rerun from the current revision. Publish and verify against preview before publishing to production.
 

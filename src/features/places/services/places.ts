@@ -1,28 +1,27 @@
 import { createServerClient } from "./supabase";
 
-export interface Place {
-  id: string;
+interface Place {
   name: string;
   note: string | null;
   google_maps_url: string | null;
-  tags: string | null;
-  comment: string | null;
   list_name: string | null;
-  created_at: string;
 }
 
 export async function searchPlacesByEmbedding(
   embedding: number[],
   topK = 30
 ): Promise<Place[]> {
+  const token = process.env.PLACES_RUNTIME_KEY;
+  if (!token) throw new Error("Saved Places runtime access is not configured");
   const supabase = createServerClient();
 
-  const { data, error } = await supabase.rpc("match_places", {
+  const { data, error } = await supabase.rpc("places_runtime_match", {
+    p_token: token,
     query_embedding: embedding,
     match_count: topK,
   });
 
-  if (error) throw new Error(`Vector search failed: ${error.message}`);
+  if (error) throw new Error("Saved Places vector search failed");
   return data || [];
 }
 

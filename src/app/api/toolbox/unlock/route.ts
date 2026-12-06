@@ -1,5 +1,5 @@
 import { PIN_COOKIE, toolboxCookie, toolboxResponse, toolboxSameOrigin, unlockToolbox } from "@/features/toolbox/server";
-import { PIN_SESSION_SECONDS } from "@/features/toolbox/session";
+import { PIN_SESSION_SECONDS } from "@/shared/lib/pin-session";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const result = await unlockToolbox(request, input.pin).catch(() => ({ status: 503 as const }));
   if (result.status === 200) {
     const response = toolboxResponse({ access: "shareable" });
-    response.cookies.set(PIN_COOKIE, result.token, toolboxCookie(PIN_SESSION_SECONDS));
+    response.cookies.set(PIN_COOKIE, result.token, toolboxCookie(PIN_SESSION_SECONDS, "/api/toolbox"));
     return response;
   }
   if (result.status === 429) return toolboxResponse({ error: "Too many attempts. Try again in a few minutes." }, 429);

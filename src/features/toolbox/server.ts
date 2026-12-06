@@ -1,10 +1,12 @@
 import "server-only";
 
-import { createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { NextResponse } from "next/server";
 import { parseToolboxSnapshot, type ToolboxSnapshot } from "./catalog";
-import { isToolboxClaim, mintPinSession, pinMatches, verifyPinSession } from "./session";
+import { isToolboxClaim } from "./session";
+import { verifyPinSession } from "@/shared/lib/pin-session";
+import { appOrigin as toolboxOrigin, checkPin, cleanUrl, pinCookie, pinSettings, requestCookie, statelessAuth } from "@/shared/lib/pin-server";
+
+export { appOrigin as toolboxOrigin, requestCookie, privateJson as toolboxResponse } from "@/shared/lib/pin-server";
 
 export type ToolboxScope = "public" | "shareable";
 export type ToolboxMember = { id: string; email: string };
@@ -13,24 +15,6 @@ export const PIN_COOKIE = "toolbox_pin";
 export const MEMBER_COOKIE = "toolbox_member";
 
 const unpublished: ToolboxSnapshot = { version: "unpublished", items: [] };
-const options = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
-
-function cleanUrl(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  try {
-    const url = new URL(value);
-    if (url.username || url.password || url.pathname !== "/" || url.search || url.hash) return undefined;
-    if (url.protocol === "https:" || (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) && url.protocol === "http:")) {
-      return url.origin;
-    }
-  } catch {
-    return undefined;
-  }
-}
-
-export function toolboxOrigin() {
-  return cleanUrl(process.env.TOOLBOX_ORIGIN);
-}
 
 export function toolboxOAuthIssuer() {
   const url = cleanUrl(process.env.TOOLBOX_SUPABASE_URL);
@@ -42,53 +26,34 @@ export function toolboxMcpAudience() {
   return origin ? `${origin}/api/toolbox/mcp` : undefined;
 }
 
-function database() {
-  const url = cleanUrl(process.env.TOOLBOX_SUPABASE_URL);
-  const key = process.env.TOOLBOX_SUPABASE_SERVICE_ROLE_KEY;
-  return url && key ? createClient(url, key, options) : undefined;
-}
-
 export function toolboxPublicAuth() {
   const url = cleanUrl(process.env.TOOLBOX_SUPABASE_URL);
   const key = process.env.TOOLBOX_SUPABASE_PUBLISHABLE_KEY;
-  return url && key ? createClient(url, key, options) : undefined;
+  return url && key ? createClient(url, key, statelessAuth) : undefined;
 }
 
 export async function loadToolboxSnapshot(scope: ToolboxScope): Promise<ToolboxSnapshot> {
-  const store = database();
-  if (!store) {
+  const store = toolboxPublicAuth();
+  const key = scope === "shareable" ? process.env.TOOLBOX_RUNTIME_KEY : null;
+  if (!store || (scope === "shareable" && !key)) {
     if (scope === "public") return unpublished;
     throw new Error("Toolbox shareable store unavailable");
   }
-  const column = scope === "public" ? "public_snapshot" : "shareable_snapshot";
-  const { data, error } = await store.from("toolbox_snapshots").select(`snapshot:${column}`).eq("id", 1).maybeSingle();
+  const { data, error } = await store.rpc("toolbox_read_snapshot", { p_scope: scope, p_token: key });
   if (error) throw new Error("Toolbox snapshot unavailable");
   if (!data) {
     if (scope === "public") return unpublished;
     throw new Error("Toolbox snapshot not published");
   }
-  return parseToolboxSnapshot(data.snapshot);
+  return parseToolboxSnapshot(data);
 }
 
-function pinSettings() {
-  const pin = process.env.TOOLBOX_PIN;
-  const secret = process.env.TOOLBOX_SESSION_SECRET;
-  return pin && /^\d{4}$/.test(pin) && secret && Buffer.byteLength(secret) >= 32 ? { pin, secret } : undefined;
+function toolboxPinSettings() {
+  return pinSettings(process.env.TOOLBOX_PIN, process.env.TOOLBOX_SESSION_SECRET);
 }
 
-export function requestCookie(request: Request, name: string): string {
-  const cookie = request.headers.get("cookie")?.split(";")
-    .map((pair) => pair.trim()).find((pair) => pair.startsWith(`${name}=`));
-  return cookie?.slice(name.length + 1) ?? "";
-}
-
-export function toolboxCookie(maxAge: number) {
-  return { path: "/", httpOnly: true, sameSite: "lax" as const,
-    secure: toolboxOrigin()?.startsWith("https:") ?? process.env.NODE_ENV === "production", maxAge };
-}
-
-export function toolboxResponse(body: unknown, status = 200) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+export function toolboxCookie(maxAge: number, path = "/") {
+  return pinCookie(path, maxAge, toolboxOrigin());
 }
 
 export function toolboxSameOrigin(request: Request) {
@@ -97,45 +62,34 @@ export function toolboxSameOrigin(request: Request) {
 }
 
 export function toolboxWebScope(request: Request): ToolboxScope {
-  const credentials = pinSettings();
-  return credentials && verifyPinSession(requestCookie(request, PIN_COOKIE), credentials.pin, credentials.secret)
+  const credentials = toolboxPinSettings();
+  return credentials && verifyPinSession("toolbox", requestCookie(request, PIN_COOKIE), credentials.pin, credentials.secret)
     ? "shareable" : "public";
 }
 
-export async function unlockToolbox(request: Request, pin: string) {
-  const credentials = pinSettings();
-  const store = database();
-  if (!credentials || !store) return { status: 503 as const };
-
-  // An ingress header is trusted only if the deployment explicitly overwrites it.
-  const header = process.env.TOOLBOX_TRUSTED_IP_HEADER;
-  const identity = (header ? request.headers.get(header)?.split(",", 1)[0].trim().slice(0, 128) : "") || "shared";
-  const key = createHmac("sha256", credentials.secret).update(`toolbox-rate:${identity}`).digest("hex");
-  const { data, error } = await store.rpc("toolbox_consume_pin_attempt", { p_key: key });
-  if (error) return { status: 503 as const };
-  if (data !== true) return { status: 429 as const };
-  if (!pinMatches(pin, credentials.pin)) return { status: 401 as const };
-  return { status: 200 as const, token: mintPinSession(credentials.pin, credentials.secret) };
+export function unlockToolbox(request: Request, pin: string) {
+  return checkPin(request, "toolbox", pin, toolboxPinSettings());
 }
 
 export async function hasToolboxInvitation(email: string) {
-  const store = database();
-  if (!store) return false;
-  const { data, error } = await store.from("toolbox_ai_members").select("active")
-    .eq("email", email.toLowerCase().trim()).eq("active", true).maybeSingle();
-  return !error && data?.active === true;
+  const store = toolboxPublicAuth();
+  const key = process.env.TOOLBOX_RUNTIME_KEY;
+  if (!store || !key) return false;
+  const { data, error } = await store.rpc("toolbox_check_invitation", { p_email: email, p_token: key });
+  return !error && data === true;
 }
 
 async function verifyToolboxToken(token: string, audience?: string): Promise<(ToolboxMember & { expires: number }) | null> {
   const auth = toolboxPublicAuth();
-  const store = database();
+  const key = process.env.TOOLBOX_RUNTIME_KEY;
   const issuer = toolboxOAuthIssuer();
-  if (!auth || !store || !issuer || !token || token.length > 12_000 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return null;
+  if (!auth || !key || !issuer || !token || token.length > 12_000 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return null;
   try {
     const { data, error } = await auth.auth.getClaims(token);
     const claims = data?.claims;
     if (error || !claims || !isToolboxClaim(claims, issuer, audience)) return null;
-    const access = await store.rpc("toolbox_has_active_member_session", {
+    const access = await auth.rpc("toolbox_check_member_session", {
+      p_token: key,
       p_session_id: claims.session_id,
       p_user_id: claims.sub,
       p_email: claims.email.toLowerCase().trim(),

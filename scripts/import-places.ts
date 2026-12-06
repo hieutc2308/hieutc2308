@@ -7,8 +7,8 @@ import * as dotenv from "dotenv";
 dotenv.config({ path: path.resolve(__dirname, "../.env.local") });
 
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
+  process.env.PLACES_SUPABASE_URL!,
+  process.env.PLACES_IMPORT_SERVICE_ROLE_KEY!
 );
 
 const SAVED_DIR = process.env.LOCAL_SAVED_PLACES_DIR

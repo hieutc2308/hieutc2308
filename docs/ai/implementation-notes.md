@@ -5,7 +5,7 @@
 - Application code lives under `src/`; root files are mostly configuration and docs.
 - `src/app/globals.css` uses Tailwind v4 with `@import "tailwindcss"`.
 - Do not add `bg-background` to page-level `<main>` elements because `GlobalGrid` is fixed behind all pages.
-- `/api/suggest` and `/api/verify-pin` are dynamic routes and should not depend on build-time secrets.
+- `/places/api/suggest` and `/places/api/access` are dynamic routes and should not depend on build-time secrets.
 
 ## Imports
 
