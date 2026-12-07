@@ -7,6 +7,7 @@ import { useRef } from "react";
 import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 import { revealFromBelow } from "@/shared/ui/motion";
+import { showcaseCardArrowClass, showcaseCardBadgeClass, showcaseCardClass, ShowcaseCardHighlight } from "@/shared/ui/showcase-card";
 
 const MotionLink = motion.create(Link);
 
@@ -19,24 +20,9 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
     <MotionLink
       href={project.slug ? `/projects/${project.slug}` : "#"}
       {...revealFromBelow(isInView, index * 0.07)}
-      className={[
-        "group relative flex min-h-[320px] overflow-hidden rounded-2xl border border-ink/[0.08]",
-        "bg-zinc-950/70 p-6 transition-[border-color,box-shadow,transform] duration-200",
-        "hover:-translate-y-0.5 hover:border-blue-500/35 hover:shadow-[0_20px_56px_rgba(0,0,0,0.36)] light:hover:shadow-[var(--card-shadow)]",
-        featured ? "md:col-span-2 md:min-h-[390px] md:p-8" : "md:min-h-[390px]",
-      ].join(" ")}
+      className={`${showcaseCardClass} min-h-[320px] p-6 ${featured ? "md:col-span-2 md:min-h-[390px] md:p-8" : "md:min-h-[390px]"}`}
     >
-      <div
-        className="absolute inset-0 pointer-events-none opacity-70"
-        style={{
-          background:
-            "radial-gradient(circle at 18% 0%, rgba(59,130,246,0.13), transparent 34%), linear-gradient(180deg, rgba(255,255,255,0.035), transparent 42%)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-px opacity-60 pointer-events-none"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(96,165,250,0.55), transparent)" }}
-      />
+      <ShowcaseCardHighlight />
 
       <div className="relative z-10 flex min-h-full w-full flex-col justify-between">
         <div>
@@ -45,11 +31,11 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
               <span className="block text-[10px] font-bold uppercase tracking-[0.24em] text-blue-400">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="inline-flex rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-200">
+              <span className={showcaseCardBadgeClass}>
                 {project.businessArea}
               </span>
             </div>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.03] text-zinc-400 transition-colors duration-200 group-hover:border-blue-500/40 group-hover:text-blue-300">
+            <span className={showcaseCardArrowClass}>
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </div>

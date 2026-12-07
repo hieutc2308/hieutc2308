@@ -2,7 +2,7 @@
 
 ## Theme
 
-Dark is the default. The public portfolio and its case studies share a Light/Dark control in the navigation. The browser saves the choice and applies it before painting. The private Places route uses the dark palette while preserving the public portfolio preference.
+Dark is the default. The portfolio, case studies, Toolbox, and Saved Places share the Light/Dark control in the navigation. The browser saves the choice and applies it before painting, including on the Places PIN screen.
 
 Dark uses a near-black canvas, zinc surfaces and a blue accent. Light uses a cool gray canvas, white cards, dark blue-gray text and a deeper blue accent. The light About section uses a bento arrangement with the same biography and headline metrics as dark.
 
@@ -30,7 +30,7 @@ Use semantic CSS aliases in `src/app/globals.css` when a value becomes repeated 
 
 - Use `text-zinc-300` for long-form body copy.
 - Use blue only for section labels, primary CTAs, project numbers, selected/active chips, and focused interactive accents.
-- Keep cards on neutral surfaces with restrained blue highlights.
+- Keep cards on neutral surfaces with restrained blue highlights. Projects and Toolbox share the same card border, highlight, corner radius, and hover treatment.
 - Keep cards outcome-led: a card should carry evidence, state, or a clear action, not generic decoration.
 - Project cards should show number, business area, title, description, outcome, stack, and case-study affordance.
 - Project detail pages should keep the executive case-study structure: thesis, evidence cards, stack, executive question, architecture, measured outcome, role/delivery, and document/meta sidebar.

@@ -31,10 +31,10 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
         }
       }}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 rounded-2xl transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
+        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 rounded-2xl transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         isCenter
           ? "bg-blue-600 text-white border-blue-500"
-          : "bg-zinc-900 text-zinc-100 border-zinc-700 hover:border-blue-500/50"
+          : "bg-zinc-900 text-zinc-100 border-zinc-700 hover:border-blue-500/50 light:bg-card"
       )}
       style={{
         width: cardSize,
@@ -46,7 +46,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
           rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
         `,
         boxShadow: isCenter
-          ? "0px 8px 0px 4px rgba(39,39,42,1)"
+          ? "0px 8px 0px 4px var(--secondary)"
           : "0px 0px 0px 0px transparent",
         zIndex: isCenter ? 10 : 5 - Math.abs(position),
       }}
@@ -70,7 +70,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
 
       {/* Note */}
       {place.note && (
-        <p className={cn("text-sm leading-relaxed line-clamp-3", isCenter ? "text-blue-100/80" : "text-zinc-400")}>
+        <p className={cn("text-sm leading-relaxed line-clamp-3", isCenter ? "text-white/85" : "text-zinc-400")}>
           {place.note}
         </p>
       )}
@@ -94,7 +94,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className={cn(
-              "w-11 h-11 flex items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
+              "w-11 h-11 flex items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               isCenter
                 ? "border-white/30 text-white/70 hover:text-white hover:border-white/60"
                 : "border-zinc-700 text-zinc-500 hover:text-zinc-100 hover:border-zinc-500"
@@ -190,14 +190,14 @@ function CarouselCards({ suggestions }: { suggestions: PlaceSuggestion[] }) {
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
           <button
             onClick={() => handleMove(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 light:bg-card transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white light:hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label="Previous"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={() => handleMove(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 light:bg-card transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white light:hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label="Next"
           >
             <ChevronRight className="w-4 h-4" />

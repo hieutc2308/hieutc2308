@@ -119,3 +119,21 @@ test('sends the PIN to the server and removes the shared result on lock', async 
   await expect(page.getByRole('button', { name: 'View Design Review' })).toBeVisible()
   await expect(shared).toHaveCount(0)
 })
+
+test('uses the Projects card treatment and respects reduced motion', async ({ page }) => {
+  await page.goto('/')
+  const project = page.locator('#projects a').first()
+  const radius = await project.evaluate(card => getComputedStyle(card).borderRadius)
+
+  await page.goto('/toolbox')
+  const card = page.getByRole('button', { name: 'View Design Review' })
+  await expect(card).toHaveCSS('border-radius', radius)
+  await card.hover()
+  await expect(card).toHaveCSS('translate', '0px -2px')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(card).toHaveCSS('translate', 'none')
+  await card.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog')).toBeVisible()
+})

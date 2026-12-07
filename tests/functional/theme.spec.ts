@@ -26,8 +26,8 @@ test('shows the correct background before application JavaScript loads', async (
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 247, 249)')
 
   await page.goto('/places')
-  await expect(page.locator('html')).toHaveAttribute('data-fixed-dark', '')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 9, 11)')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 247, 249)')
 })
 
 for (const { name, viewport } of sizes) {
@@ -66,21 +66,26 @@ for (const { name, viewport } of sizes) {
       await expect(toggle).toHaveAttribute('aria-pressed', 'false')
     })
 
-    test('keeps the private Places screen dark and locked with a light preference', async ({ page }) => {
-      await page.goto('/')
-      await page.getByRole('button', { name: 'Light mode' }).click()
-      await page.getByRole('link', { name: 'Saved Places', exact: true }).click()
-
-      await expect(page.getByRole('heading', { name: 'Private Access' })).toBeVisible()
-      await expect(page.locator('input[type="password"]')).toHaveCount(1)
+    test('uses the shared theme on the locked Places page and keeps it across routes', async ({ page }) => {
+      await page.goto('/places')
+      const toggle = page.getByRole('button', { name: 'Light mode' })
+      const gate = page.getByRole('heading', { name: 'Private Access' })
+      await expect(gate).toBeVisible()
+      await expect(page.getByLabel('4-digit PIN')).toHaveCount(1)
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false')
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(9, 9, 11)')
-      await expect(page.getByRole('button', { name: 'Light mode' })).toHaveCount(0)
 
-      await page.reload()
-      await expect(page.getByRole('heading', { name: 'Private Access' })).toBeVisible()
-      await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
+      await toggle.click()
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 247, 249)')
-      await expect(page.getByRole('button', { name: 'Light mode' })).toHaveAttribute('aria-pressed', 'true')
+      await expect(gate).toBeVisible()
+      await page.reload()
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+
+      await page.getByRole('link', { name: 'Toolbox', exact: true }).click()
+      await expect(page.getByRole('heading', { name: 'Capy Toolbox' })).toBeVisible()
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(246, 247, 249)')
+      await page.getByRole('link', { name: 'Portfolio', exact: true }).click()
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true')
     })
   })
 }

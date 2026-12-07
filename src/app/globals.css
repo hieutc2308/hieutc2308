@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant light (&:where(:root[data-theme="light"]:not([data-fixed-dark], :has([data-fixed-dark])) *));
+@custom-variant light (&:where(:root[data-theme="light"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -108,7 +108,7 @@
   --body-tracking: -0.02em;
 }
 
-:root[data-theme="light"]:not([data-fixed-dark], :has([data-fixed-dark])) {
+:root[data-theme="light"] {
   color-scheme: light;
   --background: #f6f7f9;
   --foreground: #172033;
@@ -155,10 +155,6 @@
   --color-blue-400: #1d4ed8;
   --color-blue-500: #2563eb;
   --color-cyan-400: #08778a;
-}
-
-:root:is([data-fixed-dark], :has([data-fixed-dark])) .theme-toggle {
-  display: none;
 }
 
 @layer base {

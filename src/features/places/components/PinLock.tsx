@@ -11,8 +11,8 @@ export function PlacesPinGate() {
     <main className="relative min-h-screen flex items-center justify-center px-6">
       <div className="relative z-10 flex flex-col items-center gap-6 max-w-sm w-full -mt-24">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-zinc-100 mb-2">Private Access</h1>
-          <p className="text-zinc-500 text-sm">Enter the 4-digit PIN to continue</p>
+          <h1 className="text-2xl font-bold text-foreground mb-2">Private Access</h1>
+          <p className="text-muted-foreground text-sm">Enter the 4-digit PIN to continue</p>
         </div>
         <PinForm endpoint="/places/api/access" onUnlocked={() => router.refresh()} />
         <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mt-2">
@@ -39,7 +39,7 @@ export function LockPlacesButton() {
 
   return (
     <div className="text-center">
-      <button type="button" onClick={lock} className="min-h-11 rounded-lg px-3 text-sm text-zinc-400 hover:text-zinc-100 focus-visible:ring-2 focus-visible:ring-blue-400">
+      <button type="button" onClick={lock} className="min-h-11 rounded-lg px-3 text-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-blue-400">
         Lock Saved Places
       </button>
       {error && <p role="alert" className="text-sm text-red-400">Unable to lock. Try again.</p>}

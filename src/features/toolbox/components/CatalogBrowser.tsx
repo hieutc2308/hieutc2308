@@ -1,8 +1,9 @@
 'use client'
 
-import { ArrowDownToLine, ArrowRight, LibraryBig, ListFilter, LockKeyhole, Search, UnlockKeyhole } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, LibraryBig, ListFilter, LockKeyhole, Search, UnlockKeyhole } from 'lucide-react'
 import Link from 'next/link'
 import { PinForm } from "@/shared/ui/pin-form"
+import { showcaseCardArrowClass, showcaseCardBadgeClass, showcaseCardClass, ShowcaseCardHighlight } from "@/shared/ui/showcase-card"
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { ToolboxEntry } from '@/features/toolbox/catalog'
 import { evidenceLabels, kindLabels, priceLabels, ToolboxDetails } from './ToolboxDetails'
@@ -257,7 +258,7 @@ export function CatalogBrowser({ initialQuery }: { initialQuery: string }) {
             <p>{access === 'shareable' ? 'Shared catalog' : 'Public shortlist'}</p>
           </div>
           {!!visibleItems?.length && (
-            <ul className="grid gap-2 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               {visibleItems.map(item => (
                 <li key={item.id} className="min-w-0">
                   <DialogTrigger item={item} openItem={openItem} />
@@ -291,15 +292,21 @@ function DialogTrigger({ item, openItem }: { item: ToolboxEntry; openItem: (even
       aria-label={`View ${item.name}`}
       aria-haspopup="dialog"
       onClick={event => openItem(event, item.id)}
-      className="group flex size-full min-w-0 cursor-pointer items-center gap-4 rounded-xl border border-[var(--border-subtle)] bg-card p-4 text-left hover:border-[var(--border-strong)] focus-visible:outline-2 focus-visible:outline-ring sm:p-5"
+      className={`${showcaseCardClass} size-full min-h-44 min-w-0 cursor-pointer p-5 text-left sm:p-6`}
     >
-      <span className="grid min-w-0 flex-1 gap-1.5">
-        <span className="text-xs font-medium text-[var(--accent-blue-soft)]">{kindLabels[item.kind]} · {evidenceLabels[item.evidence]}</span>
-        <span className="break-words text-lg font-semibold leading-tight">{item.name}</span>
-        <span className="break-words text-sm leading-relaxed text-[var(--text-secondary)]">{item.description}</span>
-        {(item.disposition === 'blocked' || item.disposition === 'skip') && <span className="text-xs text-[var(--text-secondary)]">{item.disposition === 'blocked' ? 'Blocked' : 'Skip'}</span>}
+      <ShowcaseCardHighlight />
+      <span className="relative z-10 flex w-full min-w-0 flex-col">
+        <span className="flex items-center justify-between gap-3">
+          <span className={showcaseCardBadgeClass}>{kindLabels[item.kind]}</span>
+          <span className={showcaseCardArrowClass}><ArrowUpRight aria-hidden className="size-4" /></span>
+        </span>
+        <span className="mt-4 break-words text-xl font-extrabold leading-tight text-zinc-100 sm:text-2xl">{item.name}</span>
+        <span className="mb-4 mt-2 break-words text-sm leading-relaxed text-zinc-400">{item.description}</span>
+        <span className="mt-auto flex flex-wrap justify-between gap-2 border-t border-ink/[0.08] pt-3 text-xs text-zinc-500">
+          <span>{evidenceLabels[item.evidence]}</span>
+          {(item.disposition === 'blocked' || item.disposition === 'skip') && <span>{item.disposition === 'blocked' ? 'Blocked' : 'Skip'}</span>}
+        </span>
       </span>
-      <ArrowRight aria-hidden className="size-4 shrink-0 text-[var(--text-secondary)] transition-transform motion-safe:group-hover:translate-x-0.5" />
     </button>
   )
 }

@@ -106,7 +106,7 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
     return (
       <div
         className={cn(
-          "flex flex-col rounded-[28px] p-2 shadow-sm transition-colors bg-zinc-800 border border-zinc-700 cursor-text",
+          "flex flex-col rounded-[28px] p-2 shadow-sm transition-colors bg-zinc-800 border border-zinc-700 cursor-text light:bg-card",
           className
         )}
       >
@@ -131,10 +131,10 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                     type="button"
                     onClick={handleSend}
                     disabled={!value.trim() || loading}
-                    className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-800 disabled:pointer-events-none bg-zinc-100 text-zinc-900 hover:bg-white disabled:bg-zinc-600 disabled:text-zinc-400"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none bg-zinc-100 text-zinc-900 hover:bg-white disabled:bg-zinc-600 disabled:text-zinc-400 light:hover:bg-zinc-100/85 light:disabled:bg-muted"
                   >
                     {loading ? (
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-900 border-t-transparent" />
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                     ) : (
                       <SendIcon className="h-5 w-5" />
                     )}
