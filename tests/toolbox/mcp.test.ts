@@ -30,10 +30,25 @@ test("MCP authenticates before loading the shareable catalog", async () => {
   const handler = createToolboxMcpHandler({ endpoint, authenticate: async () => false,
     loadSnapshot: async () => { reads += 1; return snapshot; } });
 
-  const response = await handler(new Request(endpoint, { method: "POST" }));
+  const client = new Client({ name: "toolbox-guest-test", version: "1.0.0" });
+  const transport = new StreamableHTTPClientTransport(endpoint, {
+    fetch: async (input, init) => handler(new Request(input, init)),
+  });
+  await client.connect(transport);
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((tool) => tool.name), ["search", "fetch"]);
+  for (const tool of tools) {
+    assert.deepEqual(tool._meta?.securitySchemes, [{ type: "oauth2", scopes: ["openid", "email"] }]);
+  }
+  for (const [name, args] of [["search", { query: "dialog" }], ["fetch", { id: "demo-dialog" }]] as const) {
+    await assert.rejects(client.callTool({ name, arguments: args }), { code: 401 });
+  }
+  await client.close();
 
+  const response = await handler(new Request(endpoint, { method: "POST" }));
   assert.equal(response.status, 401);
-  assert.match(response.headers.get("www-authenticate") ?? "", /resource_metadata="https:\/\/portfolio\.example\/\.well-known\/oauth-protected-resource\/api\/toolbox\/mcp"/);
+  assert.equal(response.headers.get("www-authenticate"),
+    'Bearer resource_metadata="https://portfolio.example/.well-known/oauth-protected-resource/api/toolbox/mcp"');
   assert.match(response.headers.get("cache-control") ?? "", /no-store/);
   assert.equal(reads, 0);
   assert.deepEqual(toolboxResourceMetadata(endpoint, issuer), {
@@ -71,5 +86,5 @@ test("an MCP client can search and fetch sources through the published tool sche
   });
 
   active = false;
-  await assert.rejects(client.listTools(), { code: 401 });
+  await assert.rejects(client.callTool({ name: "fetch", arguments: { id: "demo-dialog" } }), { code: 401 });
 });
