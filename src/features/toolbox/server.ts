@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClientOptions } from "@supabase/supabase-js";
 import { parseToolboxSnapshot, type ToolboxSnapshot } from "./catalog";
 import { isToolboxClaim } from "./session";
 import { verifyPinSession } from "@/shared/lib/pin-session";
@@ -26,10 +26,10 @@ export function toolboxMcpAudience() {
   return origin ? `${origin}/api/toolbox/mcp` : undefined;
 }
 
-export function toolboxPublicAuth() {
+export function toolboxPublicAuth(options?: SupabaseClientOptions<"public">["auth"]) {
   const url = cleanUrl(process.env.TOOLBOX_SUPABASE_URL);
   const key = process.env.TOOLBOX_SUPABASE_PUBLISHABLE_KEY;
-  return url && key ? createClient(url, key, statelessAuth) : undefined;
+  return url && key ? createClient(url, key, { auth: { ...statelessAuth.auth, ...options } }) : undefined;
 }
 
 export async function loadToolboxSnapshot(scope: ToolboxScope): Promise<ToolboxSnapshot> {

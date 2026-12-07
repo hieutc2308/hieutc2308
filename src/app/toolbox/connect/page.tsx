@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { MEMBER_COOKIE, toolboxConsent, toolboxMcpAudience, verifyToolboxWebToken } from "@/features/toolbox/server";
+import { authorizationId } from "@/features/toolbox/link-auth";
 import { ConnectForm } from "./ConnectForm";
 
 export const metadata: Metadata = {
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ConnectToolboxPage({ searchParams }: {
-  searchParams: Promise<{ authorization_id?: string | string[] }>;
+  searchParams: Promise<{ authorization_id?: string | string[]; sign_in_error?: string | string[] }>;
 }) {
-  const { authorization_id } = await searchParams;
-  const id = typeof authorization_id === "string" ? authorization_id : undefined;
+  const { authorization_id, sign_in_error } = await searchParams;
+  const id = authorizationId(authorization_id);
   const token = (await cookies()).get(MEMBER_COOKIE)?.value ?? "";
   const member = await verifyToolboxWebToken(token);
   const consent = id && member ? await toolboxConsent(token, id).catch(() => null) : null;
@@ -36,7 +37,7 @@ export default async function ConnectToolboxPage({ searchParams }: {
         </div>
         {id && member && !authorization ? <p role="alert" className="text-sm text-destructive">
           This authorization request has expired. Start a new connection from your AI client.
-        </p> : <ConnectForm email={member?.email} authorization={authorization} />}
+        </p> : <ConnectForm email={member?.email} authorization={authorization} authorizationId={id} expiredLink={sign_in_error === "1"} />}
         {!id && member && endpoint && <div className="space-y-2 border-t border-border pt-5">
           <h2 className="text-sm font-semibold">MCP server URL</h2>
           <code className="block break-all text-sm text-muted-foreground">{endpoint}</code>

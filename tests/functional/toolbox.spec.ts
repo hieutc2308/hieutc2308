@@ -137,3 +137,16 @@ test('uses the Projects card treatment and respects reduced motion', async ({ pa
   await page.keyboard.press('Enter')
   await expect(page.getByRole('dialog')).toBeVisible()
 })
+
+test('requests a sign-in link without losing the OAuth consent request', async ({ page }) => {
+  await page.route('**/api/toolbox/auth', route => {
+    expect(route.request().postDataJSON()).toMatchObject({
+      action: 'send-link', email: 'reader@example.test', id: 'test-authorization',
+    })
+    return route.fulfill({ json: { ok: true } })
+  })
+  await page.goto('/toolbox/connect?authorization_id=test-authorization')
+  await page.getByLabel('Invited email').fill('reader@example.test')
+  await page.getByRole('button', { name: 'Send sign-in link' }).click({ timeout: 2000 })
+  await expect(page.getByText(/open the sign-in link in this browser/i)).toBeVisible()
+})

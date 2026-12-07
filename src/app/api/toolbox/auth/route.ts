@@ -1,3 +1,5 @@
+import { authorizationId, encodeLinkState, LINK_CALLBACK, LINK_COOKIE, toolboxLinkAuth } from "@/features/toolbox/link-auth";
+import { requestOrigin } from "@/shared/lib/pin-server";
 import {
   hasToolboxInvitation, MEMBER_COOKIE, requestCookie, toolboxConsent, toolboxCookie, toolboxPublicAuth,
   toolboxResponse, toolboxSameOrigin, verifyToolboxWebToken,
@@ -24,9 +26,30 @@ export async function POST(request: Request) {
   }
 
   const email = typeof input?.email === "string" ? input.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^\S+@[^@\s]+\.\S+$/.test(email) || (action !== "send-code" && action !== "verify-code")) {
+  if (email.length > 254 || !/^\S+@[^@\s]+\.\S+$/.test(email) || (action !== "send-link" && action !== "send-code" && action !== "verify-code")) {
     return toolboxResponse({ error: "Enter a valid email address" }, 400);
   }
+  if (action === "send-link") {
+    const { client, getVerifier } = toolboxLinkAuth();
+    if (!client) return toolboxResponse({ error: "Toolbox invitations are not configured" }, 503);
+
+    let verifier = null;
+    try {
+      if (await hasToolboxInvitation(email)) {
+        const { error } = await client.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: false, emailRedirectTo: new URL(LINK_CALLBACK, requestOrigin(request)).href },
+        });
+        if (!error) verifier = getVerifier();
+      }
+    } catch {
+      // Keep the same response for both invited and uninvited addresses.
+    }
+    const response = toolboxResponse({ ok: true });
+    response.cookies.set(LINK_COOKIE, encodeLinkState(verifier, authorizationId(input.id)), toolboxCookie(900, LINK_CALLBACK));
+    return response;
+  }
+
   const auth = toolboxPublicAuth();
   if (!auth) return toolboxResponse({ error: "Toolbox invitations are not configured" }, 503);
 
