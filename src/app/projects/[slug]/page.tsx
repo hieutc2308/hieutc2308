@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, FolderGit2 } from "lucide-react";
 import content from "@/content/portfolio-content.json";
 import { portfolioProjects } from "@/content/portfolio-projects";
+import { ProjectHeading } from "@/features/portfolio/components/ProjectHeading";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,6 +27,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="relative z-10 mx-auto max-w-6xl">
         <Link
           href="/#projects"
+          scroll={false}
           className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-zinc-500 transition-colors duration-150 hover:text-zinc-300"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -37,9 +39,7 @@ export default async function ProjectPage({ params }: Props) {
             <span className="mb-4 block text-xs font-semibold uppercase tracking-widest text-blue-400">
               {content.projectDetail.kicker}
             </span>
-            <h1 className="max-w-4xl text-4xl font-bold leading-tight text-zinc-100 md:text-6xl">
-              {project.name}
-            </h1>
+            <ProjectHeading>{project.name}</ProjectHeading>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
               {detail.thesis}
             </p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import content from "@/content/portfolio-content.json";
 import { useRevealInView } from "@/shared/ui/use-reveal-in-view";
 import { revealFromBelow } from "@/shared/ui/motion";
@@ -19,6 +19,7 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
   return (
     <MotionLink
       href={project.slug ? `/projects/${project.slug}` : "#"}
+      data-project-reveal
       {...revealFromBelow(isInView, index * 0.07)}
       className={`${showcaseCardClass} min-h-[320px] p-6 ${featured ? "md:col-span-2 md:min-h-[390px] md:p-8" : "md:min-h-[390px]"}`}
     >
@@ -80,13 +81,22 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
 
 export function Projects() {
   const ref = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const isInView = useRevealInView(ref, { once: true, margin: "-80px" });
+
+  useEffect(() => {
+    if (window.location.hash === "#projects") {
+      headingRef.current?.focus({ preventScroll: true });
+      ref.current?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
 
   return (
     <section ref={ref} id="projects" className="relative py-24 md:py-32 px-6">
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="mb-12 max-w-2xl">
           <motion.span
+            data-project-reveal
             {...revealFromBelow(isInView)}
             className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-4 flex items-center gap-2"
           >
@@ -96,12 +106,17 @@ export function Projects() {
             <span>{content.projectsSection.sectionLabel}</span>
           </motion.span>
           <motion.h2
+            ref={headingRef}
+            id="projects-heading"
+            tabIndex={-1}
+            data-project-reveal
             {...revealFromBelow(isInView, 0.05)}
-            className="text-4xl md:text-5xl font-bold text-zinc-100"
+            className="text-4xl md:text-5xl font-bold text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
             {content.projectsSection.heading}
           </motion.h2>
           <motion.p
+            data-project-reveal
             {...revealFromBelow(isInView, 0.1)}
             className="mt-4 text-base leading-relaxed text-zinc-400"
           >

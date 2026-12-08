@@ -79,9 +79,11 @@ test("an MCP client can search and fetch sources through the published tool sche
     results: [{ id: "demo-dialog", title: "Demo Dialog", url: "https://example.org/dialog" }],
   });
   const detail = await client.callTool({ name: "fetch", arguments: { id: "demo-dialog" } });
-  assert.equal(detail.structuredContent?.url, "https://example.org/dialog");
-  assert.match(String(detail.structuredContent?.text), /quản lý focus/);
-  assert.deepEqual(detail.structuredContent?.metadata, {
+  const content = detail.structuredContent;
+  assert.ok(content && "url" in content && "text" in content && "metadata" in content);
+  assert.equal(content.url, "https://example.org/dialog");
+  assert.match(String(content.text), /quản lý focus/);
+  assert.deepEqual(content.metadata, {
     catalogVersion: "catalog-test", toolboxUrl: "https://portfolio.example/toolbox?item=demo-dialog",
   });
 

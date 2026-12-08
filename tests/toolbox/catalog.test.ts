@@ -120,7 +120,8 @@ test("only explicit separate approvals produce an atomic public and shareable sn
   const published = publishSnapshots([draft]);
   assert.equal(published.publicSnapshot.items.length, 0);
   assert.equal(published.shareableSnapshot.items.length, 1);
-  const edited = publishSnapshots([{ ...draft, description: "Changed only in the shared catalog" }]);
+  const editedDraft = { ...draft, description: "Changed only in the shared catalog" };
+  const edited = publishSnapshots([editedDraft]);
   assert.equal(published.publicSnapshot.version, edited.publicSnapshot.version);
   assert.notEqual(published.shareableSnapshot.version, edited.shareableSnapshot.version);
   assert.doesNotMatch(JSON.stringify(published), /private note|approvedShareable/);

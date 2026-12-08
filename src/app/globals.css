@@ -279,6 +279,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #projects [data-project-reveal] {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
