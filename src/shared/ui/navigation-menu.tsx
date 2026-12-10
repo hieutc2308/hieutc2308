@@ -57,7 +57,7 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
 
   return (
     <motion.div
-      className="fixed top-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2"
+      className="fixed top-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 max-[359px]:gap-1"
       initial={{ y: -80, opacity: 0 }}
       animate={mounted ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
       transition={{ type: "spring", damping: 20, stiffness: 200, delay: 0.1 }}
@@ -70,7 +70,7 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
         whileTap={!isExpanded ? { scale: 0.98 } : {}}
         className={cn(
           "relative flex items-center overflow-hidden rounded-full border border-ink/[0.14] bg-zinc-800/90 backdrop-blur-md h-12 shadow-[var(--nav-shadow)] light:bg-card/95",
-          isExpanded ? "px-2" : "w-12 justify-center cursor-pointer"
+          isExpanded ? "px-2 max-[359px]:px-1" : "w-12 justify-center cursor-pointer"
         )}
       >
         {/* Collapsed: menu icon */}
@@ -114,7 +114,7 @@ export function AnimatedNav({ items }: AnimatedNavProps) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.2, delay: 0.12 + i * 0.06, ease: "easeOut" }}
                   onClick={(e) => e.stopPropagation()}
-                  className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors px-2 py-1 rounded-full hover:bg-ink/5 whitespace-nowrap sm:px-3"
+                  className="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors px-2 py-1 rounded-full hover:bg-ink/5 whitespace-nowrap max-[359px]:px-1.5 sm:px-3"
                 >
                   {item.name}
                 </MotionLink>
