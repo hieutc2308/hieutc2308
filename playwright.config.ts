@@ -36,8 +36,8 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: 'npm run dev',
+        command: process.env.CI ? 'npm run start' : 'npm run dev',
         url: localURL,
-        reuseExistingServer: true,
+        reuseExistingServer: !process.env.CI,
       },
 })

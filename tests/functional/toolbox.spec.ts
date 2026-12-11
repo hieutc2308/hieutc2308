@@ -59,10 +59,12 @@ test('opens a direct mobile motion preview and keeps close on the Toolbox page',
   await expect(dialog).toHaveCount(0)
   await expect(page).toHaveURL(/\/toolbox$/)
   const nav = page.getByRole('navigation').filter({ has: page.getByRole('link', { name: 'Toolbox' }) })
-  const bounds = await nav.boundingBox()
-  expect(bounds).not.toBeNull()
-  expect(bounds!.x).toBeGreaterThanOrEqual(0)
-  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320)
+  const themeToggle = page.getByRole('button', { name: 'Light mode' })
+  await expect.poll(async () => {
+    const bounds = await nav.boundingBox()
+    const themeBounds = await themeToggle.boundingBox()
+    return Boolean(bounds && themeBounds && bounds.x >= 0 && themeBounds.x + themeBounds.width <= 320)
+  }, { message: 'Keep the full navigation and theme toggle inside a 320px viewport' }).toBe(true)
 })
 
 test('shows an unavailable message for a direct link outside the visible catalog', async ({ page }) => {
@@ -121,6 +123,7 @@ test('sends the PIN to the server and removes the shared result on lock', async 
 })
 
 test('uses the Projects card treatment and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
   const project = page.locator('#projects a').first()
   const radius = await project.evaluate(card => getComputedStyle(card).borderRadius)
@@ -128,8 +131,11 @@ test('uses the Projects card treatment and respects reduced motion', async ({ pa
   await page.goto('/toolbox')
   const card = page.getByRole('button', { name: 'View Design Review' })
   await expect(card).toHaveCSS('border-radius', radius)
+  // Tailwind's hover styles apply only when the primary pointer supports hover.
+  // Headless Firefox on Linux currently reports hover: none.
+  const supportsHover = await page.evaluate(() => matchMedia('(hover: hover)').matches)
   await card.hover()
-  await expect(card).toHaveCSS('translate', '0px -2px')
+  await expect(card).toHaveCSS('translate', supportsHover ? '0px -2px' : 'none')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(card).toHaveCSS('translate', 'none')

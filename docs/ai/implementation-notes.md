@@ -18,13 +18,16 @@
 ## Known Constraints
 
 - `RadialOrbitalTimeline` can be sensitive to hydration and animation state; verify Skills after navigation changes.
-- Supabase client creation should remain lazy enough that builds can run with placeholder env values.
+- Keep Supabase client creation lazy so builds run without database credentials.
 - `lucide-react` does not provide all brand icons used by the app; use `src/shared/ui/icons.tsx`.
 - Framer Motion transition `type` values may need literal typing if type errors appear.
 
 ## Testing
 
 - Functional tests cover route behavior, navigation, back-button restoration, and places/project flows.
+- GitHub Actions uses Node.js 24 to match Vercel. Functional tests run on Ubuntu 24.04 with Chromium and Firefox. Visual tests run on macOS with Chromium.
+- CI builds the app before running Playwright. Playwright starts the production server unless `BASE_URL` points to an existing server. Local Playwright continues to start the development server by default.
+- Browser tests use fixtures for Toolbox catalog and sign-in responses and check that Saved Places rejects unauthenticated requests. CI runs without Supabase credentials.
 - Visual snapshots are environment-sensitive; scrollbar stabilization lives in visual specs.
 - Update snapshots only when intended rendered output changes.
 - Playwright writes local output under `.tmp/playwright/`.
