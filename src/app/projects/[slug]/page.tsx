@@ -22,6 +22,8 @@ export default async function ProjectPage({ params }: Props) {
 
   if (!project || !detail) notFound();
 
+  const isHealthTech = slug === "healthtech-clinic-analytics";
+
   return (
     <main className="relative min-h-screen px-6 py-24">
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -40,31 +42,57 @@ export default async function ProjectPage({ params }: Props) {
               {content.projectDetail.kicker}
             </span>
             <ProjectHeading>{project.name}</ProjectHeading>
+
+            {isHealthTech && (
+              <section aria-labelledby="healthtech-outcome" className="mt-6 sm:mt-8">
+                <h2 id="healthtech-outcome" className="text-base font-semibold text-blue-400">
+                  {content.projectDetail.measuredOutcomeLabel}
+                </h2>
+                <dl className="mt-3 grid grid-cols-2 gap-4 border-y border-border py-4 sm:grid-cols-3 sm:gap-5 sm:py-5">
+                  {detail.evidence.map((item) => (
+                    <div
+                      key={item.label}
+                      className="last:col-span-2 last:border-t last:border-border last:pt-4 sm:last:col-span-1 sm:last:border-t-0 sm:last:pt-0"
+                    >
+                      <dt className="text-sm font-medium text-zinc-300">{item.label}</dt>
+                      <dd className="mt-1">
+                        <span className="block text-4xl font-semibold tabular-nums tracking-tight text-zinc-100">
+                          {item.value}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-zinc-400">{item.note}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-300">
               {detail.thesis}
             </p>
 
-            <section className="mt-14">
-              <div className="grid gap-4 md:grid-cols-3">
-                {detail.evidence.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-5"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-                      {item.label}
-                    </p>
-                    <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-zinc-100">
-                      {item.value}
-                    </p>
-                    {item.note && (
-                      <p className="mt-2 text-xs leading-relaxed text-zinc-500">{item.note}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
+            <section className={isHealthTech ? "mt-6" : "mt-14"}>
+              {!isHealthTech && (
+                <div className="grid gap-4 md:grid-cols-3">
+                  {detail.evidence.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-5"
+                    >
+                      <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
+                        {item.label}
+                      </p>
+                      <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em] text-zinc-100">
+                        {item.value}
+                      </p>
+                      {item.note && (
+                        <p className="mt-2 text-xs leading-relaxed text-zinc-500">{item.note}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
 
-              <div className="mt-8 flex flex-wrap gap-2">
+              <div className={isHealthTech ? "flex flex-wrap gap-2" : "mt-8 flex flex-wrap gap-2"}>
                 {project.tech.map((tool) => (
                   <span
                     key={tool}
@@ -91,12 +119,14 @@ export default async function ProjectPage({ params }: Props) {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
-                <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.measuredOutcomeLabel}</h2>
-                <p className="mt-4 text-base leading-relaxed text-zinc-400">
-                  {detail.outcome}
-                </p>
-              </div>
+              {!isHealthTech && (
+                <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
+                  <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.measuredOutcomeLabel}</h2>
+                  <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                    {detail.outcome}
+                  </p>
+                </div>
+              )}
 
               <div className="rounded-lg border border-ink/[0.08] bg-zinc-950/70 p-6">
                 <h2 className="text-2xl font-bold text-zinc-100">{content.projectDetail.roleDeliveryLabel}</h2>
@@ -113,7 +143,9 @@ export default async function ProjectPage({ params }: Props) {
                 {content.projectDetail.businessAreaLabel}
               </p>
               <p className="mt-2 text-sm font-semibold text-zinc-100">{project.businessArea}</p>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-500">{project.outcome}</p>
+              {!isHealthTech && (
+                <p className="mt-3 text-xs leading-relaxed text-zinc-500">{project.outcome}</p>
+              )}
             </div>
 
             <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-blue-400">

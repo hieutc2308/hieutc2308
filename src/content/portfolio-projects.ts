@@ -42,9 +42,13 @@ export const portfolioProjects: Record<string, PortfolioProject> = {
     outcome:
       "The platform delivered six embedded reports across 50+ client organizations, reducing DirectQuery report load and query time from up to 12 seconds to around 1-3 seconds.",
     evidence: [
-      { label: "Reports", value: "6", note: "Embedded reports delivered" },
+      { label: "Reports", value: "6", note: "Embedded Power BI reports delivered" },
       { label: "Organizations", value: "50+", note: "Client organizations served" },
-      { label: "Load time", value: "1-3 sec", note: "DirectQuery report load and query time after optimization" }
+      {
+        label: "Load and query time",
+        value: "1–3 sec",
+        note: "Approximate DirectQuery report load and query time after tuning. Previously up to 12 seconds.",
+      },
     ],
     folderPath: "content/projects/healthtech-clinic-analytics",
     documents: [
