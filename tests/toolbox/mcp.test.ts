@@ -80,7 +80,8 @@ test("an MCP client can search and fetch sources through the published tool sche
   });
   const detail = await client.callTool({ name: "fetch", arguments: { id: "demo-dialog" } });
   const content = detail.structuredContent;
-  assert.ok(content && "url" in content && "text" in content && "metadata" in content);
+  assert.ok(typeof content === "object" && content !== null);
+  assert.ok("url" in content && "text" in content && "metadata" in content);
   assert.equal(content.url, "https://example.org/dialog");
   assert.match(String(content.text), /quản lý focus/);
   assert.deepEqual(content.metadata, {
