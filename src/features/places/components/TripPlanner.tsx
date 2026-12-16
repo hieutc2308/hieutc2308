@@ -2,15 +2,40 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ChevronLeft, ChevronRight, Ellipsis, MapPin, Route, Undo2 } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Coffee, Ellipsis, Leaf,
+  MapPin, MessagesSquare, Minus, Plus, Route, Sparkles, Undo2, Utensils, Waves,
+} from "lucide-react";
 import { PromptBox } from "@/shared/ui/chatgpt-prompt-input";
 import type { PlaceSuggestion } from "../types";
+import { Peaks, Streets } from "./TripArtwork";
 import s from "./trip.module.css";
 
 type Stop = PlaceSuggestion & { id: string; price?: number; time?: string };
-const columns = ["Day 1", "Day 2", "Reserve"];
-const money = (n?: number) => n == null ? "Price unknown" : n.toLocaleString("en-US") + " ₫";
+const destinations = ["Đà Lạt", "Hà Nội", "Đà Nẵng", "Hội An", "Sài Gòn", "Hồ Chí Minh", "Hải Phòng", "Huế", "Ninh Bình", "Sa Pa", "Quảng Bình"];
+const columns = ["Ngày 1", "Ngày 2", "Dự trữ"];
+const money = (n?: number) => n == null ? "Chưa có giá" : n.toLocaleString("vi-VN") + " ₫";
+const urlPattern = /https?:\/\/[^\s]+/gi;
 
+function description(stop: Stop) {
+  return stop.note.replace(urlPattern, "").trim() || (stop.note ? "Xem liên kết trong chi tiết" : "Chưa có ghi chú");
+}
+
+function PlaceIcon({ stop }: { stop: Stop }) {
+  const title = stop.name + " " + stop.list_name;
+  const Icon = /cà phê|cafe|coffee/i.test(title) ? Coffee : /vườn|rừng|thiên nhiên/i.test(title) ? Leaf
+    : /ẩm thực|nhà hàng|quán ăn|ăn gì/i.test(title) ? Utensils : /hồ |biển/i.test(title) ? Waves : MapPin;
+  return <span className={s.icon}><Icon size={15} /></span>;
+}
+
+function Links({ stop }: { stop: Stop }) {
+  return <div className={s.links}>
+    {/^https?:\/\//i.test(stop.google_maps_url) &&
+      <a href={stop.google_maps_url} target="_blank" rel="noopener noreferrer">Google Maps ↗</a>}
+    {stop.note.match(urlPattern)?.map((url, i) =>
+      <a key={i} href={url} target="_blank" rel="noopener noreferrer">Nguồn {i + 1} ↗</a>)}
+  </div>;
+}
 function unique(results: PlaceSuggestion[], existing: Stop[] = []) {
   const seen = new Set(existing.map(stop => stop.id));
   return results.flatMap(place => {
@@ -25,61 +50,73 @@ function cost(stops: Stop[], people: number) {
   const known = stops.filter(stop => stop.price != null);
   const value = known.reduce((sum, stop) => sum + stop.price! * people, 0);
   const missing = stops.length - known.length;
-  const label = !stops.length ? "—" : !known.length ? "Price unknown"
-    : money(value) + (missing ? " + " + missing + " unpriced" : "");
+  const label = !stops.length ? "—" : !known.length ? "Chưa có giá"
+    : money(value) + (missing ? " + " + missing + " chưa rõ" : "");
   return { label, value, complete: stops.length > 0 && !missing };
 }
 
-function MapsLink({ stop }: { stop: Stop }) {
-  return /^https?:\/\//i.test(stop.google_maps_url) ? (
-    <a href={stop.google_maps_url} target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
-  ) : null;
+// Use the search ranking as an editable draft, never infer time or price from notes.
+function draft(results: PlaceSuggestion[]) {
+  const places = unique(results);
+  const split = Math.min(2, Math.ceil(places.length / 2));
+  return [places.slice(0, split), places.slice(split, 4), places.slice(4)];
 }
 
-function DailyRoute({ stops, people }: { stops: Stop[]; people: number }) {
+function DailyRoute({ stops, people, day, city }: { stops: Stop[]; people: number; day: number; city?: string }) {
   const [selected, select] = useState(0);
-  if (!stops.length) return <p>No stops yet</p>;
   const current = stops[selected];
-  const points = stops.map((_, i) => [i % 2 ? 71 : 29, 48 + i * 88]);
-  const height = stops.length * 88;
-  return (
-    <div className={s.route}>
-      <section className={s.panel}>
-        <h3>Route overview</h3>
-        <p>Sequence only · not for navigation</p>
-        <div className={s.map} style={{ height }}>
-          <svg aria-hidden viewBox={"0 0 100 " + height} preserveAspectRatio="none">
-            <polyline points={points.join(" ")} fill="none" stroke="var(--primary)" strokeDasharray="6 4" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-          </svg>
-          {stops.map((stop, i) => (
-            <button key={stop.id} style={{ left: points[i][0] + "%", top: points[i][1] }}
-              aria-label={"Route stop " + (i + 1) + ": " + stop.name}
-              aria-pressed={selected === i} onClick={() => select(i)}>
-              <b>{i + 1}</b><span>{stop.name}</span>
-            </button>
-          ))}
-        </div>
-        <output>{current.time || "Time unset"} · {current.name} · {cost([current], people).label}</output>
-        <MapsLink stop={current} />
-      </section>
-      <div className={s.timeline}>
+  const height = Math.max(380, stops.length * 87);
+  const points = stops.length === 2
+    ? (day === 0 ? [[82, 84], [314, 68]] : [[159, 246], [375, 283]])
+    : stops.map((_, i) => [i % 2 ? 335 : 106, 74 + i * (height - 175) / Math.max(1, stops.length - 1)]);
+  return <div className={s.route}>
+    <section className={s.panel}>
+      <div className={s.row}><h3>Sơ đồ hành trình</h3><small>Minh họa · Không dùng dẫn đường</small></div>
+      <div className={s.map} style={{ aspectRatio: "480 / " + height }}>
+        <svg aria-hidden viewBox={"0 0 480 " + height} preserveAspectRatio="none">
+          <Streets />
+          <polyline points={points.join(" ")} fill="none" stroke="var(--accent-blue-soft)" strokeDasharray="9 4" strokeWidth="4" />
+        </svg>
         {stops.map((stop, i) => (
-          <button key={stop.id} aria-pressed={selected === i} onClick={() => select(i)}>
-            <b>{i + 1}</b>
-            <span className={s.row}><strong>{stop.time || "Time unset"}</strong>{cost([stop], people).label}</span>
-            <strong>{stop.name}</strong>
-            <small>{stop.list_name}</small>
-            <span>{stop.note}</span>
+          <button key={stop.id} style={{ left: points[i][0] / 4.8 + "%", top: points[i][1] / height * 100 + "%" }}
+            aria-label={"Điểm " + (i + 1) + ": " + stop.name}
+            aria-pressed={selected === i} onClick={e => {
+              select(i);
+              e.currentTarget.closest("section")?.nextElementSibling?.querySelectorAll("button")[i]?.scrollIntoView({ block: "nearest" });
+            }}>
+            <b>{i + 1}</b><span>{stop.name}</span>
           </button>
         ))}
       </div>
-    </div>
-  );
+      <div className={s.row}><strong>{stops.length} điểm</strong><small>Theo thứ tự trong lịch</small></div>
+      {current && <>
+        <output>{current.time || "Chưa đặt giờ"} · {current.name} · {cost([current], people).label} / nhóm</output>
+        <Links stop={current} />
+      </>}
+    </section>
+    <section>
+      <div className={s.row}><h3>{columns[day]}{city && " · " + city}</h3><small>Chi phí nhóm</small></div>
+      {!current && <p>Chưa có điểm dừng</p>}
+      <div className={s.timeline}>
+        {stops.map((stop, i) => (
+          <button key={stop.id} aria-pressed={selected === i} onClick={() => select(i)}>
+            <b>{String(i+1).padStart(2, "0")}</b>
+            <PlaceIcon stop={stop} />
+            <strong><time>{stop.time || "Chưa đặt giờ"}</time>{stop.name}</strong>
+            <strong>{cost([stop], people).label}</strong>
+            <small>{description(stop)}</small>
+            <small>{i ? "Từ điểm " + i : "Điểm xuất phát"} · {stop.list_name}</small>
+          </button>
+        ))}
+      </div>
+    </section>
+  </div>;
 }
 
-function Chat({ visible, loading, submit }: {
-  visible: boolean; loading: boolean; submit: (query: string) => void;
+function Chat({ visible, loading, submit, messages }: {
+  visible: boolean; loading: boolean; submit: (query: string) => void; messages: string[];
 }) {
+  const [panel, setPanel] = useState("");
   const dock = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!visible) return;
@@ -103,13 +140,83 @@ function Chat({ visible, loading, submit }: {
   // The page transition uses a CSS filter, which would anchor fixed children to the page.
   return createPortal(
     <div hidden={!visible} role="region" aria-label="Trip chat" ref={dock} className={s.dock}>
-      <PromptBox onSubmit={submit} loading={loading} placeholder="Find more places for this trip…" />
+      {panel === "history" && <div className={s.messages}>
+        {messages.map((message, i) => <p key={i}>{message}</p>)}
+      </div>}
+      {panel === "ideas" && <div className={s.ideas}>
+        {["Cà phê", "Ăn tối", "Đi dạo"].map(q =>
+          <button key={q} disabled={loading} onClick={() => { setPanel(""); submit(q); }}>{q}</button>)}
+      </div>}
+      {panel === "error" && <div className={s.ideas} role="alert">Lỗi mô phỏng · Lịch vẫn được giữ.
+        <button onClick={() => setPanel("")}>Đóng</button>
+      </div>}
+      <PromptBox onSubmit={q => { setPanel(""); submit(q); }} loading={loading}
+        placeholder="Bạn muốn thay đổi gì trong lịch trình?" />
+      <div className={s.tools}>
+        <button aria-expanded={panel === "ideas"} onClick={() => { setPanel(panel === "ideas" ? "" : "ideas"); }}><Sparkles />Gợi ý</button>
+        <button aria-expanded={panel === "history"} onClick={() => { setPanel(panel === "history" ? "" : "history"); }}><MessagesSquare />Hội thoại</button>
+        <button onClick={() => { setPanel(panel === "error" ? "" : "error"); }}>Thử lỗi</button>
+      </div>
     </div>, document.body
   );
 }
 
+function Summary({ board, people, budget, featured, select, move }: {
+  board: Stop[][]; people: number; budget: string; featured: Stop;
+  select: (id: string) => void; move?: (stop: Stop, col: number, position: number) => void;
+}) {
+  const places = board.flat();
+  const index = places.indexOf(featured);
+  const neighbor = (step: number) => places[(index + step + places.length) % places.length];
+  const col = board.findIndex(items => items.includes(featured));
+  const total = cost(board[0].concat(board[1]), people);
+  const left = Number(budget) - total.value;
+  return <aside className={s.summary}>
+    <section className={s.panel}>
+      <div className={s.row}><h3>Địa điểm đã lưu</h3><small>{index + 1} / {places.length}</small></div>
+      <div className={s.stage}>
+        {places.length > 1 && [-1, 1].map(step =>
+          <div key={step} className={s.layer} aria-hidden><PlaceIcon stop={neighbor(step)} /></div>)}
+        <div className={s.featured}>
+          <div className={s.row}>
+            <div className={s.name}><PlaceIcon stop={featured} /><strong>{featured.name}<small>{featured.list_name}</small></strong></div>
+            <span>{columns[col]}</span>
+          </div>
+          <p>{description(featured)}</p>
+          <strong>{money(featured.price)}{featured.price != null && <small> / người</small>}</strong>
+        </div>
+        <button disabled={places.length < 2} aria-label="Điểm trước" onClick={() => select(neighbor(-1).id)}><ChevronLeft /></button>
+        <button disabled={places.length < 2} aria-label="Điểm tiếp theo" onClick={() => select(neighbor(1).id)}><ChevronRight /></button>
+      </div>
+      {move ? <div className={s.actions}>{[0,1].map(i =>
+        <button key={i} disabled={col === i} onClick={() => move(featured, i, board[i].length)}>
+          {col === i ? "Đang ở " : "Chuyển vào "}{columns[i]}
+        </button>)}</div> : <Links stop={featured} />}
+    </section>
+    <section className={s.panel}>
+      <div className={s.row}><h3>Chi phí theo ngày</h3><span className={s.badge}>{people} người</span></div>
+      {board.slice(0,2).map((items,i) => {
+        const subtotal = cost(items,people);
+        return <div key={i}>
+          <div className={s.row}>{columns[i]}<strong>{subtotal.label}</strong></div>
+          <div className={s.bar}><div style={{width: 100 * subtotal.value / Math.max(1, +budget, total.value) + "%"}} /></div>
+        </div>;
+      })}
+      <div className={s.totals}>
+        <div className={s.row}><small>Tổng dự kiến</small><strong>{total.label}</strong></div>
+        <div className={s.row}><small>Ngân sách nhóm</small>{budget ? money(+budget) : "Chưa đặt"}</div>
+        <div className={s.balance}>
+          {!total.complete ? "Nhập giá trong menu từng thẻ" : !budget ? "Chưa đặt ngân sách" :
+            <>{left < 0 ? "Vượt ngân sách" : "Còn dư"}<strong>{money(Math.abs(left))}</strong></>}
+        </div>
+      </div>
+    </section>
+  </aside>;
+}
+
 interface Props {
   initial: PlaceSuggestion[];
+  query: string;
   active: boolean;
   results: PlaceSuggestion[];
   loading: boolean;
@@ -119,14 +226,15 @@ interface Props {
   exit: () => void;
 }
 
-export function TripPlanner({ initial, active, results, loading, error, searchCount, submit, exit }: Props) {
-  const [board, setBoard] = useState<Stop[][]>(() => [[], [], unique(initial)]);
+export function TripPlanner({ initial, query, active, results, loading, error, searchCount, submit, exit }: Props) {
+  const city = destinations.find(name => query.normalize("NFC").toLowerCase().includes(name.toLowerCase()));
+  const [board, setBoard] = useState<Stop[][]>(() => draft(initial));
   const [previous, setPrevious] = useState<Stop[][]>();
   const [people, setPeople] = useState(1);
   const [budget, setBudget] = useState("");
   const [day, setDay] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState(searchCount);
-  const [index, setIndex] = useState(0);
+  const [selection, select] = useState("");
   const [editing, setEditing] = useState<Stop>();
   const [target, setTarget] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -136,12 +244,30 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
   const dragged = useRef<Stop | null>(null);
   const stops = board.flat();
   const scheduled = board[0].concat(board[1]);
+  const [listView, setListView] = useState(false);
+  const [compare, setCompare] = useState(false);
+  const [variant, setVariant] = useState(0);
+  const [dismissed, setDismissed] = useState(false);
+  const [queries, setQueries] = useState<string[]>([]);
   const total = cost(scheduled, people);
   const costs = board.map(list => cost(list, people));
+  const featured = stops.find(stop => stop.id === selection) ?? stops[0];
   const additions = unique(results, stops);
-  const library = [...stops].sort((a, b) => a.name.localeCompare(b.name));
-  const featured = library[index % library.length];
-
+  const incoming = reviewed !== searchCount;
+  const outgoing = scheduled[scheduled.length - 1 - variant % Math.max(1,scheduled.length)];
+  const replacement = board[2][Math.floor(variant / Math.max(1, scheduled.length)) % Math.max(1,board[2].length)];
+  const canSwap = !!outgoing && !!replacement;
+  const proposed = incoming ? [board[0], board[1], board[2].concat(additions)] :
+    !canSwap ? board : board.map(list => list.map(stop => {
+      if (stop === outgoing) return { ...replacement, time: outgoing.time };
+      if (stop === replacement) return { ...outgoing, time: undefined };
+      return stop;
+    }));
+  const pending = incoming ? additions.length > 0 : canSwap && !dismissed;
+  const nextCost = pending ? cost(proposed[0].concat(proposed[1]), people) : total;
+  const delta = nextCost.value - total.value;
+  const messages = [query, "Lịch nháp theo thứ tự tìm kiếm. Chỉ lưu đến khi tải lại hoặc rời trang.", ...queries];
+  if (queries.length) messages.push(error || (loading ? "Đang tìm…" : "Tìm thấy " + results.length + " địa điểm."));
   useLayoutEffect(() => {
     if (editing) dialog.current?.showModal();
   }, [editing]);
@@ -158,11 +284,14 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
   }, [day]);
 
   function search(query: string) {
+    setQueries(prev => [...prev.slice(-6), query]); setCompare(false);
     submit(query);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function commit(next: Stop[][]) {
+    setCompare(false);
+    setDismissed(true);
     setPrevious(board);
     setBoard(next);
   }
@@ -172,90 +301,124 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
     const card = Array.from(document.querySelectorAll<HTMLElement>("[data-stop]"))
       .find(el => el.dataset.stop === moved.current);
     moved.current = null;
-    card?.querySelector("button")?.focus({ preventScroll: true });
+    card?.querySelector<HTMLButtonElement>("button[aria-label]")?.focus({ preventScroll: true });
   }, [board]);
 
   function move(stop: Stop, col: number, position: number) {
     const next = board.map(list => list.filter(item => item.id !== stop.id));
     next[col].splice(position, 0, stop);
     moved.current = stop.id;
+    select(stop.id);
     commit(next);
   }
 
-  const summary = (
-    <aside className={s.summary}>
-      <div className={s.panel}>
-        <div className={s.row}><h3>Trip places</h3><small>{index % library.length + 1} / {library.length}</small></div>
-        <div className={s.featured}>
-          <MapPin size={20} /><strong>{featured.name}</strong>
-          <span>{featured.list_name}</span><p>{featured.note}</p>
-          <MapsLink stop={featured} />
-        </div>
-        <div className={s.row}>
-          <button aria-label="Previous place" onClick={() => setIndex((index + library.length - 1) % library.length)}><ChevronLeft /></button>
-          <small>{columns[board.findIndex(list => list.includes(featured))]}</small>
-          <button aria-label="Next place" onClick={() => setIndex((index + 1) % library.length)}><ChevronRight /></button>
-        </div>
+  const summary = <Summary board={board} people={people} budget={budget}
+    featured={featured} select={select} move={day === null ? move : undefined} />;
+
+  const offer = <section className={s.offer} aria-live="polite">
+    <div className={s.row}>
+      <div className={s.tags}>
+        <b>{incoming ? "Đề xuất" : "Gợi ý lịch"}</b>
+        <span className={s.badge}>{incoming ? "Kết quả tìm kiếm" : pending ?
+          columns[board.findIndex(list => list.includes(outgoing))] : "Lịch nháp"}</span>
       </div>
-      <div className={s.panel}>
-        <div className={s.row}><h3>Group costs</h3><small>{people} ×</small></div>
-        {costs.slice(0, 2).map((item, i) => (
-          <div key={i}>
-            <div className={s.row}><small>{columns[i]}</small>{item.label}</div>
-            {board[i].some(stop => stop.price != null) &&
-              <progress max={Math.max(total.value, Number(budget), 1)} value={item.value} aria-label={columns[i]} />}
-          </div>
-        ))}
-        <div className={s.row}><strong>Total</strong><strong>{total.label}</strong></div>
-        {budget && total.complete && <p>{total.value > +budget ? "Over by " : "Remaining "}{money(Math.abs(+budget - total.value))}</p>}
+      <div className={s.actions}>
+        {pending && !loading && !error && <>
+          <button aria-expanded={compare} onClick={() => setCompare(!compare)}>{compare ? "Thu gọn" : "So sánh"}</button>
+          <button className={s.primary} onClick={() => {
+            commit(proposed);
+            if (incoming) setReviewed(searchCount);
+          }}>Chấp nhận</button>
+          <button onClick={() => { setReviewed(searchCount); setDismissed(true); setCompare(false); }}>Hủy</button>
+        </>}
+        {!loading && (incoming || error ? <button onClick={() => {
+          if (queries.length) search(queries[queries.length - 1]);
+          else exit();
+        }}>{error ? "Thử lại" : "Tìm lại"}</button> : canSwap &&
+          <button onClick={() => { setVariant(variant + 1); setDismissed(false); }}>Gợi ý lại</button>)}
       </div>
-    </aside>
-  );
+    </div>
+    <div className={s.diff}>
+      {loading ? "Đang tìm địa điểm…" : error ? <span role="alert">{error}</span> :
+        incoming ? (additions.length ? "Thêm vào dự trữ · " + additions.map(place => place.name).join(", ")
+          : results.length ? "Các điểm này đã có trong lịch." : "Không tìm thấy địa điểm phù hợp.") :
+        pending ? <>
+          <del>− {outgoing.name}{outgoing.price != null && " (" + money(outgoing.price) + "/người)"}</del>
+          <ArrowRight size={16} />
+          <ins>+ {replacement.name}{replacement.price != null && " (" + money(replacement.price) + "/người)"}</ins>
+          <span>· Giữ nguyên các điểm còn lại</span>
+          <strong>{total.complete && nextCost.complete ? <>
+            {delta > 0 ? "+" : ""}{money(delta)}
+            {budget && (nextCost.value > +budget ? " · Vượt " : " · Còn ") + money(Math.abs(+budget-nextCost.value))}
+          </> : "Chưa đủ giá để so sánh"}</strong>
+        </> : "Thêm điểm từ ô chat hoặc kéo thẻ để điều chỉnh lịch."}
+    </div>
+  </section>;
+
+  const comparison = compare && pending && !loading && !error && <div className={s.compare}>
+    {[board, proposed].map((plan, i) => <section className={s.panel} key={i}>
+      <h3>{i ? "Đề xuất" : "Lịch hiện tại"} · {i ? nextCost.label : total.label}</h3>
+      {plan.slice(0, incoming ? 3 : 2).map((list, col) =>
+        <p key={col}>{columns[col]} · {list.map(stop => stop.name).join(" → ") || "—"}</p>)}
+    </section>)}
+  </div>;
 
   return (
-    <div hidden={!active} className={s.trip}>
-      <Chat visible={active && day === null} loading={loading} submit={search} />
+    <div hidden={!active} className={s.trip} lang="vi">
+      <Chat visible={active && day === null} loading={loading} submit={search} messages={messages} />
       {day !== null && (
-        <div onKeyDown={e => { if (e.key === "Escape") setDay(null); }}>
+        <div className={s.page} onKeyDown={e => { if (e.key === "Escape") setDay(null); }}>
           <div className={s.row}>
-            <button ref={back} onClick={() => setDay(null)}><ArrowLeft size={16} /> Back to board</button>
-            <small>{people} × · Trip {total.label}</small>
+            <button ref={back} onClick={() => setDay(null)}><ArrowLeft size={16} /> Bảng lịch trình</button>
+            <small>{people} người · {total.label} / chuyến</small>
           </div>
-          <h2>{columns[day]}</h2>
-          <div className={s.row}>
-            <div className="flex gap-1">
+          <div><h2>Tuyến đi {city || "từng ngày"}</h2><p>Chọn một điểm trên sơ đồ hoặc lịch trình để xem chặng tương ứng.</p></div>
+          {offer}{comparison}
+          <div className={s.toolbar}>
+            <div className={s.switcher}>
               {[0, 1].map(i => <button key={i} aria-pressed={day === i} onClick={() => setDay(i)}>{columns[i]}</button>)}
             </div>
             <strong>{costs[day].label}</strong>
           </div>
-          <DailyRoute key={day} stops={board[day]} people={people} />
+          <DailyRoute key={day + ":" + board[day].map(stop => stop.id).join("|")} stops={board[day]} people={people} day={day} city={city} />
           {summary}
         </div>
       )}
-      <div hidden={day !== null}>
-        <div className={s.row}>
-          <button onClick={exit}><ArrowLeft size={16} /> Search results</button>
-          <button disabled={!previous} onClick={() => { if (previous) setBoard(previous); setPrevious(undefined); }}><Undo2 size={16} /> Undo</button>
-        </div>
-        <div className={s.row}>
-          <div><h2>Trip itinerary</h2><p>Drag to reorder or use the card menu. Changes last until you leave or reload.</p></div>
-          <div className="grid gap-2">
-            <label>Travelers <input type="number" min="1" max="99" value={people}
-              onChange={e => setPeople(Math.min(99, Math.max(1, Math.trunc(+e.target.value))))} /></label>
-            <label>Budget (₫) <input type="number" min="0" placeholder="Optional" value={budget}
-              onChange={e => setBudget(+e.target.value >= 0 ? e.target.value : "")} /></label>
+      <div hidden={day !== null} className={s.page}>
+        <header className={s.hero}>
+          <Peaks />
+          <div>
+            <button className={s.return} onClick={exit}><ArrowLeft size={13} /> Kết quả tìm kiếm</button>
+            <h2>{city ? city + " trong" : "Lịch trình"} 2 ngày</h2>
+            <p>Kéo thẻ để đổi lịch. Chọn một ngày để xem tuyến đi.</p>
           </div>
+          <div className={s.params}>
+            <div className={s.row}>Số người
+              <div className={s.step}>
+                <button aria-label="Giảm số người" disabled={people <= 1} onClick={() => setPeople(people-1)}><Minus size={16} /></button>
+                <input type="number" aria-label="Số người" min="1" max="99" value={people}
+                  onChange={e => setPeople(Math.min(99, Math.max(1, Math.trunc(+e.target.value))))} />
+                <button aria-label="Tăng số người" disabled={people >= 99} onClick={() => setPeople(people+1)}><Plus size={16} /></button>
+              </div>
+            </div>
+            <label>Ngân sách nhóm
+              <input inputMode="numeric" placeholder="Chưa đặt" value={budget ? Number(budget).toLocaleString("vi-VN") : ""}
+                onChange={e => setBudget(e.target.value.replace(/\D/g, "").slice(0,12))} /> ₫
+            </label>
+          </div>
+        </header>
+        {offer}{comparison}
+        <div className={s.toolbar}>
+          <div className={s.switcher}>
+            <button aria-pressed={listView} onClick={() => setListView(true)}>Danh sách</button>
+            <button aria-pressed={!listView} onClick={() => setListView(false)}>Tổng quan</button>
+          </div>
+          <span>{scheduled.length} điểm · {total.label}</span>
+          <button disabled={!previous} onClick={() => {
+            if (previous) setBoard(previous);
+            setPrevious(undefined); setCompare(false); setDismissed(false);
+          }}><Undo2 size={16} /> Hoàn tác</button>
         </div>
-        {loading ? <p role="status">Looking for more places…</p> : error ? <p role="alert">{error}</p> :
-          reviewed !== searchCount && <section className={s.offer} aria-live="polite">
-            <div>{!results.length ? "No matching places" : !additions.length ? "All results are already on your board" :
-              "Add to reserve · " + additions.map(place => place.name).join(", ")}</div>
-            {!!additions.length && <button onClick={() => {
-              commit([board[0], board[1], board[2].concat(additions)]);
-              setReviewed(searchCount);
-            }}>Accept</button>}
-            <button onClick={() => setReviewed(searchCount)}>Dismiss</button>
-          </section>}
         <div className={s.workspace} onFocus={event => {
           if (!event.target.matches(":focus-visible") || event.target.closest("dialog")) return;
           const rect = event.target.getBoundingClientRect();
@@ -264,8 +427,9 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
             event.target.scrollIntoView({ block: "center", behavior: "instant" });
           }
         }}>
+          <div className={listView ? s.list : s.board}>
           {board.map((list, col) => (
-            <section key={col} aria-label={columns[col]} className={s.panel}
+            <section key={col} aria-label={columns[col]} className={s.column}
               onDragOver={e => {
                 if (!dragged.current) return;
                 e.preventDefault();
@@ -285,12 +449,13 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
                 setTarget("");
                 dragged.current = null;
               }}>
-              <div className={s.row}><h3>{columns[col]}</h3><small>{col < 2 ? costs[col].label : "Not in total"}</small></div>
+              <div className={s.row}><h3>{columns[col]} <span className={s.badge}>{list.length}</span></h3><small>{col < 2 ? costs[col].label : "Ngoài lịch"}</small></div>
               {col < 2 && <button className={s.view} onClick={e => {
                 origin.current = { button: e.currentTarget, y: scrollY };
                 setDay(col);
-              }}><Route size={16} /> View route &amp; times <ChevronRight size={16} /></button>}
-              {!list.length && <p>No stops yet</p>}
+              }}><Route size={16} /> Xem tuyến &amp; giờ <ChevronRight size={16} /></button>}
+              {col === 2 && <small>Chưa tính vào chi phí</small>}
+              {!list.length && <p>Chưa có điểm dừng</p>}
               {list.map((stop, i) => (
                 <article key={stop.id} data-stop={stop.id} draggable
                   className={target === stop.id ? s.target : undefined}
@@ -300,17 +465,21 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
                     e.dataTransfer.effectAllowed = "move";
                   }}
                   onDragEnd={() => { dragged.current = null; setTarget(""); }}>
-                  <div className={s.row}><strong>{stop.name}</strong><small>{String(i + 1).padStart(2, "0")}</small></div>
-                  <small>{stop.list_name}{stop.time && " · " + stop.time}</small>
-                  <p>{stop.note}</p>
+                  <button className={s.name} aria-pressed={featured.id === stop.id} onClick={() => select(stop.id)}>
+                    <PlaceIcon stop={stop} />
+                    <strong>{stop.name}<small>{stop.list_name}{stop.time && " · " + stop.time}</small></strong>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                  </button>
+                  <p>{description(stop)}</p>
                   <div className={s.row}>
-                    <span>{money(stop.price)}{stop.price != null && " / person"}</span>
-                    <button aria-label={"Edit " + stop.name} onClick={() => setEditing(stop)}><Ellipsis size={17} /></button>
+                    <strong>{money(stop.price)}{stop.price != null && <small> / người</small>}</strong>
+                    <button aria-label={"Sửa " + stop.name} onClick={() => setEditing(stop)}><Ellipsis size={17} /></button>
                   </div>
                 </article>
               ))}
             </section>
           ))}
+          </div>
           {summary}
         </div>
       </div>
@@ -328,16 +497,17 @@ export function TripPlanner({ initial, active, results, loading, error, searchCo
             dialog.current?.close();
           }}>
             <h3>{editing.name}</h3>
-            <MapsLink stop={editing} />
-            <label>Column<select name="column" defaultValue={board.findIndex(list => list.includes(editing))}>
+            <p>{description(editing)}</p>
+            <Links stop={editing} />
+            <label>Cột<select name="column" defaultValue={board.findIndex(list => list.includes(editing))}>
               {columns.map((name, i) => <option key={name} value={i}>{name}</option>)}
             </select></label>
-            <label>Position<input name="position" type="number" min="1" placeholder="Auto" /></label>
-            <label>Time<input name="time" type="time" defaultValue={editing.time} /></label>
-            <label>VND per person<input name="price" type="number" min="0" max="99999999999" placeholder="Unknown" defaultValue={editing.price} /></label>
+            <label>Vị trí<input name="position" type="number" min="1" placeholder="Tự động" /></label>
+            <label>Giờ<input name="time" type="time" defaultValue={editing.time} /></label>
+            <label>Giá mỗi người (₫)<input name="price" type="number" min="0" max="99999999999" placeholder="Chưa có giá" defaultValue={editing.price} /></label>
             <div className={s.row}>
-              <button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
-              <button className={s.view}>Save</button>
+              <button type="button" onClick={() => dialog.current?.close()}>Hủy</button>
+              <button className={s.view}>Lưu</button>
             </div>
           </form>
         </dialog>

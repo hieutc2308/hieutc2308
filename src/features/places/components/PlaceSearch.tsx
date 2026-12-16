@@ -15,6 +15,7 @@ interface HistoryEntry {
 
 export function PlaceSearch({ children }: { children: React.ReactNode }) {
   const [planning, setPlanning] = useState(false);
+  const [tripQuery, setTripQuery] = useState("");
   const [initial, setInitial] = useState<PlaceSuggestion[]>([]);
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
@@ -114,7 +115,10 @@ export function PlaceSearch({ children }: { children: React.ReactNode }) {
         {(suggestions.length > 0 || initial.length > 0) && (
           <button className="mx-auto block rounded-full bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700"
             onClick={() => {
-              if (!initial.length) setInitial(suggestions);
+              if (!initial.length) {
+                setInitial(suggestions);
+                setTripQuery(history.find(entry => entry.id === activeHistoryId)?.query ?? "");
+              }
               setPlanning(true);
               window.scrollTo({ top: 0, behavior: "instant" });
             }}>
@@ -130,7 +134,7 @@ export function PlaceSearch({ children }: { children: React.ReactNode }) {
         />
       </div>
       {initial.length > 0 && (
-        <TripPlanner initial={initial} active={planning} results={suggestions}
+        <TripPlanner initial={initial} query={tripQuery} active={planning} results={suggestions}
           loading={loading} error={error} searchCount={searchCount} submit={handleSubmit}
           exit={() => { setPlanning(false); window.scrollTo({ top: 0, behavior: "instant" }); }} />
       )}
