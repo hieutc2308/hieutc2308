@@ -1,0 +1,136 @@
+.trip {
+  --tint: color-mix(in srgb, var(--primary) 11%, transparent);
+  --line: color-mix(in srgb, var(--primary) 46%, transparent);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.trip h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -.045em; }
+.trip h3, .trip strong { font-weight: 600; }
+.trip h3 { font-size: 16px; }
+.trip p, .trip small, .timeline span { color: var(--muted-foreground); }
+.trip small { font-size: 12px; }
+.trip a { text-decoration: underline; text-underline-offset: 4px; }
+.row, .offer, .trip label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.row { margin-block: 8px; }
+.trip button, .trip input, .trip select {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 24px;
+  transition: border-color .2s, background .2s;
+}
+.trip button { cursor: pointer; scroll-margin-block: 88px var(--trip-tail, 24px); }
+.trip input, .trip select { width: 138px; }
+.trip button:disabled { opacity: .45; cursor: default; }
+.trip button:hover, .trip :focus-visible { border-color: var(--primary); }
+.trip :focus-visible, .dock:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.trip button[aria-pressed=true], .trip .view, .offer {
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--primary);
+}
+.trip .view { border-radius: 12px; }
+.panel > .view { width: 100%; justify-content: space-between; }
+.workspace, .route, .summary, .offer, .panel, .trip article, .dialog {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.workspace, .route { align-items: start; margin-block: 20px; }
+.workspace { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.25fr); }
+.panel, .offer, .trip article, .dialog {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  background: linear-gradient(125deg, var(--tint), transparent 32%), var(--card);
+}
+.offer { display: flex; margin-top: 16px; border-color: var(--line); }
+.offer div { flex: 1 1 240px; }
+.trip article { background: var(--background); gap: 5px; cursor: grab; }
+.trip article button, .summary button { width: 42px; padding: 0; }
+.trip article .row { margin: 0; }
+.trip article p { font-size: 13px; min-height: 44px; }
+.trip article.target { border-color: var(--primary); }
+.panel progress { width: 100%; height: 9px; appearance: none; border: 0; border-radius: 9px; overflow: hidden; background: var(--muted); }
+.panel progress::-webkit-progress-bar { background: var(--muted); }
+.panel progress::-webkit-progress-value { background: var(--primary); border-radius: 9px; }
+.panel progress::-moz-progress-bar { background: var(--primary); border-radius: 9px; }
+.featured {
+  display: grid;
+  gap: 10px;
+  border-radius: 18px;
+  padding: 18px;
+  margin-inline: 12px;
+  background: #155dfc;
+  color: white;
+  box-shadow: 12px 6px var(--muted), -12px 6px var(--muted);
+}
+.featured p { color: #ffffffde; }
+.dialog { margin: auto; width: min(360px, 94vw); color: inherit; padding: 22px; }
+.dialog:not([open]) { display: none; }
+.dialog::backdrop { background: #0006; }
+.dialog form { display: grid; gap: 12px; }
+.route, .route + .summary { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 24px; }
+.map {
+  position: relative;
+  border-radius: 16px;
+  background: repeating-linear-gradient(55deg, transparent 0 40px, var(--border) 40px 42px),
+    repeating-linear-gradient(-35deg, transparent 0 68px, var(--border) 68px 70px), var(--background);
+}
+.map svg { position: absolute; width: 100%; height: 100%; }
+.map button { position: absolute; transform: translate(-50%, -50%); max-width: 56%; font-size: 12px; }
+.map button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map button[aria-pressed=true] { background: #155dfc; color: white; }
+.timeline { border-left: 1px dashed var(--line); padding-left: 30px; margin-left: 16px; display: grid; gap: 14px; }
+.timeline button { position: relative; display: grid; justify-content: stretch; text-align: left; border-radius: 18px; padding: 16px; }
+.timeline b {
+  position: absolute; left: -47px; border: 1px solid var(--line); border-radius: 50%;
+  width: 32px; line-height: 30px; text-align: center; background: var(--card);
+}
+.timeline button[aria-pressed=true] { color: var(--foreground); }
+.timeline button[aria-pressed=true] b { background: #155dfc; color: white; }
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(672px, calc(100% - 28px));
+  z-index: 40;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 12px 36px #0005, 0 3px 10px #0003;
+}
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: -14px -18px;
+  z-index: -1;
+  border-radius: 40px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--background) 32%, transparent);
+  mask-image: linear-gradient(transparent, black 15px, black calc(100% - 15px), transparent),
+    linear-gradient(to right, transparent, black 19px, black calc(100% - 19px), transparent);
+  mask-composite: intersect;
+}
+.dock textarea { min-height: 62px; }
+@media (max-width: 1050px) {
+  .workspace { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .summary { grid-column: 1/-1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .workspace, .summary, .route, .route + .summary { grid-template-columns: minmax(0, 1fr); }
+}
