@@ -266,12 +266,12 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       }}
       onDrop={handleDropOnPool}
       className={cn(
-        "flex-col rounded-2xl border border-border bg-zinc-950/70 p-3.5 light:bg-card light:shadow-[var(--card-shadow)] lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)]",
+        "min-w-0 w-full max-w-full flex-col rounded-2xl border border-border bg-zinc-950/70 p-3.5 light:bg-card light:shadow-[var(--card-shadow)] lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100vh-7rem)]",
         mobileTab === "pool" ? "flex" : "hidden"
       )}
     >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div>
+      <div className="mb-3 flex min-w-0 items-center justify-between gap-2">
+        <div className="min-w-0">
           <h2 className="text-base font-bold text-foreground">Kho địa điểm</h2>
           <p className="text-xs text-muted-foreground">
             {filteredPool.length} kết quả trong <span className="text-foreground">{selectedCategory}</span>
@@ -282,7 +282,7 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
           onClick={() => setHideAssigned((prev) => !prev)}
           aria-pressed={hideAssigned}
           className={cn(
-            "min-h-9 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "min-h-9 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             hideAssigned
               ? "border-blue-500/50 bg-blue-500/15 text-blue-300"
               : "border-border bg-secondary/40 text-muted-foreground hover:text-foreground"
@@ -296,7 +296,7 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       <div
         role="tablist"
         aria-label="Chọn category địa điểm"
-        className="mb-3 flex gap-1.5 overflow-x-auto pb-1.5 lg:flex-wrap lg:overflow-x-visible"
+        className="mb-3 flex w-full min-w-0 gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-x-visible"
       >
         {categories.map((cat) => {
           const active = selectedCategory === cat.name;
@@ -324,8 +324,8 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       </div>
 
       {/* Search + sort */}
-      <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto] lg:grid-cols-1">
-        <div className="relative">
+      <div className="mb-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-1">
+        <div className="relative min-w-0">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden
@@ -336,14 +336,14 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Tìm tên quán, món, ghi chú..."
             aria-label="Tìm kiếm địa điểm trong category"
-            className="min-h-11 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-11 w-full min-w-0 rounded-xl border border-input bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </div>
         <select
           value={sortBy}
           onChange={(event) => setSortBy(event.target.value as PoolSortOption)}
           aria-label="Sắp xếp địa điểm"
-          className="min-h-11 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {(Object.keys(SORT_LABELS) as PoolSortOption[]).map((key) => (
             <option key={key} value={key}>
@@ -354,7 +354,7 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       </div>
 
       {/* Place list */}
-      <div className="flex flex-col gap-2 overflow-y-auto pr-0.5 lg:flex-1">
+      <div className="flex min-w-0 flex-col gap-2 overflow-y-auto pr-0.5 lg:flex-1">
         {filteredPool.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-xs text-muted-foreground">
             Không tìm thấy địa điểm phù hợp trong category này.
@@ -470,7 +470,7 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       </div>
 
       {/* Mobile tabbed switcher */}
-      <div className="sticky top-[76px] z-30 flex gap-1.5 overflow-x-auto rounded-2xl border border-border bg-card/95 p-1.5 backdrop-blur-md lg:hidden">
+      <div className="sticky top-[84px] z-30 flex w-full min-w-0 gap-1.5 overflow-x-auto rounded-2xl border border-border bg-zinc-950/95 p-1.5 shadow-lg backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden light:bg-card/95 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileTab("pool")}
@@ -516,12 +516,12 @@ export function DalatTripPlanner({ places }: DalatTripPlannerProps) {
       </div>
 
       {/* Single-mount responsive workspace */}
-      <div className="grid gap-4 lg:grid-cols-[292px_minmax(0,1fr)] lg:items-start">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[292px_minmax(0,1fr)] lg:items-start">
         {poolContent}
 
         <div
           className={cn(
-            "gap-3 lg:flex lg:overflow-x-auto lg:pb-4",
+            "min-w-0 gap-3 lg:flex lg:overflow-x-auto lg:pb-4",
             mobileTab === "pool" ? "hidden lg:flex" : "flex flex-col lg:flex-row"
           )}
         >

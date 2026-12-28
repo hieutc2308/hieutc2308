@@ -62,12 +62,12 @@ export function PlaceCard({
       onDragStart={(event) => onDragStart?.(event, place.id, variant === "day" ? currentDayId ?? null : null)}
       onDragEnd={onDragEnd}
       className={cn(
-        "group relative rounded-xl border border-border bg-card p-3 transition-[border-color,opacity,box-shadow] duration-200 hover:border-blue-500/40 light:shadow-[var(--card-shadow)]",
+        "group relative w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card p-3 transition-[border-color,opacity,box-shadow] duration-200 hover:border-blue-500/40 light:shadow-[var(--card-shadow)]",
         onDragStart && "lg:cursor-grab lg:active:cursor-grabbing",
         isDragging && "opacity-45 ring-2 ring-blue-500/50"
       )}
     >
-      <div className="flex items-start gap-2">
+      <div className="flex min-w-0 items-start gap-2">
         {onDragStart && (
           <span
             aria-hidden
@@ -83,7 +83,7 @@ export function PlaceCard({
             onClick={() => onOpenDetail(place)}
             className="w-full rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <h3 className="text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-blue-400">
+            <h3 className="break-words text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-blue-400">
               {place.name}
             </h3>
           </button>
@@ -121,7 +121,7 @@ export function PlaceCard({
           )}
 
           {place.userNote && (
-            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground/90">
+            <p className="mt-1.5 line-clamp-2 break-words text-xs leading-relaxed text-muted-foreground/90">
               {place.userNote}
             </p>
           )}

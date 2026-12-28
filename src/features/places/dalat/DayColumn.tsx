@@ -73,7 +73,7 @@ export function DayColumn({
       }}
       onDrop={(event) => onDropOnDay(event, day.id, dropTarget?.dayId === day.id ? dropTarget.index : day.itemIds.length)}
       className={cn(
-        "relative flex min-h-[260px] w-full flex-col overflow-hidden rounded-2xl border bg-zinc-950/65 p-3 transition-colors duration-200 light:bg-card/80 light:shadow-[var(--card-shadow)] lg:w-[258px] lg:shrink-0 xl:w-[262px]",
+        "relative flex min-h-[260px] w-full min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border bg-zinc-950/65 p-3 transition-colors duration-200 light:bg-card/80 light:shadow-[var(--card-shadow)] lg:w-[258px] lg:shrink-0 xl:w-[262px]",
         isColumnTargeted ? "border-blue-500/60" : "border-border",
         className
       )}
