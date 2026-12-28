@@ -13,6 +13,7 @@ The app is organized around Next.js App Router routes under `src/app` and domain
 
 - `/` renders the portfolio sections in order: Hero, About, Experience, TechMarquee, Skills, Projects, Testimonials, Certifications, Contact, Footer.
 - `/places` renders a PIN-gated place finder.
+- `/places/dalat` renders a PIN-gated, mobile-first Dalat Trip Planner sharing the `/places` cookie and navigation switcher.
 - `/toolbox` browses the public shortlist or PIN-gated catalog. `/toolbox/connect` handles invited access, OAuth consent, and private exports.
 - `/api/toolbox` serves catalog reads and MCP search/fetch through the same catalog logic.
 - `/projects/[slug]` renders an executive case-study view for slugs listed in `src/content/portfolio-content.json`.
@@ -23,6 +24,7 @@ The app is organized around Next.js App Router routes under `src/app` and domain
 
 - `src/content/portfolio-content.json` is the main portfolio content source.
 - `src/content/portfolio-projects.ts` contains project detail metadata and rendered folder paths.
+- `src/content/dalat-places.json` is a server-only snapshot of the `Dalat Saved List` → `Master_Places` Google Sheet (637 places, 12 categories, `Dalat bái tránh` merged into its assigned category), refreshed via `npm run sync-dalat` (`scripts/sync-dalat-places.ts` using `gsheets readonly read-links` to keep rich Google Maps URLs).
 - `content/projects/` stores editable project source material, notes, documents, screenshots, and repo references.
 - `.tmp/saved-places/` is the default ignored local Google Takeout input folder used by `npm run import-places`.
 - Set `LOCAL_SAVED_PLACES_DIR` to read place CSVs from another local folder.

@@ -1,5 +1,6 @@
 import { PlaceSearch } from "@/features/places/components/PlaceSearch";
 import { LockPlacesButton, PlacesPinGate } from "@/features/places/components/PinLock";
+import { PlacesNav } from "@/features/places/components/PlacesNav";
 import { PLACES_COOKIE, placesUnlocked } from "@/features/places/server";
 import { cookies } from "next/headers";
 import { MapPin } from "lucide-react";
@@ -24,10 +25,14 @@ export default async function PlacesPage() {
         <div className="text-center mb-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
           >
             ← Back to portfolio
           </Link>
+
+          <div className="flex justify-center mb-6">
+            <PlacesNav active="search" />
+          </div>
 
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-10 h-10 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">

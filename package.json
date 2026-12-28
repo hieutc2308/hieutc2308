@@ -11,6 +11,8 @@
     "generate-embeddings": "tsx scripts/generate-embeddings.ts",
     "test": "playwright test --project=functional --project=functional-firefox",
     "test:toolbox": "node --import tsx --test tests/toolbox/*.test.ts",
+    "test:dalat": "node --import tsx --test tests/dalat/*.test.ts",
+    "sync-dalat": "tsx scripts/sync-dalat-places.ts",
     "toolbox:publish": "node --import tsx scripts/toolbox-publish.ts",
     "test:visual": "playwright test --project=visual",
     "test:update-snapshots": "playwright test --project=visual --update-snapshots",
