@@ -11,6 +11,10 @@ jobs:
   functional:
     name: Functional Tests
     runs-on: ubuntu-24.04
+    container:
+      # Keep the bundled browsers aligned with @playwright/test in package-lock.json.
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v4
 
@@ -30,9 +34,6 @@ jobs:
 
       - name: Build Next.js app
         run: npm run build
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run functional tests
         run: npm test
