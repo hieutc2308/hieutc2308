@@ -61,10 +61,13 @@ for (const width of [1280, 375]) {
     if (width === 1280) {
       const source = day1.getByRole('article').first()
       const target = day2.getByRole('heading')
-      await source.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-      await expect(source).toBeInViewport({ ratio: 1 })
-      await expect(target).toBeInViewport({ ratio: 1 })
-      await source.dragTo(target, { sourcePosition: { x: 12, y: 12 } })
+      await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const grip = { x: 12, y: 12 }
+      await expect.poll(() => source.evaluate((el, point) => {
+        const rect = el.getBoundingClientRect()
+        return el.contains(document.elementFromPoint(rect.left + point.x, rect.top + point.y))
+      }, grip)).toBe(true)
+      await source.dragTo(target, { sourcePosition: grip })
     } else {
       await button('Sửa Stop 0').click()
       await dialog.getByLabel('Cột').selectOption('1')
