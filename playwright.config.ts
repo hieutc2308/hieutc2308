@@ -33,6 +33,7 @@ export default defineConfig({
     {
       name: 'places-webkit',
       testMatch: '**/functional/places-*.spec.ts',
+      workers: process.env.CI && process.platform === 'linux' ? 1 : undefined,
       use: { ...devices['Desktop Safari'] },
     },
     {

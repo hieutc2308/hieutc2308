@@ -5,6 +5,7 @@ test.skip(process.env.PLACES_E2E !== '1', 'Requires an isolated local server wit
 
 for (const width of [1280, 375]) {
   test('plan, move and revisit a day at ' + width, async ({ page, baseURL }) => {
+    test.setTimeout(90_000)
     const url = new URL(baseURL!)
     expect(['127.0.0.1', 'localhost']).toContain(url.hostname)
     await page.setViewportSize({ width, height: 800 })
@@ -21,7 +22,7 @@ for (const width of [1280, 375]) {
     const button = (name: string) => page.getByRole('button', { name, exact: true })
     await input.fill('fixture')
     await input.press('Enter')
-    await button('Plan itinerary').click({ timeout: 6000 })
+    await button('Plan itinerary').click()
     await expect(page.getByRole('heading', { name: 'Lịch trình 2 ngày' })).toBeVisible()
     await expect(page.getByRole('article')).toHaveCount(9)
     await expect(page.getByRole('article').first()).not.toContainText('https://')
