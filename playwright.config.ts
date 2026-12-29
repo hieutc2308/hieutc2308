@@ -1,5 +1,11 @@
 import { defineConfig, devices } from '@playwright/test'
 
+if (process.env.PLACES_E2E === '1') {
+  if (process.env.BASE_URL || process.env.VERCEL) throw new Error('Fixtures require an isolated local server')
+  process.env.PLACES_ACCESS_PIN = '1738'
+  process.env.PLACES_SESSION_SECRET = 'fixture-only-places-session-secret-00000000'
+}
+
 const localURL = process.env.BASE_URL ?? 'http://localhost:3000'
 
 export default defineConfig({
@@ -25,6 +31,11 @@ export default defineConfig({
       use: { ...devices['Desktop Firefox'] },
     },
     {
+      name: 'places-webkit',
+      testMatch: '**/functional/places-*.spec.ts',
+      use: { ...devices['Desktop Safari'] },
+    },
+    {
       name: 'visual',
       testMatch: '**/visual/**/*.visual.spec.ts',
       use: { ...devices['Desktop Chrome'] },
@@ -38,6 +49,6 @@ export default defineConfig({
     : {
         command: process.env.CI ? 'npm run start' : 'npm run dev',
         url: localURL,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: !process.env.CI && !process.env.PLACES_E2E,
       },
 })

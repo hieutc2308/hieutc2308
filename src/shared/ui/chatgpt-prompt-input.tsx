@@ -75,6 +75,7 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
     React.useLayoutEffect(() => {
       const textarea = internalRef.current;
       if (textarea) {
+        textarea.dataset.ready = "true";
         textarea.style.height = "auto";
         const newHeight = Math.min(textarea.scrollHeight, 200);
         textarea.style.height = `${newHeight}px`;
@@ -87,7 +88,7 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
         e.preventDefault();
         if (value.trim() && !loading) {
           onSubmit?.(value.trim());

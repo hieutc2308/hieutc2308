@@ -7,16 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "import-places": "tsx scripts/import-places.ts",
-    "generate-embeddings": "tsx scripts/generate-embeddings.ts",
-    "test": "playwright test --project=functional --project=functional-firefox",
+    "test": "playwright test --project=functional --project=functional-firefox --project=places-webkit",
     "test:toolbox": "node --import tsx --test tests/toolbox/*.test.ts",
-    "test:dalat": "node --import tsx --test tests/dalat/*.test.ts",
-    "sync-dalat": "tsx scripts/sync-dalat-places.ts",
     "toolbox:publish": "node --import tsx scripts/toolbox-publish.ts",
     "test:visual": "playwright test --project=visual",
     "test:update-snapshots": "playwright test --project=visual --update-snapshots",
-    "test:install": "playwright install chromium firefox"
+    "test:install": "playwright install chromium firefox webkit",
+    "test:places": "node --import tsx --test tests/places/*.test.ts",
+    "places:import": "tsx scripts/import-places.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",

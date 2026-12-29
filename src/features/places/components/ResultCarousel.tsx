@@ -31,10 +31,10 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
         }
       }}
       className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-6 rounded-2xl transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "absolute left-1/2 top-1/2 cursor-pointer border p-6 rounded-[18px] motion-reduce:transition-none transition-all duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         isCenter
           ? "bg-blue-600 text-white border-blue-500"
-          : "bg-zinc-900 text-zinc-100 border-zinc-700 hover:border-blue-500/50 light:bg-card"
+          : "bg-zinc-900 text-foreground border-zinc-700 hover:border-blue-500/50 light:bg-card"
       )}
       style={{
         width: cardSize,
@@ -54,7 +54,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
       {/* Icon */}
       <div
         className={cn(
-          "mb-4 w-10 h-10 rounded-lg flex items-center justify-center",
+          "mb-3 w-[35px] h-[35px] rounded-[11px] flex items-center justify-center",
           isCenter
             ? "bg-white/20 border border-white/30"
             : "bg-blue-500/10 border border-blue-500/20"
@@ -64,14 +64,14 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
       </div>
 
       {/* Place name */}
-      <h3 className={cn("text-base sm:text-lg font-semibold leading-snug mb-2", isCenter ? "text-white" : "text-zinc-100")}>
+      <h3 className={cn("line-clamp-2 text-base sm:text-lg font-semibold leading-snug mb-2", isCenter ? "text-white" : "text-foreground")}>
         {place.name}
       </h3>
 
       {/* Note */}
-      {place.note && (
-        <p className={cn("text-sm leading-relaxed line-clamp-3", isCenter ? "text-white/85" : "text-zinc-400")}>
-          {place.note}
+      {(place.note || place.summary || place.address) && (
+        <p className={cn("text-sm leading-relaxed line-clamp-2 sm:line-clamp-3", isCenter ? "text-white/85" : "text-zinc-400")}>
+          {place.note.replace(/https?:\/\/\S+/gi, "").trim() || place.summary || place.address}
         </p>
       )}
 
@@ -79,7 +79,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
       <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
         <span
           className={cn(
-            "text-xs px-2 py-0.5 rounded-full",
+            "truncate text-xs px-2 py-0.5 rounded-full",
             isCenter
               ? "bg-white/20 text-white/80"
               : "bg-zinc-800 text-zinc-400"
@@ -89,6 +89,7 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ position, place, handleMove, card
         </span>
         {place.google_maps_url && (
           <a
+            aria-label="Google Maps"
             href={place.google_maps_url}
             target="_blank"
             rel="noopener noreferrer"
@@ -117,18 +118,9 @@ interface ResultCarouselProps {
 }
 
 function buildCarouselList(suggestions: PlaceSuggestion[]) {
-  // Always display an odd number of cards (max 5) for symmetric layout.
-  const target = suggestions.length % 2 === 0
-    ? Math.min(suggestions.length - 1, 5)
-    : Math.min(suggestions.length, 5);
-  const count = target % 2 === 0 ? target - 1 : target;
-  const padded: Array<PlaceSuggestion & { tempId: number }> = [];
-
-  for (let i = 0; i < count; i++) {
-    padded.push({ ...suggestions[i % suggestions.length], tempId: i });
-  }
-
-  return padded;
+  const cards = suggestions.map((place, tempId) => ({ ...place, tempId }));
+  const middle = Math.floor(cards.length / 2);
+  return cards.slice(cards.length - middle).concat(cards.slice(0, cards.length - middle));
 }
 
 function CarouselCards({ suggestions }: { suggestions: PlaceSuggestion[] }) {
@@ -170,7 +162,7 @@ function CarouselCards({ suggestions }: { suggestions: PlaceSuggestion[] }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.6, 0, 0.25, 1] }}
-        className="relative w-full"
+        className="relative w-full overflow-clip"
         style={{ height: 500 }}
       >
         {list.map((place, index) => {
@@ -187,7 +179,7 @@ function CarouselCards({ suggestions }: { suggestions: PlaceSuggestion[] }) {
         })}
 
         {/* Navigation */}
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+        <div className="absolute z-20 bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
           <button
             onClick={() => handleMove(1)}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-zinc-400 light:bg-card transition-all duration-200 hover:border-blue-500 hover:bg-blue-600 hover:text-white light:hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
