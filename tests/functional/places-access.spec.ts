@@ -13,3 +13,12 @@ test('rejects direct Places requests and ignores the old client unlock flag', as
     expect(await reply.json()).toEqual({ error: 'Unlock Saved Places first' })
   }
 })
+
+test('retired planner and invalid PIN cannot disclose data', async ({request,baseURL}) => {
+  expect((await request.get('/places/dalat')).status()).toBe(404)
+  const invalid = await request.post('/places/api/access', {
+    headers:{ origin: new URL(baseURL!).origin }, data:{pin:'bad'},
+  })
+  expect(invalid.status()).toBe(400)
+  expect(invalid.headers()['set-cookie']).toBeUndefined()
+})

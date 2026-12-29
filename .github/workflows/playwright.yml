@@ -11,6 +11,10 @@ jobs:
   functional:
     name: Functional Tests
     runs-on: ubuntu-24.04
+    container:
+      # Keep the bundled browsers aligned with @playwright/test in package-lock.json.
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v4
 
@@ -25,16 +29,17 @@ jobs:
       - name: Test Toolbox catalog and API contracts
         run: npm run test:toolbox
 
+      - name: Test Places contract
+        run: npm run test:places
+
       - name: Build Next.js app
         run: npm run build
-
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox
 
       - name: Run functional tests
         run: npm test
         env:
           CI: true
+          PLACES_E2E: "1"
 
       - name: Upload report on failure
         uses: actions/upload-artifact@v4
