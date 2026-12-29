@@ -1,3 +1,7 @@
+:global(html):has(.trip:not([hidden])) {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}
 .trip {
   --tint: color-mix(in srgb, var(--primary) 14%, transparent);
   --line: color-mix(in srgb, var(--primary) 45%, transparent);
@@ -8,7 +12,6 @@
   font-size: 14px;
   line-height: 1.45;
   overflow-wrap: anywhere;
-  overflow-anchor: none;
   margin-top: -2px;
 }
 :global(html[data-theme=light]) .trip { --surface: white; --brand: #245acb; }

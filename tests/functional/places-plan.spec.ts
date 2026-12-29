@@ -58,7 +58,12 @@ for (const width of [1280, 375]) {
     const day2 = page.getByRole('region', { name: 'Ngày 2', exact: true })
     await expect(day1).toContainText('75.000')
     if (width === 1280) {
-      await day1.getByRole('article').first().dragTo(day2.getByRole('heading'))
+      const source = day1.getByRole('article').first()
+      const target = day2.getByRole('heading')
+      await source.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      await expect(source).toBeInViewport({ ratio: 1 })
+      await expect(target).toBeInViewport({ ratio: 1 })
+      await source.dragTo(target, { sourcePosition: { x: 12, y: 12 } })
     } else {
       await button('Sửa Stop 0').click()
       await dialog.getByLabel('Cột').selectOption('1')
@@ -72,6 +77,7 @@ for (const width of [1280, 375]) {
     await expect(day2).toContainText('75.000 ₫ + 3 chưa rõ')
     const draft = 'draft\nline 2\nline 3\nline 4\nline 5\nline 6'
     const dock = page.getByRole('region', { name: 'Trip chat' })
+    await input.focus()
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
     await page.evaluate(() => window.scrollTo({ top: 350, behavior: 'instant' }))
     const middle = await page.evaluate(() => scrollY)
